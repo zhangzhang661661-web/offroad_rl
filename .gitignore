@@ -1,0 +1,32 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Python virtual environments
+.conda/
+.venv/
+venv/
+env/
+
+# Testing and linting cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+build/
+dist/
+
+# OS temporary files
+.DS_Store
+Thumbs.db
