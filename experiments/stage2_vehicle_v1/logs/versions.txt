@@ -1,0 +1,7 @@
+libgz-msgs10:amd64	10.4.0-1~noble
+libgz-physics7-dartsim:amd64	7.9.0-1~noble
+libgz-sim8:amd64	8.15.0-1~noble
+libgz-sim8-dev:amd64	8.15.0-1~noble
+libgz-transport13:amd64	13.6.0-1~noble
+libsdformat14:amd64	14.9.0-1~noble
+libstdc++-13-dev:amd64	13.3.0-6ubuntu2~24.04.1

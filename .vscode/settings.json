@@ -1,5 +1,8 @@
 {
     "python-envs.defaultEnvManager": "ms-python.python:conda",
     "python-envs.defaultPackageManager": "ms-python.python:conda",
-    "python.defaultInterpreterPath": "/home/allin/anaconda3/envs/offroad_rl/bin/python"
+    "python.defaultInterpreterPath": "/home/allin/anaconda3/envs/offroad_rl/bin/python",
+    "http.proxy": "http://127.0.0.1:7897",
+    "http.proxySupport": "override",
+    "cmake.sourceDirectory": "/home/allin/Projects/offroad_rl/experiments/stage2_vehicle_v1"
 }

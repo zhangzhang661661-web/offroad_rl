@@ -1,0 +1,24 @@
+No publishers on topic [/four_wheel/fl/drive_nm]
+Subscribers [Address, Message Type]:
+  tcp://10.194.45.204:37405, gz.msgs.Double
+No publishers on topic [/four_wheel/fl/brake_nm]
+Subscribers [Address, Message Type]:
+  tcp://10.194.45.204:37405, gz.msgs.Double
+No publishers on topic [/four_wheel/fr/drive_nm]
+Subscribers [Address, Message Type]:
+  tcp://10.194.45.204:37405, gz.msgs.Double
+No publishers on topic [/four_wheel/fr/brake_nm]
+Subscribers [Address, Message Type]:
+  tcp://10.194.45.204:37405, gz.msgs.Double
+No publishers on topic [/four_wheel/rl/drive_nm]
+Subscribers [Address, Message Type]:
+  tcp://10.194.45.204:37405, gz.msgs.Double
+No publishers on topic [/four_wheel/rl/brake_nm]
+Subscribers [Address, Message Type]:
+  tcp://10.194.45.204:37405, gz.msgs.Double
+No publishers on topic [/four_wheel/rr/drive_nm]
+Subscribers [Address, Message Type]:
+  tcp://10.194.45.204:37405, gz.msgs.Double
+No publishers on topic [/four_wheel/rr/brake_nm]
+Subscribers [Address, Message Type]:
+  tcp://10.194.45.204:37405, gz.msgs.Double
