@@ -1,5 +1,0 @@
-PASS: independent system build before deletion; final build after deletion.
-PASS: protected model, SDF, configuration, generator and plugin source hashes unchanged.
-PASS: VS Code settings and CMakeLists.txt unchanged during cleanup.
-PASS: compile_commands.json uses /usr/bin/g++ and resolves Gazebo headers.
-PASS: project local toolchain and compiler wrapper removed.

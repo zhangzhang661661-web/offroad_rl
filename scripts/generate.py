@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate only this experiment's SDF from explicit SI parameters."""
+"""Generate the vehicle and flat scene from the configured SI parameters."""
 import json, math
 from pathlib import Path
 import xml.etree.ElementTree as E
 P=Path(__file__).resolve().parents[1]
-c=json.loads((P/'config/vehicle.json').read_text())
+c=json.loads((P/'configs/vehicle.json').read_text())
 def el(p,t,v=None,**a):
  e=E.SubElement(p,t,a)
  if v is not None: e.text=str(v)
@@ -47,5 +47,5 @@ for typ in ['collision','visual']:
  obj=el(l,typ,name='ground_'+typ); plane=el(el(obj,'geometry'),'plane'); el(plane,'normal','0 0 1'); el(plane,'size','30 20')
  if typ=='collision': surface(obj,c['ground_mu'],c['ground_mu2'])
 i=el(worldnode,'include'); el(i,'uri','four_wheel'); el(i,'pose',f'0 0 {c["spawn_clearance"]} 0 0 0')
-E.indent(world); E.ElementTree(world).write(P/'worlds/flat.sdf',encoding='unicode',xml_declaration=True)
-print('Generated model.sdf and flat.sdf from config/vehicle.json')
+E.indent(world); E.ElementTree(world).write(P/'scenes/flat/flat.sdf',encoding='unicode',xml_declaration=True)
+print('Generated model.sdf and flat.sdf from configs/vehicle.json')

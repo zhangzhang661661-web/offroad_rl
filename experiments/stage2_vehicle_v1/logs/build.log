@@ -1,3 +1,0 @@
-[ 50%] Building CXX object CMakeFiles/FourWheelSystem.dir/src/FourWheelSystem.cc.o
-[100%] Linking CXX shared library libFourWheelSystem.so
-[100%] Built target FourWheelSystem

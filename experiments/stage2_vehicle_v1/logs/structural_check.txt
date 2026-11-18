@@ -1,1 +1,0 @@
-PASS: 5 links, 4 revolute joints, 4 cylinder wheel collisions; runtime entities present. No physics steps executed.

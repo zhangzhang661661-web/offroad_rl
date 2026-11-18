@@ -4,8 +4,8 @@
     "python.defaultInterpreterPath": "/home/allin/anaconda3/envs/offroad_rl/bin/python",
     "http.proxy": "http://127.0.0.1:7897",
     "http.proxySupport": "override",
-    "cmake.sourceDirectory": "/home/allin/Projects/offroad_rl/experiments/stage2_vehicle_v1",
-    "C_Cpp.default.compileCommands": "${workspaceFolder}/experiments/stage2_vehicle_v1/build/compile_commands.json",
+    "cmake.sourceDirectory": "${workspaceFolder}",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
     "C_Cpp.default.compilerPath": "/usr/bin/g++",
     "C_Cpp.default.configurationProvider": ""
 }

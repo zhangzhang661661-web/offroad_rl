@@ -1,3 +1,0 @@
-Service providers [Address, Request Message Type, Response Message Type]:
-  tcp://10.194.45.204:37741, gz.msgs.StringMsg, gz.msgs.Boolean
-  tcp://10.194.45.204:35687, gz.msgs.StringMsg, gz.msgs.Boolean

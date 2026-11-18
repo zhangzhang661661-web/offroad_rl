@@ -1,6 +1,0 @@
-libgz-gui8:amd64	8.4.0-1~noble
-libgz-sim8:amd64	8.15.0-1~noble
-libqt5core5t64:amd64	5.15.13+dfsg-1ubuntu1
-libqt5quick5:amd64	5.15.13+dfsg-1ubuntu0.1
-qml-module-qtquick-controls:amd64	5.15.13-1
-qml-module-qtquick-dialogs:amd64	5.15.13-1
