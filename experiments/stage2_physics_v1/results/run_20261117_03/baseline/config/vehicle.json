@@ -1,0 +1,10 @@
+{
+  "chassis_mass": 20.0, "chassis_size": [1.0, 0.5, 0.2],
+  "chassis_z": 0.30, "wheel_mass": 1.0, "wheel_radius": 0.15,
+  "wheel_width": 0.08, "wheelbase": 0.70, "track": 0.62,
+  "spawn_clearance": 0.002, "ground_mu": 0.8, "ground_mu2": 0.8,
+  "wheel_mu": 0.8, "wheel_mu2": 0.8, "slip1": 0.0, "slip2": 0.0,
+  "restitution": 0.0, "max_drive_nm": 5.0, "max_brake_nm": 5.0,
+  "brake_regularization_rad_s": 0.5, "command_timeout_sim_s": 0.5,
+  "step_size_s": 0.001, "seed": 42
+}

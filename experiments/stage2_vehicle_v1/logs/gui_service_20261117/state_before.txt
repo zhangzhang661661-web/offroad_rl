@@ -1,0 +1,1814 @@
+stats {
+  sim_time {
+    sec: 281
+    nsec: 513000000
+  }
+  real_time {
+    sec: 281
+    nsec: 657234282
+  }
+  iterations: 281513
+  step_size {
+    nsec: 1000000
+  }
+}
+state {
+  entities {
+    key: 1
+    value {
+      id: 1
+      components {
+        key: -8542172212698277821
+        value {
+          type: 9904571861011273795
+          component: "\022_\022\031gz::sim::systems::Physics\032\025gz-sim-physics-system\"+<engine>gz-physics-dartsim-plugin</engine>\n\022=\022\036gz::sim::systems::UserCommands\032\033gz-sim-user-commands-system\022E\022\"gz::sim::systems::SceneBroadcaster\032\037gz-sim-scene-broadcaster-system"
+        }
+      }
+      components {
+        key: -5036634187826362821
+        value {
+          type: 13410109885883188795
+          component: "\032\024\025\315\314\314>\035\315\314\314>%\315\314\314>-\000\000\200?\"\024\025333?\035333?%333?-\000\000\200?0\001@\001`\001"
+        }
+      }
+      components {
+        key: -4871753376703032704
+        value {
+          type: 13574990697006518912
+        }
+      }
+      components {
+        key: -3778951716650154518
+        value {
+          type: 14667792357059397098
+          component: "q\000\000\000\000\000\000\360?\201\001\374\251\361\322MbP?"
+        }
+      }
+      components {
+        key: -3166850689802537991
+        value {
+          type: 15279893383907013625
+        }
+      }
+      components {
+        key: -1784374263817645227
+        value {
+          type: 16662369809891906389
+          component: "5.5645e-06 2.28758e-05 -4.23884e-05"
+        }
+      }
+      components {
+        key: -1626251571439600756
+        value {
+          type: 16820492502269950860
+          component: "ode"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "stage2"
+        }
+      }
+      components {
+        key: -370718060043699578
+        value {
+          type: 18076026013665852038
+        }
+      }
+      components {
+        key: 220821703896017421
+        value {
+          type: 220821703896017421
+          component: "\031fffff\002r@!\000\000\000\000\320\274\370@"
+        }
+      }
+      components {
+        key: 1986897847140768691
+        value {
+          type: 1986897847140768691
+          component: "0"
+        }
+      }
+      components {
+        key: 4319845713902148453
+        value {
+          type: 4319845713902148453
+          component: "DantzigBoxedLcpSolver"
+        }
+      }
+      components {
+        key: 4631933300314817085
+        value {
+          type: 4631933300314817085
+          component: "0 0 -9.81"
+        }
+      }
+      components {
+        key: 5105000996105513635
+        value {
+          type: 5105000996105513635
+          component: "gz-physics-dartsim-plugin"
+        }
+      }
+      components {
+        key: 5975074572899138571
+        value {
+          type: 5975074572899138571
+          component: "-"
+        }
+      }
+      components {
+        key: 6843495338011676091
+        value {
+          type: 6843495338011676091
+        }
+      }
+    }
+  }
+  entities {
+    key: 2
+    value {
+      id: 2
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "default"
+        }
+      }
+      components {
+        key: -547576547160231147
+        value {
+          type: 17899167526549320469
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "1"
+        }
+      }
+      components {
+        key: 241501265637210950
+        value {
+          type: 241501265637210950
+          component: "four_wheel\037ground\037sun\037"
+        }
+      }
+      components {
+        key: 7294427867177050164
+        value {
+          type: 7294427867177050164
+          component: "-"
+        }
+      }
+    }
+  }
+  entities {
+    key: 3
+    value {
+      id: 3
+      components {
+        key: -6411303447679010260
+        value {
+          type: 12035440626030541356
+          component: "0 0 0"
+        }
+      }
+      components {
+        key: -1027557039388574865
+        value {
+          type: 17419187034320976751
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "1"
+        }
+      }
+      components {
+        key: 6822503852486540549
+        value {
+          type: 6822503852486540549
+          component: "0 0 0"
+        }
+      }
+    }
+  }
+  entities {
+    key: 4
+    value {
+      id: 4
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -5517554697507270515
+        value {
+          type: 12929189376202281101
+          component: "/home/allin/Projects/offroad_rl/experiments/stage2_vehicle_v1/worlds/flat.sdf"
+        }
+      }
+      components {
+        key: -4984255610533233528
+        value {
+          type: 13462488463176318088
+          component: "0"
+        }
+      }
+      components {
+        key: -2963615567024695870
+        value {
+          type: 15483128506684855746
+          component: "-"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "ground"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "1"
+        }
+      }
+      components {
+        key: 514273962667148627
+        value {
+          type: 514273962667148627
+          component: "0"
+        }
+      }
+      components {
+        key: 1448650493567121171
+        value {
+          type: 1448650493567121171
+          component: "1"
+        }
+      }
+      components {
+        key: 2204389715118210201
+        value {
+          type: 2204389715118210201
+          component: "<?xml version=\"1.0\" ?><sdf version=\'1.11\'><model name=\'ground\'>\n  <static>true</static>\n  <link name=\'ground_link\'>\n    <collision name=\'ground_collision\'>\n      <geometry>\n        <plane>\n          <normal>0 0 1</normal>\n          <size>30 20</size>\n        </plane>\n      </geometry>\n      <surface>\n        <friction>\n          <ode>\n            <mu>0.80000000000000004</mu>\n            <mu2>0.80000000000000004</mu2>\n            <slip1>0</slip1>\n            <slip2>0</slip2>\n          </ode>\n        </friction>\n        <bounce>\n          <restitution_coefficient>0</restitution_coefficient>\n        </bounce>\n        <contact/>\n      </surface>\n    </collision>\n    <visual name=\'ground_visual\'>\n      <geometry>\n        <plane>\n          <normal>0 0 1</normal>\n          <size>30 20</size>\n        </plane>\n      </geometry>\n    </visual>\n  </link>\n</model>\n</sdf>"
+        }
+      }
+      components {
+        key: 2958716330662201668
+        value {
+          type: 2958716330662201668
+          component: "5"
+        }
+      }
+    }
+  }
+  entities {
+    key: 5
+    value {
+      id: 5
+      components {
+        key: -7567782760171863729
+        value {
+          type: 10878961313537687887
+          component: "\021\000\000\000\000\000\000\360?\032\r\"\000*\t)\000\000\000\000\000\000\360?!\000\000\000\000\000\000\360?9\000\000\000\000\000\000\360?I\000\000\000\000\000\000\360?"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -4984255610533233528
+        value {
+          type: 13462488463176318088
+          component: "0"
+        }
+      }
+      components {
+        key: -3677718506378185967
+        value {
+          type: 14769025567331365649
+          component: "-"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "ground_link"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "4"
+        }
+      }
+      components {
+        key: 1899862455720879825
+        value {
+          type: 1899862455720879825
+          component: "-"
+        }
+      }
+    }
+  }
+  entities {
+    key: 6
+    value {
+      id: 6
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -5828171050081229676
+        value {
+          type: 12618573023628321940
+          component: "4294967295"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "ground_visual"
+        }
+      }
+      components {
+        key: -170031897039044735
+        value {
+          type: 18276712176670506881
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "5"
+        }
+      }
+      components {
+        key: 665776623189629951
+        value {
+          type: 665776623189629951
+          component: "1"
+        }
+      }
+      components {
+        key: 5322000723261735567
+        value {
+          type: 5322000723261735567
+          component: "0"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\020\003*\037\022\t!\000\000\000\000\000\000\360?\032\022\021\000\000\000\000\000\000>@\031\000\000\000\000\000\0004@"
+        }
+      }
+    }
+  }
+  entities {
+    key: 7
+    value {
+      id: 7
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "ground_collision"
+        }
+      }
+      components {
+        key: -992030514186885319
+        value {
+          type: 17454713559522666297
+          component: "\032\020ground_collision2\r\"\000*\t)\000\000\000\000\000\000\360?:#\020\003*\037\022\t!\000\000\000\000\000\000\360?\032\022\021\000\000\000\000\000\000>@\031\000\000\000\000\000\0004@"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "5"
+        }
+      }
+      components {
+        key: 4807123767067670551
+        value {
+          type: 4807123767067670551
+          component: "-"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\020\003*\037\022\t!\000\000\000\000\000\000\360?\032\022\021\000\000\000\000\000\000>@\031\000\000\000\000\000\0004@"
+        }
+      }
+    }
+  }
+  entities {
+    key: 8
+    value {
+      id: 8
+      components {
+        key: -8542172212698277821
+        value {
+          type: 9904571861011273795
+          component: "\022\340\001\022\030offroad::FourWheelSystem\032\017FourWheelSystem\"\262\001<max_drive_nm>5.0</max_drive_nm>\n<max_brake_nm>5.0</max_brake_nm>\n<brake_regularization_rad_s>0.5</brake_regularization_rad_s>\n<command_timeout_sim_s>0.5</command_timeout_sim_s>\n"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "5.4153e-18 5.26938e-19 -1.16963e-07 5.66386e-18 -7.52143e-19 2.81665e-19"
+        }
+      }
+      components {
+        key: -5517554697507270515
+        value {
+          type: 12929189376202281101
+          component: "/home/allin/Projects/offroad_rl/experiments/stage2_vehicle_v1/models/four_wheel/model.sdf"
+        }
+      }
+      components {
+        key: -4984255610533233528
+        value {
+          type: 13462488463176318088
+          component: "0"
+        }
+      }
+      components {
+        key: -2963615567024695870
+        value {
+          type: 15483128506684855746
+          component: "-"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "four_wheel"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "1"
+        }
+      }
+      components {
+        key: 514273962667148627
+        value {
+          type: 514273962667148627
+          component: "0"
+        }
+      }
+      components {
+        key: 1448650493567121171
+        value {
+          type: 1448650493567121171
+          component: "0"
+        }
+      }
+      components {
+        key: 2204389715118210201
+        value {
+          type: 2204389715118210201
+          component: "<?xml version=\"1.0\" ?><sdf version=\'1.11\'><model name=\'four_wheel\'>\n  <static>false</static>\n  <self_collide>false</self_collide>\n  <link name=\'chassis\'>\n    <pose>0 0 0.29999999999999999 0 0 0</pose>\n    <inertial>\n      <pose>0 0 0 0 0 0</pose>\n      <mass>20</mass>\n      <inertia>\n        <ixx>0.48333333333333339</ixx>\n        <iyy>1.7333333333333334</iyy>\n        <izz>2.0833333333333335</izz>\n        <ixy>0</ixy>\n        <ixz>0</ixz>\n        <iyz>0</iyz>\n      </inertia>\n    </inertial>\n    <collision name=\'chassis_collision\'>\n      <geometry>\n        <box>\n          <size>1 0.5 0.20000000000000001</size>\n        </box>\n      </geometry>\n      <surface>\n        <friction>\n          <ode>\n            <mu>0.80000000000000004</mu>\n            <mu2>0.80000000000000004</mu2>\n            <slip1>0</slip1>\n            <slip2>0</slip2>\n          </ode>\n        </friction>\n        <bounce>\n          <restitution_coefficient>0</restitution_coefficient>\n        </bounce>\n        <contact/>\n      </surface>\n    </collision>\n    <visual name=\'chassis_visual\'>\n      <geometry>\n        <box>\n          <size>1 0.5 0.20000000000000001</size>\n        </box>\n      </geometry>\n      <material>\n        <ambient>0.100000001 0.349999994 0.800000012 1</ambient>\n        <diffuse>0.100000001 0.349999994 0.800000012 1</diffuse>\n      </material>\n    </visual>\n  </link>\n  <link name=\'fl\'>\n    <pose>0.34999999999999998 0.31 0.14999999999999999 -1.5707963267948963 0 0</pose>\n    <inertial>\n      <pose>0 0 0 0 0 0</pose>\n      <mass>1</mass>\n      <inertia>\n        <ixx>0.0061583333333333325</ixx>\n        <iyy>0.0061583333333333325</iyy>\n        <izz>0.01125</izz>\n        <ixy>0</ixy>\n        <ixz>0</ixz>\n        <iyz>0</iyz>\n      </inertia>\n    </inertial>\n    <collision name=\'fl_collision\'>\n      <geometry>\n        <cylinder>\n          <radius>0.14999999999999999</radius>\n          <length>0.080000000000000002</length>\n        </cylinder>\n      </geometry>\n      <surface>\n        <friction>\n          <ode>\n            <mu>0.80000000000000004</mu>\n            <mu2>0.80000000000000004</mu2>\n            <slip1>0</slip1>\n            <slip2>0</slip2>\n          </ode>\n        </friction>\n        <bounce>\n          <restitution_coefficient>0</restitution_coefficient>\n        </bounce>\n        <contact/>\n      </surface>\n    </collision>\n    <visual name=\'fl_visual\'>\n      <geometry>\n        <cylinder>\n          <radius>0.14999999999999999</radius>\n          <length>0.080000000000000002</length>\n        </cylinder>\n      </geometry>\n      <material>\n        <ambient>0.119999997 0.119999997 0.119999997 1</ambient>\n        <diffuse>0.119999997 0.119999997 0.119999997 1</diffuse>\n      </material>\n    </visual>\n  </link>\n  <joint name=\'fl_joint\' type=\'revolute\'>\n    <pose relative_to=\'fl\'>0 0 0 0 0 0</pose>\n    <parent>chassis</parent>\n    <child>fl</child>\n    <axis>\n      <xyz expressed_in=\'__model__\'>0 1 0</xyz>\n      <limit>\n        <lower>-10000000000000000</lower>\n        <upper>10000000000000000</upper>\n        <effort>10</effort>\n      </limit>\n    </axis>\n  </joint>\n  <link name=\'fr\'>\n    <pose>0.34999999999999998 -0.31 0.14999999999999999 -1.5707963267948963 0 0</pose>\n    <inertial>\n      <pose>0 0 0 0 0 0</pose>\n      <mass>1</mass>\n      <inertia>\n        <ixx>0.0061583333333333325</ixx>\n        <iyy>0.0061583333333333325</iyy>\n        <izz>0.01125</izz>\n        <ixy>0</ixy>\n        <ixz>0</ixz>\n        <iyz>0</iyz>\n      </inertia>\n    </inertial>\n    <collision name=\'fr_collision\'>\n      <geometry>\n        <cylinder>\n          <radius>0.14999999999999999</radius>\n          <length>0.080000000000000002</length>\n        </cylinder>\n      </geometry>\n      <surface>\n        <friction>\n          <ode>\n            <mu>0.80000000000000004</mu>\n            <mu2>0.80000000000000004</mu2>\n            <slip1>0</slip1>\n            <slip2>0</slip2>\n          </ode>\n        </friction>\n        <bounce>\n          <restitution_coefficient>0</restitution_coefficient>\n        </bounce>\n        <contact/>\n      </surface>\n    </collision>\n    <visual name=\'fr_visual\'>\n      <geometry>\n        <cylinder>\n          <radius>0.14999999999999999</radius>\n          <length>0.080000000000000002</length>\n        </cylinder>\n      </geometry>\n      <material>\n        <ambient>0.119999997 0.119999997 0.119999997 1</ambient>\n        <diffuse>0.119999997 0.119999997 0.119999997 1</diffuse>\n      </material>\n    </visual>\n  </link>\n  <joint name=\'fr_joint\' type=\'revolute\'>\n    <pose relative_to=\'fr\'>0 0 0 0 0 0</pose>\n    <parent>chassis</parent>\n    <child>fr</child>\n    <axis>\n      <xyz expressed_in=\'__model__\'>0 1 0</xyz>\n      <limit>\n        <lower>-10000000000000000</lower>\n        <upper>10000000000000000</upper>\n        <effort>10</effort>\n      </limit>\n    </axis>\n  </joint>\n  <link name=\'rl\'>\n    <pose>-0.34999999999999998 0.31 0.14999999999999999 -1.5707963267948963 0 0</pose>\n    <inertial>\n      <pose>0 0 0 0 0 0</pose>\n      <mass>1</mass>\n      <inertia>\n        <ixx>0.0061583333333333325</ixx>\n        <iyy>0.0061583333333333325</iyy>\n        <izz>0.01125</izz>\n        <ixy>0</ixy>\n        <ixz>0</ixz>\n        <iyz>0</iyz>\n      </inertia>\n    </inertial>\n    <collision name=\'rl_collision\'>\n      <geometry>\n        <cylinder>\n          <radius>0.14999999999999999</radius>\n          <length>0.080000000000000002</length>\n        </cylinder>\n      </geometry>\n      <surface>\n        <friction>\n          <ode>\n            <mu>0.80000000000000004</mu>\n            <mu2>0.80000000000000004</mu2>\n            <slip1>0</slip1>\n            <slip2>0</slip2>\n          </ode>\n        </friction>\n        <bounce>\n          <restitution_coefficient>0</restitution_coefficient>\n        </bounce>\n        <contact/>\n      </surface>\n    </collision>\n    <visual name=\'rl_visual\'>\n      <geometry>\n        <cylinder>\n          <radius>0.14999999999999999</radius>\n          <length>0.080000000000000002</length>\n        </cylinder>\n      </geometry>\n      <material>\n        <ambient>0.119999997 0.119999997 0.119999997 1</ambient>\n        <diffuse>0.119999997 0.119999997 0.119999997 1</diffuse>\n      </material>\n    </visual>\n  </link>\n  <joint name=\'rl_joint\' type=\'revolute\'>\n    <pose relative_to=\'rl\'>0 0 0 0 0 0</pose>\n    <parent>chassis</parent>\n    <child>rl</child>\n    <axis>\n      <xyz expressed_in=\'__model__\'>0 1 0</xyz>\n      <limit>\n        <lower>-10000000000000000</lower>\n        <upper>10000000000000000</upper>\n        <effort>10</effort>\n      </limit>\n    </axis>\n  </joint>\n  <link name=\'rr\'>\n    <pose>-0.34999999999999998 -0.31 0.14999999999999999 -1.5707963267948963 0 0</pose>\n    <inertial>\n      <pose>0 0 0 0 0 0</pose>\n      <mass>1</mass>\n      <inertia>\n        <ixx>0.0061583333333333325</ixx>\n        <iyy>0.0061583333333333325</iyy>\n        <izz>0.01125</izz>\n        <ixy>0</ixy>\n        <ixz>0</ixz>\n        <iyz>0</iyz>\n      </inertia>\n    </inertial>\n    <collision name=\'rr_collision\'>\n      <geometry>\n        <cylinder>\n          <radius>0.14999999999999999</radius>\n          <length>0.080000000000000002</length>\n        </cylinder>\n      </geometry>\n      <surface>\n        <friction>\n          <ode>\n            <mu>0.80000000000000004</mu>\n            <mu2>0.80000000000000004</mu2>\n            <slip1>0</slip1>\n            <slip2>0</slip2>\n          </ode>\n        </friction>\n        <bounce>\n          <restitution_coefficient>0</restitution_coefficient>\n        </bounce>\n        <contact/>\n      </surface>\n    </collision>\n    <visual name=\'rr_visual\'>\n      <geometry>\n        <cylinder>\n          <radius>0.14999999999999999</radius>\n          <length>0.080000000000000002</length>\n        </cylinder>\n      </geometry>\n      <material>\n        <ambient>0.119999997 0.119999997 0.119999997 1</ambient>\n        <diffuse>0.119999997 0.119999997 0.119999997 1</diffuse>\n      </material>\n    </visual>\n  </link>\n  <joint name=\'rr_joint\' type=\'revolute\'>\n    <pose relative_to=\'rr\'>0 0 0 0 0 0</pose>\n    <parent>chassis</parent>\n    <child>rr</child>\n    <axis>\n      <xyz expressed_in=\'__model__\'>0 1 0</xyz>\n      <limit>\n        <lower>-10000000000000000</lower>\n        <upper>10000000000000000</upper>\n        <effort>10</effort>\n      </limit>\n    </axis>\n  </joint>\n  <plugin name=\'offroad::FourWheelSystem\' filename=\'FourWheelSystem\'>\n    <max_drive_nm>5.0</max_drive_nm>\n    <max_brake_nm>5.0</max_brake_nm>\n    <brake_regularization_rad_s>0.5</brake_regularization_rad_s>\n    <command_timeout_sim_s>0.5</command_timeout_sim_s>\n  </plugin>\n  <pose>0 0 0.002 0 0 0</pose>\n</model>\n</sdf>"
+        }
+      }
+      components {
+        key: 2958716330662201668
+        value {
+          type: 2958716330662201668
+          component: "9"
+        }
+      }
+    }
+  }
+  entities {
+    key: 9
+    value {
+      id: 9
+      components {
+        key: -8840417253355933162
+        value {
+          type: 9606326820353618454
+          component: "1.18524e-17 -5.49236e-18 1.25389e-18"
+        }
+      }
+      components {
+        key: -8375486275210973542
+        value {
+          type: 10071257798498578074
+          component: "5.18965e-18 -1.17222e-18 0.3 5.66386e-18 -7.52143e-19 2.81665e-19"
+        }
+      }
+      components {
+        key: -7567782760171863729
+        value {
+          type: 10878961313537687887
+          component: "\021\000\000\000\000\000\0004@\032\r\"\000*\t)\000\000\000\000\000\000\360?!\360\356\356\356\356\356\336?9\274\273\273\273\273\273\373?I\253\252\252\252\252\252\000@"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0.3 0 0 0"
+        }
+      }
+      components {
+        key: -4984255610533233528
+        value {
+          type: 13462488463176318088
+          component: "0"
+        }
+      }
+      components {
+        key: -3677718506378185967
+        value {
+          type: 14769025567331365649
+          component: "-"
+        }
+      }
+      components {
+        key: -2357968672535611472
+        value {
+          type: 16088775401173940144
+          component: "1.18524e-17 -5.49236e-18 1.25389e-18"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "chassis"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "8"
+        }
+      }
+      components {
+        key: 1899862455720879825
+        value {
+          type: 1899862455720879825
+          component: "-"
+        }
+      }
+      components {
+        key: 5912968594336238795
+        value {
+          type: 5912968594336238795
+          component: "4.24304e-17 -2.05846e-18 1.12419e-06"
+        }
+      }
+      components {
+        key: 6822503852486540549
+        value {
+          type: 6822503852486540549
+          component: "4.24304e-17 -2.05847e-18 1.12419e-06"
+        }
+      }
+    }
+  }
+  entities {
+    key: 10
+    value {
+      id: 10
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -5828171050081229676
+        value {
+          type: 12618573023628321940
+          component: "4294967295"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "chassis_visual"
+        }
+      }
+      components {
+        key: -170031897039044735
+        value {
+          type: 18276712176670506881
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "9"
+        }
+      }
+      components {
+        key: 665776623189629951
+        value {
+          type: 665776623189629951
+          component: "1"
+        }
+      }
+      components {
+        key: 5322000723261735567
+        value {
+          type: 5322000723261735567
+          component: "0"
+        }
+      }
+      components {
+        key: 5653939253203759928
+        value {
+          type: 5653939253203759928
+          component: "*\024\025\315\314\314=\03533\263>%\315\314L?-\000\000\200?2\024\025\315\314\314=\03533\263>%\315\314L?-\000\000\200?:\005-\000\000\200?B\005-\000\000\200?H\001"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\032\035\022\033\021\000\000\000\000\000\000\360?\031\000\000\000\000\000\000\340?!\232\231\231\231\231\231\311?"
+        }
+      }
+    }
+  }
+  entities {
+    key: 11
+    value {
+      id: 11
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "chassis_collision"
+        }
+      }
+      components {
+        key: -992030514186885319
+        value {
+          type: 17454713559522666297
+          component: "\032\021chassis_collision2\r\"\000*\t)\000\000\000\000\000\000\360?:\037\032\035\022\033\021\000\000\000\000\000\000\360?\031\000\000\000\000\000\000\340?!\232\231\231\231\231\231\311?"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "9"
+        }
+      }
+      components {
+        key: 4807123767067670551
+        value {
+          type: 4807123767067670551
+          component: "-"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\032\035\022\033\021\000\000\000\000\000\000\360?\031\000\000\000\000\000\000\340?!\232\231\231\231\231\231\311?"
+        }
+      }
+    }
+  }
+  entities {
+    key: 12
+    value {
+      id: 12
+      components {
+        key: -7567782760171863729
+        value {
+          type: 10878961313537687887
+          component: "\021\000\000\000\000\000\000\360?\032\r\"\000*\t)\000\000\000\000\000\000\360?!M\207;\004{9y?9M\207;\004{9y?I\n\327\243p=\n\207?"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0.35 0.31 0.15 -1.5708 3.6841e-17 -3.08149e-33"
+        }
+      }
+      components {
+        key: -4984255610533233528
+        value {
+          type: 13462488463176318088
+          component: "0"
+        }
+      }
+      components {
+        key: -3677718506378185967
+        value {
+          type: 14769025567331365649
+          component: "-"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "fl"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "8"
+        }
+      }
+    }
+  }
+  entities {
+    key: 13
+    value {
+      id: 13
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -5828171050081229676
+        value {
+          type: 12618573023628321940
+          component: "4294967295"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "fl_visual"
+        }
+      }
+      components {
+        key: -170031897039044735
+        value {
+          type: 18276712176670506881
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "12"
+        }
+      }
+      components {
+        key: 665776623189629951
+        value {
+          type: 665776623189629951
+          component: "1"
+        }
+      }
+      components {
+        key: 5322000723261735567
+        value {
+          type: 5322000723261735567
+          component: "0"
+        }
+      }
+      components {
+        key: 5653939253203759928
+        value {
+          type: 5653939253203759928
+          component: "*\024\025\217\302\365=\035\217\302\365=%\217\302\365=-\000\000\200?2\024\025\217\302\365=\035\217\302\365=%\217\302\365=-\000\000\200?:\005-\000\000\200?B\005-\000\000\200?H\001"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+    }
+  }
+  entities {
+    key: 14
+    value {
+      id: 14
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "fl_collision"
+        }
+      }
+      components {
+        key: -992030514186885319
+        value {
+          type: 17454713559522666297
+          component: "\032\014fl_collision2\r\"\000*\t)\000\000\000\000\000\000\360?:\026\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "12"
+        }
+      }
+      components {
+        key: 4807123767067670551
+        value {
+          type: 4807123767067670551
+          component: "-"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+    }
+  }
+  entities {
+    key: 15
+    value {
+      id: 15
+      components {
+        key: -7567782760171863729
+        value {
+          type: 10878961313537687887
+          component: "\021\000\000\000\000\000\000\360?\032\r\"\000*\t)\000\000\000\000\000\000\360?!M\207;\004{9y?9M\207;\004{9y?I\n\327\243p=\n\207?"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0.35 -0.31 0.15 -1.5708 3.98993e-17 0"
+        }
+      }
+      components {
+        key: -4984255610533233528
+        value {
+          type: 13462488463176318088
+          component: "0"
+        }
+      }
+      components {
+        key: -3677718506378185967
+        value {
+          type: 14769025567331365649
+          component: "-"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "fr"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "8"
+        }
+      }
+    }
+  }
+  entities {
+    key: 16
+    value {
+      id: 16
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -5828171050081229676
+        value {
+          type: 12618573023628321940
+          component: "4294967295"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "fr_visual"
+        }
+      }
+      components {
+        key: -170031897039044735
+        value {
+          type: 18276712176670506881
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "15"
+        }
+      }
+      components {
+        key: 665776623189629951
+        value {
+          type: 665776623189629951
+          component: "1"
+        }
+      }
+      components {
+        key: 5322000723261735567
+        value {
+          type: 5322000723261735567
+          component: "0"
+        }
+      }
+      components {
+        key: 5653939253203759928
+        value {
+          type: 5653939253203759928
+          component: "*\024\025\217\302\365=\035\217\302\365=%\217\302\365=-\000\000\200?2\024\025\217\302\365=\035\217\302\365=%\217\302\365=-\000\000\200?:\005-\000\000\200?B\005-\000\000\200?H\001"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+    }
+  }
+  entities {
+    key: 17
+    value {
+      id: 17
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "fr_collision"
+        }
+      }
+      components {
+        key: -992030514186885319
+        value {
+          type: 17454713559522666297
+          component: "\032\014fr_collision2\r\"\000*\t)\000\000\000\000\000\000\360?:\026\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "15"
+        }
+      }
+      components {
+        key: 4807123767067670551
+        value {
+          type: 4807123767067670551
+          component: "-"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+    }
+  }
+  entities {
+    key: 18
+    value {
+      id: 18
+      components {
+        key: -7567782760171863729
+        value {
+          type: 10878961313537687887
+          component: "\021\000\000\000\000\000\000\360?\032\r\"\000*\t)\000\000\000\000\000\000\360?!M\207;\004{9y?9M\207;\004{9y?I\n\327\243p=\n\207?"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "-0.35 0.31 0.15 -1.5708 3.74231e-17 0"
+        }
+      }
+      components {
+        key: -4984255610533233528
+        value {
+          type: 13462488463176318088
+          component: "0"
+        }
+      }
+      components {
+        key: -3677718506378185967
+        value {
+          type: 14769025567331365649
+          component: "-"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "rl"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "8"
+        }
+      }
+    }
+  }
+  entities {
+    key: 19
+    value {
+      id: 19
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -5828171050081229676
+        value {
+          type: 12618573023628321940
+          component: "4294967295"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "rl_visual"
+        }
+      }
+      components {
+        key: -170031897039044735
+        value {
+          type: 18276712176670506881
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "18"
+        }
+      }
+      components {
+        key: 665776623189629951
+        value {
+          type: 665776623189629951
+          component: "1"
+        }
+      }
+      components {
+        key: 5322000723261735567
+        value {
+          type: 5322000723261735567
+          component: "0"
+        }
+      }
+      components {
+        key: 5653939253203759928
+        value {
+          type: 5653939253203759928
+          component: "*\024\025\217\302\365=\035\217\302\365=%\217\302\365=-\000\000\200?2\024\025\217\302\365=\035\217\302\365=%\217\302\365=-\000\000\200?:\005-\000\000\200?B\005-\000\000\200?H\001"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+    }
+  }
+  entities {
+    key: 20
+    value {
+      id: 20
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "rl_collision"
+        }
+      }
+      components {
+        key: -992030514186885319
+        value {
+          type: 17454713559522666297
+          component: "\032\014rl_collision2\r\"\000*\t)\000\000\000\000\000\000\360?:\026\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "18"
+        }
+      }
+      components {
+        key: 4807123767067670551
+        value {
+          type: 4807123767067670551
+          component: "-"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+    }
+  }
+  entities {
+    key: 21
+    value {
+      id: 21
+      components {
+        key: -7567782760171863729
+        value {
+          type: 10878961313537687887
+          component: "\021\000\000\000\000\000\000\360?\032\r\"\000*\t)\000\000\000\000\000\000\360?!M\207;\004{9y?9M\207;\004{9y?I\n\327\243p=\n\207?"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "-0.35 -0.31 0.15 -1.5708 3.71449e-17 0"
+        }
+      }
+      components {
+        key: -4984255610533233528
+        value {
+          type: 13462488463176318088
+          component: "0"
+        }
+      }
+      components {
+        key: -3677718506378185967
+        value {
+          type: 14769025567331365649
+          component: "-"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "rr"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "8"
+        }
+      }
+    }
+  }
+  entities {
+    key: 22
+    value {
+      id: 22
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -5828171050081229676
+        value {
+          type: 12618573023628321940
+          component: "4294967295"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "rr_visual"
+        }
+      }
+      components {
+        key: -170031897039044735
+        value {
+          type: 18276712176670506881
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "21"
+        }
+      }
+      components {
+        key: 665776623189629951
+        value {
+          type: 665776623189629951
+          component: "1"
+        }
+      }
+      components {
+        key: 5322000723261735567
+        value {
+          type: 5322000723261735567
+          component: "0"
+        }
+      }
+      components {
+        key: 5653939253203759928
+        value {
+          type: 5653939253203759928
+          component: "*\024\025\217\302\365=\035\217\302\365=%\217\302\365=-\000\000\200?2\024\025\217\302\365=\035\217\302\365=%\217\302\365=-\000\000\200?:\005-\000\000\200?B\005-\000\000\200?H\001"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+    }
+  }
+  entities {
+    key: 23
+    value {
+      id: 23
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "rr_collision"
+        }
+      }
+      components {
+        key: -992030514186885319
+        value {
+          type: 17454713559522666297
+          component: "\032\014rr_collision2\r\"\000*\t)\000\000\000\000\000\000\360?:\026\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "21"
+        }
+      }
+      components {
+        key: 4807123767067670551
+        value {
+          type: 4807123767067670551
+          component: "-"
+        }
+      }
+      components {
+        key: 7625436923667245673
+        value {
+          type: 7625436923667245673
+          component: "\020\001\"\022\021333333\303?\031{\024\256G\341z\264?"
+        }
+      }
+    }
+  }
+  entities {
+    key: 24
+    value {
+      id: 24
+      components {
+        key: -7645209425785984105
+        value {
+          type: 10801534647923567511
+          component: "6"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -7019996967223444014
+        value {
+          type: 11426747106486107602
+          component: "chassis"
+        }
+      }
+      components {
+        key: -6495194767164233195
+        value {
+          type: 11951549306545318421
+          component: "-6.28319"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "fl_joint"
+        }
+      }
+      components {
+        key: -437766479680048574
+        value {
+          type: 18008977594029503042
+          component: "fl"
+        }
+      }
+      components {
+        key: -75373425752865265
+        value {
+          type: 18371370647956686351
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "8"
+        }
+      }
+      components {
+        key: 99696134570833896
+        value {
+          type: 99696134570833896
+          component: "\n\010\220q\313J2E\322<"
+        }
+      }
+      components {
+        key: 2137893832496196346
+        value {
+          type: 2137893832496196346
+          component: "\022\022\031\000\000\000\000\000\000\260<!\000\000\000\000\000\000\360?\031\000\200\3407y\303A\303!\000\200\3407y\303AC)\000\000\000\000\000\000$@1\000\000\000\000\000\000\360\177"
+        }
+      }
+      components {
+        key: 5279140706653459474
+        value {
+          type: 5279140706653459474
+        }
+      }
+    }
+  }
+  entities {
+    key: 25
+    value {
+      id: 25
+      components {
+        key: -7645209425785984105
+        value {
+          type: 10801534647923567511
+          component: "6"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -7019996967223444014
+        value {
+          type: 11426747106486107602
+          component: "chassis"
+        }
+      }
+      components {
+        key: -6495194767164233195
+        value {
+          type: 11951549306545318421
+          component: "-6.28319"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "fr_joint"
+        }
+      }
+      components {
+        key: -437766479680048574
+        value {
+          type: 18008977594029503042
+          component: "fr"
+        }
+      }
+      components {
+        key: -75373425752865265
+        value {
+          type: 18371370647956686351
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "8"
+        }
+      }
+      components {
+        key: 99696134570833896
+        value {
+          type: 99696134570833896
+          component: "\n\0107\033\177\370\033n\322<"
+        }
+      }
+      components {
+        key: 2137893832496196346
+        value {
+          type: 2137893832496196346
+          component: "\022\022\031\000\000\000\000\000\000\260<!\000\000\000\000\000\000\360?\031\000\200\3407y\303A\303!\000\200\3407y\303AC)\000\000\000\000\000\000$@1\000\000\000\000\000\000\360\177"
+        }
+      }
+      components {
+        key: 5279140706653459474
+        value {
+          type: 5279140706653459474
+        }
+      }
+    }
+  }
+  entities {
+    key: 26
+    value {
+      id: 26
+      components {
+        key: -7645209425785984105
+        value {
+          type: 10801534647923567511
+          component: "6"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -7019996967223444014
+        value {
+          type: 11426747106486107602
+          component: "chassis"
+        }
+      }
+      components {
+        key: -6495194767164233195
+        value {
+          type: 11951549306545318421
+          component: "-6.28319"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "rl_joint"
+        }
+      }
+      components {
+        key: -437766479680048574
+        value {
+          type: 18008977594029503042
+          component: "rl"
+        }
+      }
+      components {
+        key: -75373425752865265
+        value {
+          type: 18371370647956686351
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "8"
+        }
+      }
+      components {
+        key: 99696134570833896
+        value {
+          type: 99696134570833896
+          component: "\n\010\010T\343\334\311M\322<"
+        }
+      }
+      components {
+        key: 2137893832496196346
+        value {
+          type: 2137893832496196346
+          component: "\022\022\031\000\000\000\000\000\000\260<!\000\000\000\000\000\000\360?\031\000\200\3407y\303A\303!\000\200\3407y\303AC)\000\000\000\000\000\000$@1\000\000\000\000\000\000\360\177"
+        }
+      }
+      components {
+        key: 5279140706653459474
+        value {
+          type: 5279140706653459474
+        }
+      }
+    }
+  }
+  entities {
+    key: 27
+    value {
+      id: 27
+      components {
+        key: -7645209425785984105
+        value {
+          type: 10801534647923567511
+          component: "6"
+        }
+      }
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -7019996967223444014
+        value {
+          type: 11426747106486107602
+          component: "chassis"
+        }
+      }
+      components {
+        key: -6495194767164233195
+        value {
+          type: 11951549306545318421
+          component: "-6.28319"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "rr_joint"
+        }
+      }
+      components {
+        key: -437766479680048574
+        value {
+          type: 18008977594029503042
+          component: "rr"
+        }
+      }
+      components {
+        key: -75373425752865265
+        value {
+          type: 18371370647956686351
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "8"
+        }
+      }
+      components {
+        key: 99696134570833896
+        value {
+          type: 99696134570833896
+          component: "\n\010\254?wX;a\322<"
+        }
+      }
+      components {
+        key: 2137893832496196346
+        value {
+          type: 2137893832496196346
+          component: "\022\022\031\000\000\000\000\000\000\260<!\000\000\000\000\000\000\360?\031\000\200\3407y\303A\303!\000\200\3407y\303AC)\000\000\000\000\000\000$@1\000\000\000\000\000\000\360\177"
+        }
+      }
+      components {
+        key: 5279140706653459474
+        value {
+          type: 5279140706653459474
+        }
+      }
+    }
+  }
+  entities {
+    key: 28
+    value {
+      id: 28
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 10 0 0 0"
+        }
+      }
+      components {
+        key: -3852985885258209233
+        value {
+          type: 14593758188451342383
+          component: "directional"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "sun"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "1"
+        }
+      }
+      components {
+        key: 599184545698878551
+        value {
+          type: 599184545698878551
+          component: "\022\003sun\030\002\"\026\"\t!\000\000\000\000\000\000$@*\t)\000\000\000\000\000\000\360?*\024\025fff?\035fff?%fff?-\000\000\200?2\024\025\315\314\314=\035\315\314\314=%\315\314\314=-\000\000\200?=\000\000\200?E\000\000\200?R\033\021\000\000\000\000\000\000\340\277\031\232\231\231\231\231\231\311?!\000\000\000\000\000\000\360\277]\000\000 A\225\001\000\000\200?\240\001\001"
+        }
+      }
+    }
+  }
+  entities {
+    key: 29
+    value {
+      id: 29
+      components {
+        key: -7527930132038368260
+        value {
+          type: 10918813941671183356
+          component: "0 0 0 0 0 0"
+        }
+      }
+      components {
+        key: -998690179357215250
+        value {
+          type: 17448053894352336366
+          component: "sunVisual"
+        }
+      }
+      components {
+        key: -170031897039044735
+        value {
+          type: 18276712176670506881
+          component: "-"
+        }
+      }
+      components {
+        key: 50322453549405034
+        value {
+          type: 50322453549405034
+          component: "28"
+        }
+      }
+      components {
+        key: 665776623189629951
+        value {
+          type: 665776623189629951
+          component: "0"
+        }
+      }
+      components {
+        key: 5322000723261735567
+        value {
+          type: 5322000723261735567
+          component: "0"
+        }
+      }
+    }
+  }
+}
+

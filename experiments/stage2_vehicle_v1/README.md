@@ -26,13 +26,12 @@
 惯量假设为均质长方体和实心圆柱，交叉项为0；公式为 Ixx=m(y²+z²)/12 等，以及圆柱 Izz=mr²/2、Ixx=Iyy=m(3r²+w²)/12。无轮胎弹性、土壤沉陷或真实轮胎标定。DART接触求解使用默认求解器；只明确配置摩擦、滑移柔度和恢复系数，不假装支持任意 ODE kp/kd。
 
 ## 编译、生成、运行
-系统安装有 g++ 时：
+使用系统 `/usr/bin/g++` 和 `/usr/bin/cmake`：
 ```bash
 cd ~/Projects/offroad_rl/experiments/stage2_vehicle_v1
 python3 scripts/generate.py
 SDF_PATH="$PWD/models" gz sdf -k worlds/flat.sdf
-cmake -S . -B build
-cmake --build build -j2
+bash scripts/build.sh
 bash scripts/run.sh
 ```
 run.sh 默认暂停加载；不要在本阶段点击播放。命令使用独立 GZ_PARTITION=offroad_stage2_v1，资源和插件路径只作用于该进程。所有新文件都在本目录。参数修改后需重新生成 SDF 并重新启动。
@@ -64,9 +63,49 @@ gz topic -e -t /four_wheel/body_twist
 ```
 后续阶段才发送非零驱动/制动并运行物理测试。没有加入 PID、Gym、SAC 或正式测试。
 
-## 本机实际编译方式
-本机缺 g++，经用户授权后尝试 sudo apt 安装，但 sudo 需要交互密码，因此未改变系统包状态。通过 apt 下载官方 `g++-13-x86-64-linux-gnu` 13.3.0-6ubuntu2~24.04.1 并解压至 toolchain/root，复用已有 gcc-13 和 libstdc++-13-dev；scripts/cxx-local.sh 配置本地编译器路径。
+## 只读服务查询
 
-本机直接执行 `bash scripts/build.sh` 即可重新编译。该脚本使用 /usr/bin/cmake 和系统依赖，避免当前 Conda 的旧 Protobuf 与 Gazebo 头文件冲突。build/ 与 toolchain/ 是本机产物，不必提交；迁移到其他机器需要安装兼容 g++ 或另行提供编译器。完整构建源文件均保留。
+先运行现有场景，再在另一终端执行以下命令。通信分区与 `run.sh` 一致，不启动第二个服务端。
+
+```bash
+export GZ_PARTITION=offroad_stage2_v1
+
+# 先核对当前服务公布的请求、响应类型。
+gz service --info --service /world/stage2/scene/info
+gz service --info --service /world/stage2/state
+
+# 场景：gz.msgs.Empty -> gz.msgs.Scene
+gz service --service /world/stage2/scene/info \
+  --reqtype gz.msgs.Empty --reptype gz.msgs.Scene \
+  --timeout 5000 --req ''
+
+# 仿真状态：gz.msgs.Empty -> gz.msgs.SerializedStepMap
+gz service --service /world/stage2/state \
+  --reqtype gz.msgs.Empty --reptype gz.msgs.SerializedStepMap \
+  --timeout 5000 --req ''
+```
+
+`--reqtype` / `--reptype` 指定消息类型，`--req` 指定请求内容；Empty 使用空字符串。这两项查询不改变暂停状态、位姿或控制指令。返回状态中的 `stats` 给出仿真时间、迭代数和暂停状态；protobuf 文本可能省略默认值，例如 `paused: false`。
+
+## Qt 文件对话框警告
+
+2026-11-17 已在系统 Qt 5.15.13 的独立最小程序中复现 `DefaultFileDialog.qml` 的 `implicitHeight binding loop`，无需加载 Gazebo 或车辆。当前 Sim 8.15.0 / gz-gui 8.4.0 的新 GUI 客户端同样复现。基础样式测试无效，未找到可靠的项目级修复，**警告仍存在**。
+
+保持原启动脚本及系统 Qt 不变，不屏蔽日志、不添加样式环境变量。具体版本、来源、只读查询结果，以及临时 GUI 退出时发生的独立异常，见 CHECKS.md 的“GUI 与服务复核”记录。
+
+## 本机实际编译方式
+系统编译器为 `/usr/bin/g++` 13.3.0。执行 `bash scripts/build.sh` 即可重新配置和编译；脚本固定使用系统编译器和 CMake，不含编译器回退逻辑。
+
+脚本保留 `PATH=/usr/bin:/bin`，使 CMake 查找系统构建工具与依赖。2026-11-17 在独立目录验证：不设置 `CMAKE_IGNORE_PREFIX_PATH` 仍可配置、编译成功，因此已删除对 Anaconda 路径的排除配置。Python 的 Conda 配置不受影响。`build/` 是本机生成产物，不必提交；迁移机器需安装系统 C++ 编译器和 Gazebo 开发依赖。
 
 检查结果见 CHECKS.md；原始日志在 logs/。GUI 已加载并聚焦车辆，保持暂停。
+
+## VS Code 头文件提示修复（2026-11-17）
+
+构建与编辑器均使用系统 `/usr/bin/g++`。
+
+CMake 现在生成 `build/compile_commands.json`，项目根目录的 `.vscode/settings.json` 已让 C/C++ 扩展读取它。Gazebo 的版本化头文件路径和宏定义由真实编译命令提供，无需手工逐项添加 includePath，也没有关闭错误检查。
+
+用 VS Code 打开整个 `offroad_rl` 文件夹，运行 `bash experiments/stage2_vehicle_v1/scripts/build.sh`。若编辑器仍显示旧的 C/C++(1696) 红线，按 `Ctrl+Shift+P`，执行 `Developer: Reload Window`（开发人员：重新加载窗口）；仍有缓存时执行 `C/C++: Reset IntelliSense Database`。
+
+配置方式依据 [VS Code 官方 IntelliSense 文档](https://code.visualstudio.com/docs/cpp/configure-intellisense)。编译成功不等同于车辆动力学验证。

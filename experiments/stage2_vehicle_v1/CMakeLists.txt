@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 project(offroad_stage2 LANGUAGES CXX)
+# Share the actual dependency include paths and defines with editor tooling.
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 find_package(gz-sim8 8.15 REQUIRED)
 find_package(gz-plugin2 REQUIRED COMPONENTS register)
 find_package(gz-transport13 REQUIRED)

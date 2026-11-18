@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "error": "World step request rejected",
+  "server_command": [
+    "/usr/bin/gz",
+    "sim",
+    "-s",
+    "--seed",
+    "42",
+    "-v",
+    "4",
+    "/home/allin/Projects/offroad_rl/experiments/stage2_physics_v1/results/run_20261117_03/rest/baseline/world.sdf"
+  ]
+}

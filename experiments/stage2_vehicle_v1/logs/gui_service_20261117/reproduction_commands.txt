@@ -1,0 +1,8 @@
+# Diagnostic source is archived here, not part of the vehicle build.
+/usr/bin/g++ -fPIC qt_dialog_probe.cc -o /tmp/offroad-qt-dialog-probe $(/usr/bin/pkg-config --cflags --libs Qt5Widgets Qt5Qml)
+/tmp/offroad-qt-dialog-probe
+# Single-process style comparison only; not persisted:
+QT_QUICK_CONTROLS_STYLE=Base /tmp/offroad-qt-dialog-probe
+# Temporary client attached to the existing server; observed signal-exit failure is documented:
+GZ_PARTITION=offroad_stage2_v1 timeout --signal=INT --kill-after=5s 35s gz sim -g -v 4
+# The normal project launcher remains unchanged. Read-only service commands are in README.md.

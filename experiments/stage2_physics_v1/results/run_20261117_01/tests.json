@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "batch_steps": 100,
+  "step_s": 0.001,
+  "settle_s": 2.0,
+  "drive_nm_per_wheel": 1.0,
+  "brake_nm_per_wheel": 1.0,
+  "heavy_chassis_mass_kg": 40.0,
+  "slope_deg": 5.0,
+  "tests": {
+    "rest": [[5.0, 0.0, 0.0]],
+    "acceleration": [[2.0, 0.0, 0.0], [6.0, 1.0, 0.0], [7.0, 0.0, 0.0]],
+    "braking": [[2.0, 0.0, 0.0], [5.0, 1.0, 0.0], [10.0, 0.0, 1.0]],
+    "mass": [[2.0, 0.0, 0.0], [6.0, 1.0, 0.0], [7.0, 0.0, 0.0]],
+    "slope": [[6.0, 0.0, 0.0]]
+  },
+  "thresholds": {
+    "penetration_m": 0.005, "tilt_rad": 0.10, "rest_speed_m_s": 0.01,
+    "rest_height_range_m": 0.003, "wheel_contact_fraction": 0.95,
+    "load_relative_error": 0.05, "acceleration_relative_error": 0.15,
+    "torque_error_nm": 0.000001, "brake_final_speed_m_s": 0.03,
+    "brake_reverse_speed_m_s": -0.05, "momentum_relative_error": 0.10,
+    "lateral_m": 0.05, "slip_speed_m_s": 0.10
+  }
+}

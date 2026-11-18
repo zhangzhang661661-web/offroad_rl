@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "simulation_seconds": 5.0,
+  "server_command": [
+    "/usr/bin/gz",
+    "sim",
+    "-s",
+    "--seed",
+    "42",
+    "-v",
+    "4",
+    "/home/allin/Projects/offroad_rl/experiments/stage2_physics_v1/results/run_20261117_04/rest/baseline/world.sdf"
+  ]
+}
