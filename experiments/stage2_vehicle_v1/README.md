@@ -109,3 +109,9 @@ CMake 现在生成 `build/compile_commands.json`，项目根目录的 `.vscode/s
 用 VS Code 打开整个 `offroad_rl` 文件夹，运行 `bash experiments/stage2_vehicle_v1/scripts/build.sh`。若编辑器仍显示旧的 C/C++(1696) 红线，按 `Ctrl+Shift+P`，执行 `Developer: Reload Window`（开发人员：重新加载窗口）；仍有缓存时执行 `C/C++: Reset IntelliSense Database`。
 
 配置方式依据 [VS Code 官方 IntelliSense 文档](https://code.visualstudio.com/docs/cpp/configure-intellisense)。编译成功不等同于车辆动力学验证。
+
+## 2026-11-18：基础物理测试入口
+
+本目录继续保存基准车辆，原先“仅加载、不运行物理测试”的说明是建模阶段历史边界。现在的测试入口是项目根目录 `scripts/test_vehicle.py`，使用独立分区和实验SDF，不覆盖本目录模型。完整构建及逐项运行命令见项目根目录 README。
+
+本轮只运行静置测试，结果位于根目录 `results/vehicle_checks_20261118/rest/`。旧手动数据仍保存在本目录 `results/static/`；旧静置入口已删除，统一使用根目录 `scripts/test_vehicle.py`。其余四项待用户确认后逐项实测。
