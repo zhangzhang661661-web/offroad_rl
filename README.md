@@ -2,6 +2,8 @@
 
 本项目使用 Gazebo Harmonic 研究四轮车辆的纵向速度控制。目前可以在平地场景加载车辆，并向四个车轮分别发送驱动和制动扭矩。已使用的环境为 Ubuntu 24.04、Gazebo Sim 8.15.0 和系统 G++ 13.3.0。
 
+当前 Gazebo 测试与绘图统一使用 `/usr/bin/python3`。绘图依赖通过 `sudo apt install python3-matplotlib` 安装，运行测试前可用 `conda deactivate` 退出已激活的 Conda 环境。
+
 ## 启动
 
 ```bash
