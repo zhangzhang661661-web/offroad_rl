@@ -13,6 +13,7 @@
 #include <gz/transport/Node.hh>
 #include <gz/msgs/double.pb.h>
 #include <gz/msgs/double_v.pb.h>
+#include <gz/msgs/float_v.pb.h>
 #include <gz/msgs/twist.pb.h>
 #include <gz/common/Console.hh>
 namespace offroad {
@@ -22,7 +23,7 @@ class FourWheelSystem : public gz::sim::System,
  std::array<gz::sim::Joint,4> joints;
  gz::sim::Link chassis;
  gz::transport::Node node;
- gz::transport::Node::Publisher velocityPub, torquePub, commandPub;
+ gz::transport::Node::Publisher velocityPub, torquePub, commandPub, statePub;
  std::mutex mutex;
  std::array<double,8> commands{}, receivedAt{};
  double now=0, driveMax=0, brakeMax=0, epsilon=0, timeout=0;
@@ -57,6 +58,7 @@ class FourWheelSystem : public gz::sim::System,
   velocityPub=node.Advertise<gz::msgs::Twist>("/four_wheel/body_twist");
   torquePub=node.Advertise<gz::msgs::Double_V>("/four_wheel/applied_nm");
   commandPub=node.Advertise<gz::msgs::Double_V>("/four_wheel/accepted_commands");
+  statePub=node.Advertise<gz::msgs::Float_V>("/four_wheel/applied_state");
   ready=true; gzmsg << "FourWheelSystem ready: 4 torque joints, 8 command subscriptions; no velocity actuation\n";
  }
  public: void Reset(const gz::sim::UpdateInfo &,gz::sim::EntityComponentManager &ecm) override {
@@ -95,6 +97,19 @@ class FourWheelSystem : public gz::sim::System,
   gz::msgs::Double_V torques, accepted;
   {std::lock_guard<std::mutex> lock(mutex); for(double x:applied) torques.add_data(x); for(double x:commands) accepted.add_data(x);}
   torquePub.Publish(torques); commandPub.Publish(accepted);
+  // Observation only: last applied torques and current joint velocities.
+  // Float_V has a Header; the legacy Double_V feedback remains available.
+  gz::msgs::Float_V state;
+  const auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(info.simTime).count();
+  state.mutable_header()->mutable_stamp()->set_sec(ns/1000000000);
+  state.mutable_header()->mutable_stamp()->set_nsec(ns%1000000000);
+  for(double value:torques.data()) state.add_data(value);
+  for(const auto &joint:joints) {
+   const auto velocity=joint.Velocity(ecm);
+   if(!velocity || velocity->empty()) return;
+   state.add_data((*velocity)[0]);
+  }
+  statePub.Publish(state);
  }
 };
 }

@@ -1,0 +1,80 @@
+# slope 动力学与采集检查 PASS
+
+运行命令 `/usr/bin/python3 scripts/test_vehicle.py slope --gui`
+
+Gazebo Sim 8.15.0，seed=42，物理步长0.001 s。
+启动发现阶段保持暂停，准备就绪后只解除暂停一次，随后连续运行。
+使用Gazebo原生--iterations限制5000步（5 s）或9000步（9 s），服务端自行结束，结束时刻不依赖Python停止请求。
+drive/mass在2 s切换为每轮+1 N·m；brake在5 s切为每轮1 N·m制动幅值、驱动归零；rest/slope均为零。
+CSV phase表示预定阶段，0静置、1驱动、2制动、3坡道自由运动。
+
+## 判断
+
+- PASS 24 kg 状态完整、有限且时间递增（覆盖起止50 ms内，最大间隔≤50 ms）
+- PASS 24 kg 带时间戳扭矩连续覆盖（最大间隔≤10 ms）
+- PASS 24 kg 仿真区间未暂停
+- PASS 24 kg 指令刷新间隔≤50 ms且无通信错误
+- PASS 24 kg 零驱动、零制动，实测扭矩为零
+- PASS 24 kg 几何穿透≤2 mm，横滚及相对坡面俯仰≤5°
+- PASS 24 kg 2 s后法向高度极差≤2 mm
+- PASS 24 kg 5°坡道无驱动后退下滑
+- PASS 24 kg 下滑平均加速度为负，量级在重力参考0.2–1.5倍
+
+## 关键结果
+
+- 302 组精确时间戳同步样本，0.001000–4.998000 s，最大间隔 0.018000 s。
+- 指令最大仿真时间刷新间隔 0.020000 s；停机前最后观测仿真时间 5.000000 s。
+- 最大采样穿透 0.044949 mm；2 s后法向高度极差 1.23901e-10 mm；最大姿态偏差 2.22395e-09°。
+- 坡道末速 -3.94457 m/s，平均加速度 -0.789229 m/s²，重力参考 -0.854998 m/s²，末俯仰 -5°。
+
+## 进程运行检查 PASS
+
+- 24 kg Server退出码 0；GUI退出码 0；通信分区 offroad_slope_21714_1。
+
+GUI采用已验证的进程级D-Bus隔离和内存偏好设置以规避Qt退出崩溃，该窗口读屏和桌面偏好持久化受限。
+GUI加载后等待终端Enter开始；服务端完成限定步数后自行退出，窗口保留，手动关闭后保存报告。
+异常中断时清理仍运行的进程；真实退出码保留。
+GUI退出状态独立于动力学结果；运行期间GUI异常会另记通信/运行错误。
+
+## 数据来源和精度
+
+车身速度来自body_twist，位置姿态来自pose/info。对模型和Link相对位姿组合，姿态、速度、
+applied_state仅按完全相同的仿真时间戳取交集；最大缺口超过50 ms判失败。
+新观测话题 /four_wheel/applied_state 类型gz.msgs.Float_V，Header为PostUpdate仿真时刻，
+data顺序为fl/fr/rl/rr的实际执行器合扭矩(N·m)，再接四轮关节速度(rad/s)。
+数据为Float_V的float32精度；扭矩是本步传入Joint::SetForce的值，轮地牵引力和接触力未测量。
+原无时间戳反馈不参与时间匹配。
+
+指令以每20 ms观测仿真时间刷新，并在阶段切换时立即发送。CSV的drive_command_nm/brake_command_nm
+表示在command_observed_sim_s对应的仿真时间回调中发出的指令，非执行器接收时刻。
+外部Python调度和话题传输无法保证严格1 ms同步。报告用高频带时间戳实际扭矩逐轮寻找生效时间，
+要求无提前切换且延迟≤50 ms，检测50 ms允许切换区间以外的稳定扭矩丢失，超限判失败。
+制动切换存在短暂异步到达窗口，幅值误差按现有平滑制动规律与轮速核对，2e-2 N·m容差允许
+PreUpdate读轮速与PostUpdate当前轮速相差一个物理步；同时独立检查耗散方向。
+上述时序指标是本次实测验收，无法保证任意机器负载下仍达标。
+
+加速度采用真实纵向速度在约0.1 s窗口上的差分（边界单边），用于降低数值噪声，
+切换附近会平滑阶跃，数据没有据此修改速度。车轮轮速直接读现有关节物理状态。
+穿透由真实圆柱姿态、半径和宽度计算相对坡面最低点，非接触求解器深度。
+2 mm穿透、高度极差，0.01 m/s稳定速度及5°姿态阈值沿用原基础判断。
+4τ/(rm)和−g·sin坡角仅提供理想量级，车轮转动惯量、接触和滑移影响实际响应；
+质量对照未测实际净牵引力，不能验证严格质量反比关系。
+mass仅在临时世界修改车身质量与惯量；wheel质量、基准文件及接触参数保持原值。
+
+## 复现信息
+
+配置 `{"chassis_mass": 20.0, "chassis_size": [1.0, 0.5, 0.2], "chassis_z": 0.3, "wheel_mass": 1.0, "wheel_radius": 0.15, "wheel_width": 0.08, "wheelbase": 0.7, "track": 0.62, "spawn_clearance": 0.002, "ground_mu": 0.8, "ground_mu2": 0.8, "wheel_mu": 0.8, "wheel_mu2": 0.8, "slip1": 0.0, "slip2": 0.0, "restitution": 0.0, "max_drive_nm": 5.0, "max_brake_nm": 5.0, "brake_regularization_rad_s": 0.5, "command_timeout_sim_s": 0.5, "step_size_s": 0.001, "seed": 42}`
+
+- configs/vehicle.json SHA256 1eaf554e84a364679e6f8d2a890d9ee48099169efd7248cb330b4209e78fee27
+- models/four_wheel/model.sdf SHA256 4826f6756ff7e592dcda839591774ee3d17bb58f4b404c026b51fe1a5e7c865f
+- models/four_wheel/FourWheelSystem.cc SHA256 4200898461aa2b37be7347267f671c5de8a8d5fe0a4090c7959aa8ca6bfcf316
+- build/libFourWheelSystem.so SHA256 9b3770ea487511b9ff8ad439688bcafc30760684b00c9dc7c129fb03fb535d38
+- scenes/flat/flat.sdf SHA256 bcb1d0430b8a48c985b0005ed49731d84d95511aa30a0dd30b831667de784808
+- scripts/test_vehicle.py SHA256 9049107f849cdc776f55186175e0fb6a66b70f371ad176a02139887025a95331
+- scenes/slope/slope.sdf SHA256 ca7e771c210ac90b7880bb3bd26ba3dcb9db9864e894259bb83a1c0f8a754270
+
+服务端输出
+
+```text
+[1;33m[Wrn] [Component.hh:144] [0m[1;33mTrying to serialize component with data type [[0m[1;33mSt6vectorIdSaIdEE[0m[1;33m], which doesn't have [0m[1;33m`operator<<`. Component will not be serialized.[0m[1;33m[0m
+```

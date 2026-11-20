@@ -57,7 +57,7 @@ cd ~/Projects/offroad_rl
 
 结果目录：`results/slope/`。
 
-> **说明：** `--gui` 表示请求显示 Gazebo 图形界面，前提是当前测试脚本支持该参数。静置测试使用已确认的无 GUI 命令；如果静置测试也支持 `--gui`，可在末尾加上。若已有结果目录，脚本可能拒绝覆盖：先查看现有的 CSV、曲线和报告，不要直接删除成果。
+> 每次运行会在对应测试目录下创建一个以运行时间命名的子目录。例如制动结果保存在 `results/brake/20261121_143000_123456/`。`--gui` 显示 Gazebo 窗口，省略该参数则使用无 GUI 模式。
 
 ## 3. `/usr/bin/python3` 是什么？
 
@@ -76,9 +76,10 @@ cd ~/Projects/offroad_rl
 
 ```text
 results/<测试名称>/
-├── timeseries.csv  # 原始采样数据
-├── curves.png      # 物理量随时间变化曲线
-└── report.md       # PASS/FAIL 与异常诊断
+└── <运行时间>/
+    ├── timeseries.csv  # 原始采样数据
+    ├── curves.png      # 物理量随时间变化曲线
+    └── report.md       # PASS/FAIL 与异常诊断
 ```
 
 只有实际已运行并成功生成的数据才会出现在对应目录中。运行完成后先检查 `report.md`，再对照曲线与 CSV 分析是否符合物理规律。
