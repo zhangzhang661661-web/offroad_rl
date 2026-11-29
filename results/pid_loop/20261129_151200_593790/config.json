@@ -1,0 +1,40 @@
+{
+  "experiment": {
+    "duration_s": 20,
+    "target_speed_m_s": 3.0,
+    "kp": 50.0,
+    "ki": 28.0,
+    "kd": 0.2,
+    "refresh_s": 0.02
+  },
+  "vehicle": {
+    "chassis_mass": 20.0,
+    "chassis_size": [
+      1.0,
+      0.5,
+      0.2
+    ],
+    "chassis_z": 0.3,
+    "wheel_mass": 1.0,
+    "wheel_radius": 0.15,
+    "wheel_width": 0.08,
+    "wheelbase": 0.7,
+    "track": 0.62,
+    "spawn_clearance": 0.002,
+    "ground_mu": 0.8,
+    "ground_mu2": 0.8,
+    "wheel_mu": 0.8,
+    "wheel_mu2": 0.8,
+    "slip1": 0.0,
+    "slip2": 0.0,
+    "restitution": 0.0,
+    "max_drive_nm": 5.0,
+    "max_brake_nm": 5.0,
+    "brake_regularization_rad_s": 0.5,
+    "command_timeout_sim_s": 0.5,
+    "step_size_s": 0.001,
+    "seed": 42
+  },
+  "scene": "scenes/flat/flat2.sdf",
+  "physics_step_s": 0.001
+}

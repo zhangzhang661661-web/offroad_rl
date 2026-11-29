@@ -1,6 +1,6 @@
 # 四轮车物理测试运行命令
 
-本文件记录吴老师要求的五项基础物理测试。**所有命令都从项目根目录运行**，测试程序统一为 `scripts/test_vehicle.py`。
+本文件记录吴老师要求的五项基础物理测试。**所有命令都从项目根目录运行**，测试程序统一为 `scripts/stage2/test_vehicle.py`。
 
 ## 1. 进入项目
 
@@ -8,7 +8,7 @@
 cd ~/Projects/offroad_rl
 ```
 
-无需提前执行 `bash scripts/run.sh`：自动测试脚本会自行启动和管理 Gazebo 仿真（以当前脚本实现为准）。
+无需提前执行 `bash scripts/stage2/run.sh`：自动测试脚本会自行启动和管理 Gazebo 仿真（以当前脚本实现为准）。
 
 ## 2. 五项测试
 
@@ -16,55 +16,55 @@ cd ~/Projects/offroad_rl
 检查车辆是否明显穿地、持续跳动或无故翻转。
 
 ```bash
-/usr/bin/python3 scripts/test_vehicle.py rest --gui
+/usr/bin/python3 scripts/stage2/test_vehicle.py rest --gui
 ```
 
-结果目录：`results/rest/`。
+结果目录：`results/stage2/rest/`。
 
 ### ② 固定驱动（drive）
 给车轮施加恒定驱动扭矩，检查车辆是否合理加速。
 
 ```bash
-/usr/bin/python3 scripts/test_vehicle.py drive --gui
+/usr/bin/python3 scripts/stage2/test_vehicle.py drive --gui
 ```
 
-结果目录：`results/drive/`。
+结果目录：`results/stage2/drive/`。
 
 ### ③ 固定制动（brake）
 车辆先加速，再施加制动，检查速度是否下降、制动方向是否正确。
 
 ```bash
-/usr/bin/python3 scripts/test_vehicle.py brake --gui
+/usr/bin/python3 scripts/stage2/test_vehicle.py brake --gui
 ```
 
-结果目录：`results/brake/`。
+结果目录：`results/stage2/brake/`。
 
 ### ④ 变质量（mass）
 改变车辆质量，对比相同测试条件下的加速响应。
 
 ```bash
-/usr/bin/python3 scripts/test_vehicle.py mass --gui
+/usr/bin/python3 scripts/stage2/test_vehicle.py mass --gui
 ```
 
-结果目录：`results/mass/`。
+结果目录：`results/stage2/mass/`。
 
 ### ⑤ 固定坡道（slope）
 检查车辆在坡道上的运动及驱动力不足时的响应。
 
 ```bash
-/usr/bin/python3 scripts/test_vehicle.py slope --gui
+/usr/bin/python3 scripts/stage2/test_vehicle.py slope --gui
 ```
 
-结果目录：`results/slope/`。
+结果目录：`results/stage2/slope/`。
 
-> 每次运行会在对应测试目录下创建一个以运行时间命名的子目录。例如制动结果保存在 `results/brake/20261121_143000_123456/`。`--gui` 显示 Gazebo 窗口，省略该参数则使用无 GUI 模式。
+> 每次运行会在对应测试目录下创建一个以运行时间命名的子目录。例如制动结果保存在 `results/stage2/brake/20261121_143000_123456/`。`--gui` 显示 Gazebo 窗口，省略该参数则使用无 GUI 模式。
 
 ## 3. `/usr/bin/python3` 是什么？
 
 - `/usr/bin/`：Linux 系统中存放很多可执行程序的目录。
 - `python3`：其中的 Python 3 解释器。
 - `/usr/bin/python3`：**明确指定使用系统自带的 Python 3** 来运行脚本。
-- `scripts/test_vehicle.py`：交给 Python 执行的测试程序。
+- `scripts/stage2/test_vehicle.py`：交给 Python 执行的测试程序。
 - `rest`、`drive` 等：传给测试程序的测试类型参数。
 - `--gui`：由测试脚本解析的选项，通常用于打开 Gazebo 图形界面。
 
@@ -75,7 +75,7 @@ cd ~/Projects/offroad_rl
 通常每项测试会输出：
 
 ```text
-results/<测试名称>/
+results/stage2/<测试名称>/
 └── <运行时间>/
     ├── timeseries.csv  # 原始采样数据
     ├── curves.png      # 物理量随时间变化曲线

@@ -3,7 +3,7 @@
 import json, math
 from pathlib import Path
 import xml.etree.ElementTree as E
-P=Path(__file__).resolve().parents[1]
+P=Path(__file__).resolve().parents[2]
 c=json.loads((P/'configs/vehicle.json').read_text())
 def el(p,t,v=None,**a):
  e=E.SubElement(p,t,a)

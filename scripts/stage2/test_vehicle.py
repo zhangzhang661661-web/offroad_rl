@@ -17,8 +17,8 @@ import threading
 import time
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results/rest"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "results/stage2/rest"
 TEST = "rest"
 WHEELS = ("fl", "fr", "rl", "rr")
 
@@ -256,7 +256,7 @@ def collect(config, mass_factor):
         deadline = time.monotonic() + 10
         while 0 not in velocities or 0 not in feedback:
             if time.monotonic() > deadline:
-                raise RuntimeError("Stamped feedback unavailable; run bash scripts/build.sh.")
+                raise RuntimeError("Stamped feedback unavailable; run bash scripts/stage2/build.sh.")
             time.sleep(.02)
         if gui is not None:
             input("Gazebo 已准备就绪。回到终端按 Enter 开始测试，播放由脚本控制。")
@@ -465,7 +465,7 @@ def evaluate(run, config):
 
 def main():
     if not (ROOT / "build/libFourWheelSystem.so").exists():
-        raise RuntimeError("Run bash scripts/build.sh first.")
+        raise RuntimeError("Run bash scripts/stage2/build.sh first.")
     config = json.loads((ROOT / "configs/vehicle.json").read_text())
     runs, checks, metrics, runtime = [], {}, [], []
     for factor in ((1, 2) if TEST == "mass" else (1,)):
@@ -509,7 +509,7 @@ def main():
     hashes = "\n".join(f"- {p.relative_to(ROOT)} SHA256 {hashlib.sha256(p.read_bytes()).hexdigest()}" for p in paths)
     report = f"""# {TEST} 动力学与采集检查 {'PASS' if passed else 'FAIL'}
 
-运行命令 `/usr/bin/python3 scripts/test_vehicle.py {TEST}{' --gui' if args.gui else ''}`
+运行命令 `/usr/bin/python3 scripts/stage2/test_vehicle.py {TEST}{' --gui' if args.gui else ''}`
 
 Gazebo Sim {versions}，seed={config['seed']}，物理步长0.001 s。
 启动发现阶段保持暂停，准备就绪后只解除暂停一次，随后连续运行。
@@ -584,7 +584,7 @@ if __name__=="__main__":
     parser.add_argument("--gui",action="store_true",help="Show Gazebo; press Enter to start, close the window manually")
     args = parser.parse_args()
     TEST = args.test
-    OUT = ROOT/"results"/TEST/datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    OUT = ROOT/"results"/"stage2"/TEST/datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     try:
         sys.exit(main())
     except Exception as error:

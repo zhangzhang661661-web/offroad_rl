@@ -8,11 +8,11 @@
 
 ```bash
 cd ~/Projects/offroad_rl
-bash scripts/build.sh
-bash scripts/run.sh
+bash scripts/stage2/build.sh
+bash scripts/stage2/run.sh
 ```
 
-首次使用或修改 C++ 插件后运行构建脚本，日常启动只需运行 `bash scripts/run.sh`。Gazebo 默认暂停，点击左下角 ▶ 开始仿真。
+首次使用或修改 C++ 插件后运行构建脚本，日常启动只需运行 `bash scripts/stage2/run.sh`。Gazebo 默认暂停，点击左下角 ▶ 开始仿真。
 
 ## 目录
 
@@ -21,13 +21,13 @@ bash scripts/run.sh
 | `configs/vehicle.json` | 车辆尺寸、质量、扭矩限幅和接触参数 |
 | `models/four_wheel/` | 车辆模型 `model.sdf`、模型描述 `model.config` 和驱动插件源码 `FourWheelSystem.cc` |
 | `scenes/flat/flat.sdf` | 加载四轮车的平地场景 |
-| `scripts/` | `generate.py` 生成模型和场景，`build.sh` 编译插件，`run.sh` 启动 Gazebo |
+| `scripts/stage2/` | `generate.py` 生成模型和场景，`build.sh` 编译插件，`run.sh` 启动 Gazebo |
 | `CMakeLists.txt` | 声明插件目标和 Gazebo 依赖 |
 | `build/` | CMake 自动生成的编译产物，含供 VS Code 使用的 `compile_commands.json` |
 | `docs/` | 科研指导书、安装记录、硬件报告和截图 |
 | `results/` | 实验输出的存放位置 |
 
-修改车辆配置后，在项目根目录运行 `python3 scripts/generate.py` 并重新启动 Gazebo。历史静置实验数据和旧测试代码可在 Git 备份分支 `codex/backup-before-minimal-20261118` 的提交 `54cfcaa` 中查看。
+修改车辆配置后，在项目根目录运行 `python3 scripts/stage2/generate.py` 并重新启动 Gazebo。历史静置实验数据和旧测试代码可在 Git 备份分支 `codex/backup-before-minimal-20261118` 的提交 `54cfcaa` 中查看。
 
 ## 控制接口
 

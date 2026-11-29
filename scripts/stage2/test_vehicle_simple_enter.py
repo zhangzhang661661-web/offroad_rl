@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """四轮车的五项基础实验：Gazebo 连续运行，保存 CSV 和图片。
 
-运行示例：/usr/bin/python3 scripts/test_vehicle_simple_enter.py drive --gui
+运行示例：/usr/bin/python3 scripts/stage2/test_vehicle_simple_enter.py drive --gui
 带 --gui 时：窗口加载后按回车开始；指定仿真时间结束后保持窗口打开，手动关闭。
 依赖当前项目的 four_wheel 模型、场景和已编译的 FourWheelSystem 插件。
 """
@@ -20,7 +20,7 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 WHEELS = ("fl", "fr", "rl", "rr")
 
 
@@ -373,9 +373,9 @@ def main():
     parser.add_argument("--gui", action="store_true", help="显示 Gazebo 窗口：按回车开始，结束后手动关闭")
     args = parser.parse_args()
     if not (ROOT / "build/libFourWheelSystem.so").exists():
-        parser.error("请先运行 bash scripts/build.sh")
+        parser.error("请先运行 bash scripts/stage2/build.sh")
     config = json.loads((ROOT / "configs/vehicle.json").read_text())
-    output = ROOT / "results" / args.test / datetime.now().strftime("%Y%m%d_%H%M%S")
+    output = ROOT / "results" / "stage2" / args.test / datetime.now().strftime("%Y%m%d_%H%M%S")
 
     rows = []
     for factor in ((1, 2) if args.test == "mass" else (1,)):
