@@ -8,11 +8,11 @@
 
 ```bash
 cd ~/Projects/offroad_rl
-bash scripts/stage2/build.sh
-bash scripts/stage2/run.sh
+bash scripts/vehicle_validation/build.sh
+bash scripts/vehicle_validation/run.sh
 ```
 
-首次使用或修改 C++ 插件后运行构建脚本，日常启动只需运行 `bash scripts/stage2/run.sh`。Gazebo 默认暂停，点击左下角 ▶ 开始仿真。
+首次使用或修改 C++ 插件后运行构建脚本，日常启动只需运行 `bash scripts/vehicle_validation/run.sh`。Gazebo 默认暂停，点击左下角 ▶ 开始仿真。
 
 ## 目录
 
@@ -21,13 +21,21 @@ bash scripts/stage2/run.sh
 | `configs/vehicle.json` | 车辆尺寸、质量、扭矩限幅和接触参数 |
 | `models/four_wheel/` | 车辆模型 `model.sdf`、模型描述 `model.config` 和驱动插件源码 `FourWheelSystem.cc` |
 | `scenes/flat/flat.sdf` | 加载四轮车的平地场景 |
-| `scripts/stage2/` | `generate.py` 生成模型和场景，`build.sh` 编译插件，`run.sh` 启动 Gazebo |
+| `src/vehicle_validation/` | 模型生成程序及五项车辆物理验证程序 |
+| `src/longitudinal_control/flat/` | 平地开环、PI、PID 实验程序 |
+| `src/longitudinal_control/slope/` | 坡道控制程序预留目录，目前为空 |
+| `scripts/vehicle_validation/` | `build.sh` 编译插件，`run.sh`、`run_slope.sh` 启动 Gazebo |
+| `scripts/longitudinal_control/flat/` | 启动对应平地控制实验的 Shell 脚本 |
+| `configs/longitudinal_control/flat/` | 平地控制实验配置 |
 | `CMakeLists.txt` | 声明插件目标和 Gazebo 依赖 |
 | `build/` | CMake 自动生成的编译产物，含供 VS Code 使用的 `compile_commands.json` |
 | `docs/` | 科研指导书、安装记录、硬件报告和截图 |
-| `results/` | 实验输出的存放位置 |
+| `results/vehicle_validation/` | 五项车辆物理验证的历史结果及新输出 |
+| `results/longitudinal_control/flat/` | 按 `open_loop/`、`pi_loop/`、`pid_loop/` 分类保存平地实验结果 |
 
-修改车辆配置后，在项目根目录运行 `python3 scripts/stage2/generate.py` 并重新启动 Gazebo。历史静置实验数据和旧测试代码可在 Git 备份分支 `codex/backup-before-minimal-20261118` 的提交 `54cfcaa` 中查看。
+常用运行命令见 [COMMANDS.md](COMMANDS.md)，车辆验证命令说明见 [TEST_COMMANDS.md](docs/vehicle_validation/TEST_COMMANDS.md)。坡道控制相关目录仅预留，尚无坡道控制程序。
+
+修改车辆配置后，在项目根目录运行 `python3 src/vehicle_validation/generate.py` 并重新启动 Gazebo。历史静置实验数据和旧测试代码可在 Git 备份分支 `codex/backup-before-minimal-20261118` 的提交 `54cfcaa` 中查看。
 
 ## 控制接口
 
