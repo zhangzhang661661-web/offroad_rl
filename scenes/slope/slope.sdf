@@ -23,7 +23,7 @@
           <geometry>
             <plane>
               <normal>-0.087155742747658166 0 0.99619469809174555</normal>
-              <size>30 20</size>
+              <size>150 20</size>
             </plane>
           </geometry>
           <surface>
@@ -44,7 +44,7 @@
           <geometry>
             <plane>
               <normal>-0.087155742747658166 0 0.99619469809174555</normal>
-              <size>30 20</size>
+              <size>150 20</size>
             </plane>
           </geometry>
         </visual>

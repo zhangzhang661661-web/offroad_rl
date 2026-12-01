@@ -1,0 +1,8 @@
+{
+  "height_m": 3.0,
+  "duration_s": 3.0,
+  "air_clearance_m": 0.05,
+  "contact_tolerance_m": 0.01,
+  "settled_from_s": 2.0,
+  "max_sample_gap_s": 0.05
+}

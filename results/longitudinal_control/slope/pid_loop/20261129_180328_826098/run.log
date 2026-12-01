@@ -1,0 +1,2 @@
+调参验证在启动Gazebo通信时被沙箱阻止：error in getifaddrs: Unknown error -1。
+未开始物理仿真；成功验证结果位于20261129_180345_493626。

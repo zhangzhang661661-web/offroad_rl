@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.10">
+  <!-- 道路沿 +X 上升，宽 6 m；车辆在坡底平地 x=2 m 处出发。
+       五段水平范围：平地 0-10；坡底圆弧 10-13；5°斜坡 13-33；
+       坡顶圆弧 33-36；坡顶平地 36-66 m。坡顶高度 2.011738928 m。
+       两段圆弧半径 34.421139737 m，各用 24 段折线近似。
+       polyline 的 point 表示道路侧面的 (X, 高度)，height 表示道路宽度。
+       地面侧面底边为 z=-0.5 m；同一轮廓同时用于碰撞和显示。 -->
+  <world name="stage2">
+    <gravity>0 0 -9.81</gravity>
+    <physics name="dart" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
+      <engine>gz-physics-dartsim-plugin</engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.5 0.2 -1</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <link name="ground_link">
+        <!-- 将侧面轮廓转到 X-Z 平面；沿 Y 方向展开到 -3 至 3 m。 -->
+        <pose>0 3 0 1.5707963267948966 0 0</pose>
+        <collision name="ground_collision">
+          <geometry>
+            <polyline>
+              <height>6</height>
+              <point>0.000000000 -0.500000000</point>
+              <point>66.000000000 -0.500000000</point>
+              <point>66.000000000 2.011738928</point>
+              <point>36.000000000 2.011738928</point>
+              <point>35.874841480 2.011511383</point>
+              <point>35.749684614 2.010828752</point>
+              <point>35.624531058 2.009691042</point>
+              <point>35.499382467 2.008098270</point>
+              <point>35.374240494 2.006050457</point>
+              <point>35.249106794 2.003547629</point>
+              <point>35.123983022 2.000589819</point>
+              <point>34.998870832 1.997177068</point>
+              <point>34.873771878 1.993309419</point>
+              <point>34.748687814 1.988986924</point>
+              <point>34.623620295 1.984209640</point>
+              <point>34.498570972 1.978977630</point>
+              <point>34.373541501 1.973290964</point>
+              <point>34.248533533 1.967149716</point>
+              <point>34.123548721 1.960553968</point>
+              <point>33.998588719 1.953503807</point>
+              <point>33.873655178 1.945999327</point>
+              <point>33.748749750 1.938040626</point>
+              <point>33.623874085 1.929627809</point>
+              <point>33.499029837 1.920760988</point>
+              <point>33.374218654 1.911440281</point>
+              <point>33.249442187 1.901665810</point>
+              <point>33.124702086 1.891437704</point>
+              <point>33.000000000 1.880756099</point>
+              <point>13.000000000 0.130982829</point>
+              <point>12.875297914 0.120301224</point>
+              <point>12.750557813 0.110073118</point>
+              <point>12.625781346 0.100298647</point>
+              <point>12.500970163 0.090977940</point>
+              <point>12.376125915 0.082111119</point>
+              <point>12.251250250 0.073698302</point>
+              <point>12.126344822 0.065739601</point>
+              <point>12.001411281 0.058235121</point>
+              <point>11.876451279 0.051184960</point>
+              <point>11.751466467 0.044589212</point>
+              <point>11.626458499 0.038447964</point>
+              <point>11.501429028 0.032761298</point>
+              <point>11.376379705 0.027529288</point>
+              <point>11.251312186 0.022752004</point>
+              <point>11.126228122 0.018429509</point>
+              <point>11.001129168 0.014561860</point>
+              <point>10.876016978 0.011149109</point>
+              <point>10.750893206 0.008191299</point>
+              <point>10.625759506 0.005688471</point>
+              <point>10.500617533 0.003640658</point>
+              <point>10.375468942 0.002047886</point>
+              <point>10.250315386 0.000910176</point>
+              <point>10.125158520 0.000227545</point>
+              <point>10.000000000 0.000000000</point>
+              <point>0.000000000 0.000000000</point>
+            </polyline>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="ground_visual">
+          <geometry>
+            <polyline>
+              <height>6</height>
+              <point>0.000000000 -0.500000000</point>
+              <point>66.000000000 -0.500000000</point>
+              <point>66.000000000 2.011738928</point>
+              <point>36.000000000 2.011738928</point>
+              <point>35.874841480 2.011511383</point>
+              <point>35.749684614 2.010828752</point>
+              <point>35.624531058 2.009691042</point>
+              <point>35.499382467 2.008098270</point>
+              <point>35.374240494 2.006050457</point>
+              <point>35.249106794 2.003547629</point>
+              <point>35.123983022 2.000589819</point>
+              <point>34.998870832 1.997177068</point>
+              <point>34.873771878 1.993309419</point>
+              <point>34.748687814 1.988986924</point>
+              <point>34.623620295 1.984209640</point>
+              <point>34.498570972 1.978977630</point>
+              <point>34.373541501 1.973290964</point>
+              <point>34.248533533 1.967149716</point>
+              <point>34.123548721 1.960553968</point>
+              <point>33.998588719 1.953503807</point>
+              <point>33.873655178 1.945999327</point>
+              <point>33.748749750 1.938040626</point>
+              <point>33.623874085 1.929627809</point>
+              <point>33.499029837 1.920760988</point>
+              <point>33.374218654 1.911440281</point>
+              <point>33.249442187 1.901665810</point>
+              <point>33.124702086 1.891437704</point>
+              <point>33.000000000 1.880756099</point>
+              <point>13.000000000 0.130982829</point>
+              <point>12.875297914 0.120301224</point>
+              <point>12.750557813 0.110073118</point>
+              <point>12.625781346 0.100298647</point>
+              <point>12.500970163 0.090977940</point>
+              <point>12.376125915 0.082111119</point>
+              <point>12.251250250 0.073698302</point>
+              <point>12.126344822 0.065739601</point>
+              <point>12.001411281 0.058235121</point>
+              <point>11.876451279 0.051184960</point>
+              <point>11.751466467 0.044589212</point>
+              <point>11.626458499 0.038447964</point>
+              <point>11.501429028 0.032761298</point>
+              <point>11.376379705 0.027529288</point>
+              <point>11.251312186 0.022752004</point>
+              <point>11.126228122 0.018429509</point>
+              <point>11.001129168 0.014561860</point>
+              <point>10.876016978 0.011149109</point>
+              <point>10.750893206 0.008191299</point>
+              <point>10.625759506 0.005688471</point>
+              <point>10.500617533 0.003640658</point>
+              <point>10.375468942 0.002047886</point>
+              <point>10.250315386 0.000910176</point>
+              <point>10.125158520 0.000227545</point>
+              <point>10.000000000 0.000000000</point>
+              <point>0.000000000 0.000000000</point>
+            </polyline>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <include>
+      <uri>four_wheel</uri>
+      <pose>2 0 0.002 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

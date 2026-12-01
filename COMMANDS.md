@@ -9,3 +9,8 @@
 - 运行平地 PID 实验：`bash scripts/longitudinal_control/flat/pid_loop.sh`。
 # 恒定坡道开环控制实验
 `bash scripts/longitudinal_control/slope/open_loop.sh`
+# 恒定坡道pid控制实验
+`bash scripts/longitudinal_control/slope/pid_loop.sh`
+
+- 从平地上方 3 m 自由落下并检查四轮接触变化：`bash scripts/vehicle_validation/contact_drop.sh`。
+

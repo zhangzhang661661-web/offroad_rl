@@ -243,8 +243,6 @@ def main():
     print(f"结果目录：{output}", flush=True)
     with (output / "run.log").open("w") as log:
         server = None
-        failure = None
-        server = None
         gui = None
         failure = None
         try:
@@ -272,8 +270,13 @@ def main():
             if abs(samples[0][0]) > 1e-9:
                 raise RuntimeError("初始纵向速度不为零")
             
-            gui = subprocess.Popen(["gz", "sim", "-g"])
+            gui = subprocess.Popen(
+                ["gz", "sim", "-g"], stdout=log, stderr=subprocess.STDOUT,
+                env={**os.environ, "DBUS_SESSION_BUS_ADDRESS": "unix:path=/dev/null",
+                     "GSETTINGS_BACKEND": "memory"}, start_new_session=True)
             input("Gazebo 加载完成，按 Enter 开始仿真：")
+            if gui.poll() is not None:
+                raise RuntimeError("Gazebo GUI 已提前退出，请查看 run.log")
             
             reply = subprocess.check_output([
                 "gz", "service", "--service", f"/world/{world.get('name')}/control",
@@ -288,13 +291,25 @@ def main():
             failure = error
             log.write(f"实验失败：{error}\n")
         finally:
-            if server is not None and server.poll() is None:
-                os.killpg(server.pid, signal.SIGINT)
-                try:
-                    server.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    os.killpg(server.pid, signal.SIGKILL)
-                    server.wait()
+            for process in (gui, server):
+                if process is not None and process.poll() is None:
+                    try:
+                        os.killpg(process.pid, signal.SIGINT)
+                    except ProcessLookupError:
+                        pass
+                    try:
+                        process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        try:
+                            os.killpg(process.pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                        process.wait()
+            if gui is not None:
+                log.write(f"GUI 退出码：{gui.returncode}\n")
+                if gui.returncode != 0 and failure is None:
+                    failure = RuntimeError(f"Gazebo GUI 异常退出：{gui.returncode}，请查看 run.log")
+                    log.write(f"实验失败：{failure}\n")
             for topic in subscribed:
                 node.unsubscribe(topic)
 
