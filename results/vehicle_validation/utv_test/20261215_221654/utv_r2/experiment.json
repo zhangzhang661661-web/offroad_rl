@@ -1,9 +1,0 @@
-{
-  "scene": "/tmp/offroad-utv-validation-1254m7cn/utv.sdf",
-  "duration_s": 20,
-  "target_speed_m_s": 3.0,
-  "kp": 91.01137500000002,
-  "ki": 21.002625000000002,
-  "kd": 7.000875000000001,
-  "refresh_s": 0.02
-}

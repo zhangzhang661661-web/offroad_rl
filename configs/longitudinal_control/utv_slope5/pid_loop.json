@@ -1,9 +1,0 @@
-{
-    "scene": "scenes/slope/flat_slope5_flat_utv_100x20_fine.sdf",
-    "duration_s": 30,
-    "target_speed_m_s": 3.0,
-    "kp": 105.013125,
-    "ki": 21.002625,
-    "kd": 7.000875,
-    "refresh_s": 0.02
-}

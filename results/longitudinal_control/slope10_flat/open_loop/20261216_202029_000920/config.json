@@ -1,0 +1,82 @@
+{
+  "experiment": {
+    "scene": "scenes/slope/flat_slope10_flat.sdf",
+    "duration_s": 10,
+    "target_speed_m_s": 3.0,
+    "drive_until_s": 5.0,
+    "drive_nm": 2.11813976,
+    "refresh_s": 0.02
+  },
+  "vehicle": {
+    "chassis_mass": 20.0,
+    "chassis_size": [
+      1.0,
+      0.5,
+      0.2
+    ],
+    "chassis_z": 0.3,
+    "wheel_mass": 1.0,
+    "wheel_radius": 0.15,
+    "wheel_width": 0.08,
+    "wheelbase": 0.7,
+    "track": 0.62,
+    "spawn_clearance": 0.002,
+    "ground_mu": 0.8,
+    "ground_mu2": 0.8,
+    "wheel_mu": 0.8,
+    "wheel_mu2": 0.8,
+    "slip1": 0.0,
+    "slip2": 0.0,
+    "restitution": 0.0,
+    "max_drive_nm": 5.0,
+    "max_brake_nm": 5.0,
+    "brake_regularization_rad_s": 0.5,
+    "command_timeout_sim_s": 0.5,
+    "step_size_s": 0.001,
+    "seed": 42
+  },
+  "scene": "scenes/slope/flat_slope10_flat.sdf",
+  "physics_step_s": 0.001,
+  "road_profile_x_z_m": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      10.0,
+      0.0
+    ],
+    [
+      10.833333333333334,
+      0.012061427426377974
+    ],
+    [
+      11.66666666666667,
+      0.04827607499434805
+    ],
+    [
+      12.500000000000002,
+      0.10873542208959108
+    ],
+    [
+      13.333333333333337,
+      0.19359322411209237
+    ],
+    [
+      14.166666666666663,
+      0.3030674874813215
+    ],
+    [
+      15.000000000000002,
+      0.4374433176296222
+    ],
+    [
+      34.99999999999999,
+      3.96398293179892
+    ],
+    [
+      100.0,
+      3.963982931798921
+    ]
+  ]
+}

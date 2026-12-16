@@ -23,7 +23,9 @@ bash scripts/vehicle_validation/run.sh
 | `scenes/flat/flat.sdf` | 加载四轮车的平地场景 |
 | `src/vehicle_validation/` | 模型生成程序及五项车辆物理验证程序 |
 | `src/longitudinal_control/flat/` | 平地开环、PI、PID 实验程序 |
-| `src/longitudinal_control/slope/` | 坡道控制程序预留目录，目前为空 |
+| `src/longitudinal_control/slope/` | 保留原恒定5°开环、PID实验 |
+| `src/longitudinal_control/slope5_flat/`、`slope10_flat/` | 进坡6段、直接出坡的5°和10°组合坡道实验 |
+| `src/longitudinal_control/slope10/` | 恒定10°开环、PID实验 |
 | `scripts/vehicle_validation/` | `build.sh` 编译插件，`run.sh`、`run_slope.sh` 启动 Gazebo |
 | `scripts/longitudinal_control/flat/` | 启动对应平地控制实验的 Shell 脚本 |
 | `configs/longitudinal_control/flat/` | 平地控制实验配置 |
@@ -33,7 +35,7 @@ bash scripts/vehicle_validation/run.sh
 | `results/vehicle_validation/` | 五项车辆物理验证的历史结果及新输出 |
 | `results/longitudinal_control/flat/` | 按 `open_loop/`、`pi_loop/`、`pid_loop/` 分类保存平地实验结果 |
 
-常用运行命令见 [COMMANDS.md](COMMANDS.md)，车辆验证命令说明见 [TEST_COMMANDS.md](docs/vehicle_validation/TEST_COMMANDS.md)。坡道控制相关目录仅预留，尚无坡道控制程序。
+常用运行命令见 [COMMANDS.md](COMMANDS.md)，车辆验证命令说明见 [TEST_COMMANDS.md](docs/vehicle_validation/TEST_COMMANDS.md)。坡面对照报告、图片和候选SDF见 [slope_comparison](docs/slope_report.md)。正式实验继续使用原车和原插件，仍存在短时未报告接触，详见报告。
 
 修改车辆配置后，在项目根目录运行 `python3 src/vehicle_validation/generate.py` 并重新启动 Gazebo。历史静置实验数据和旧测试代码可在 Git 备份分支 `codex/backup-before-minimal-20261118` 的提交 `54cfcaa` 中查看。
 

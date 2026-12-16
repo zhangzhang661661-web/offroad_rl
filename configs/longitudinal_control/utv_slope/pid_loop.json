@@ -1,9 +1,0 @@
-{
-    "scene": "scenes/slope/slope5_utv.sdf",
-    "duration_s": 20,
-    "target_speed_m_s": 3.0,
-    "kp": 105.013125,
-    "ki": 21.002625,
-    "kd": 7.000875,
-    "refresh_s": 0.02
-}

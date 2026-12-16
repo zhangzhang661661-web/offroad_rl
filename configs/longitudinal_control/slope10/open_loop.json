@@ -1,0 +1,8 @@
+{
+    "scene": "scenes/slope/slope10.sdf",
+    "duration_s": 10,
+    "target_speed_m_s": 3.0,
+    "drive_until_s": 5.0,
+    "drive_nm": 2.11813976,
+    "refresh_s": 0.02
+}
