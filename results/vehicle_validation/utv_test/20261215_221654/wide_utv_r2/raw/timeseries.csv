@@ -1,0 +1,1 @@
+time_s,slope_deg,target_speed_m_s,actual_speed_m_s,fl_drive_command_nm,fr_drive_command_nm,rl_drive_command_nm,rr_drive_command_nm,x_m,y_m,z_m,roll_rad,pitch_rad,yaw_rad,fl_contact,fr_contact,rl_contact,rr_contact

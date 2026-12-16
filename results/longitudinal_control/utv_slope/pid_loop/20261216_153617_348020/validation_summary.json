@@ -1,0 +1,23 @@
+{
+  "exit_code": 0,
+  "output": "/home/allin/Projects/offroad_rl/results/longitudinal_control/utv_slope/pid_loop/20261216_153617_348020",
+  "samples": 20001,
+  "end_time_s": 20.0,
+  "end_speed_m_s": 2.9995397569676325,
+  "max_speed_m_s": 2.9995397569676325,
+  "missing_fields": 0,
+  "zero_after_0p1s": {
+    "fl": 0,
+    "fr": 0,
+    "rl": 0,
+    "rr": 0
+  },
+  "unknown_after_0p1s": 0,
+  "source_hashes": {
+    "src/longitudinal_control/utv_slope/pid_loop.py": "5263edfb5036ab6c5b2309b36752c5e5776461074dead0cbc3154cc46e00335d",
+    "configs/longitudinal_control/utv_slope/pid_loop.json": "17d94df16e348eff19f48c0f0ad13bb82256fb2e286f80e71d1b82d3ca6dd97c",
+    "scenes/slope/slope5_utv.sdf": "cac227e213488b8de293e08cbc2865120a332bd7a5e532b3f61de5514e05816a",
+    "models/four_wheel_utv_test/model.sdf": "d4f656214918544146464d82fd240af86241c276297b2d726d48924ccb6b76ec",
+    "build/libFourWheelSystem.so": "a9596e5f7586ba4e9602c16df348c8eacf139c3b4ce8cf92f0e0afc94b3d7984"
+  }
+}

@@ -1,0 +1,10 @@
+平地—5°坡道—坡顶平地；PID 目标 3 m/s，Kp=91.0114，Ki=21.0026，Kd=7.00088，仿真 30 s。
+结果目录：/tmp/offroad-utv-validation-1254m7cn/wide_utv_r2/raw
+Traceback (most recent call last):
+  File "/tmp/offroad-utv-validation-1254m7cn/wide_utv_r2/executed.py", line 408, in <module>
+    main()
+  File "/tmp/offroad-utv-validation-1254m7cn/wide_utv_r2/executed.py", line 388, in main
+    raise failure
+  File "/tmp/offroad-utv-validation-1254m7cn/wide_utv_r2/executed.py", line 337, in main
+    time.sleep(0.02)
+KeyboardInterrupt

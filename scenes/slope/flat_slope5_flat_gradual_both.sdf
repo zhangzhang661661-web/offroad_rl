@@ -1,0 +1,359 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.10">
+  <!-- 基于 flat_slope5_flat_gradual.sdf。进坡 0→1→2→3→4→5°，出坡 5→4→3→2→1→0°。
+       每块过渡斜板约 0.702618 m，两端各约 2.81 m。为分段斜面，连接处有 1°折角，并非光滑圆弧。
+       保持原坡顶高度 2.011738927970 m 和原车辆；5°主坡终点为 x≈33.0962，顶部平地起点 x≈35.9034。
+       路肩与显示使用相同顶面轮廓，中间行驶面使用实体斜板。 -->
+  <world name="stage2">
+    <gravity>0 0 -9.81</gravity>
+    <physics name="dart" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
+      <engine>gz-physics-dartsim-plugin</engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.5 0.2 -1</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <link name="ground_link">
+        <!-- 将侧面轮廓转到 X-Z 平面；沿 Y 方向展开到 -3 至 3 m。 -->
+        <pose>0 3 0 1.5707963267948966 0 0</pose>
+        <!-- 两侧各 0.5 m 的路肩保留完整轮廓，供现有脚本读取坡角。
+             中间 5 m 宽的行驶面使用实体板和圆柱顶面。
+             link 局部坐标为 (X, Z, 3-Y)，板中心从顶边中点沿法向下移半个板厚。 -->
+        <collision name="ground_collision">
+          <geometry>
+            <polyline>
+              <height>0.5</height>
+              <point>0.000000000000000 -0.500000000000000</point>
+              <point>100.000000000000000 -0.500000000000000</point>
+              <point>100.000000000000000 2.011738927970000</point>
+              <point>35.903447673304996 2.011738927970000</point>
+              <point>35.200936625101001 1.999476552011000</point>
+              <point>34.498746580702999 1.974955535331000</point>
+              <point>33.797091433997998 1.938183347270000</point>
+              <point>33.096184915942004 1.889171188992000</point>
+              <point>12.903815084057999 0.122567738978000</point>
+              <point>12.202908566002000 0.073555580700000</point>
+              <point>11.501253419297001 0.036783392639000</point>
+              <point>10.799063374898999 0.012262375959000</point>
+              <point>10.096552326695001 0.000000000000000</point>
+              <point>0.000000000000000 0.000000000000000</point>
+            </polyline>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="right_shoulder">
+          <pose>0 0 5.5 0 0 0</pose>
+          <geometry>
+            <polyline>
+              <height>0.5</height>
+              <point>0.000000000000000 -0.500000000000000</point>
+              <point>100.000000000000000 -0.500000000000000</point>
+              <point>100.000000000000000 2.011738927970000</point>
+              <point>35.903447673304996 2.011738927970000</point>
+              <point>35.200936625101001 1.999476552011000</point>
+              <point>34.498746580702999 1.974955535331000</point>
+              <point>33.797091433997998 1.938183347270000</point>
+              <point>33.096184915942004 1.889171188992000</point>
+              <point>12.903815084057999 0.122567738978000</point>
+              <point>12.202908566002000 0.073555580700000</point>
+              <point>11.501253419297001 0.036783392639000</point>
+              <point>10.799063374898999 0.012262375959000</point>
+              <point>10.096552326695001 0.000000000000000</point>
+              <point>0.000000000000000 0.000000000000000</point>
+            </polyline>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="bottom_flat">
+          <pose>5.048276163348 -0.250000000000 3 0 0 0.000000000000000</pose>
+          <geometry>
+            <box>
+              <size>10.096552326695 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="grade_1">
+          <pose>10.452170952406 -0.243830735810 3 0 0 0.017453292519672</pose>
+          <geometry>
+            <box>
+              <size>0.702618060338 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="grade_2">
+          <pose>11.158883271274 -0.225324822456 3 0 0 0.034906585040139</pose>
+          <geometry>
+            <box>
+              <size>0.702618060336 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="grade_3">
+          <pose>11.865164981710 -0.194487897019 3 0 0 0.052359877559367</pose>
+          <geometry>
+            <box>
+              <size>0.702618060337 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="grade_4">
+          <pose>12.570800943466 -0.151329352726 3 0 0 0.069813170079656</pose>
+          <geometry>
+            <box>
+              <size>0.702618060338 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="slope_5deg">
+          <pose>23.021788935686931 0.756820789462065 3 0 0 0.087266462599779</pose>
+          <geometry>
+            <box>
+              <size>20.269501404257102 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="exit_grade_4">
+          <pose>33.464077293406007 1.664286255566042 3 0 0 0.069813170079657</pose>
+          <geometry>
+            <box>
+              <size>0.702618060337511 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="exit_grade_3">
+          <pose>34.161002996411113 1.706912057611851 3 0 0 0.052359877559367</pose>
+          <geometry>
+            <box>
+              <size>0.702618060337485 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="exit_grade_2">
+          <pose>34.858566477077694 1.737368336916228 3 0 0 0.034906585040139</pose>
+          <geometry>
+            <box>
+              <size>0.702618060336260 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="exit_grade_1">
+          <pose>35.556555250812245 1.755645816201401 3 0 0 0.017453292519671</pose>
+          <geometry>
+            <box>
+              <size>0.702618060337788 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="top_flat">
+          <pose>67.951723836652491 1.761738927970000 3 0 0 0.000000000000000</pose>
+          <geometry>
+            <box>
+              <size>64.096552326695004 0.5 5</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <visual name="ground_visual">
+          <geometry>
+            <polyline>
+              <height>6</height>
+              <point>0.000000000000000 -0.500000000000000</point>
+              <point>100.000000000000000 -0.500000000000000</point>
+              <point>100.000000000000000 2.011738927970000</point>
+              <point>35.903447673304996 2.011738927970000</point>
+              <point>35.200936625101001 1.999476552011000</point>
+              <point>34.498746580702999 1.974955535331000</point>
+              <point>33.797091433997998 1.938183347270000</point>
+              <point>33.096184915942004 1.889171188992000</point>
+              <point>12.903815084057999 0.122567738978000</point>
+              <point>12.202908566002000 0.073555580700000</point>
+              <point>11.501253419297001 0.036783392639000</point>
+              <point>10.799063374898999 0.012262375959000</point>
+              <point>10.096552326695001 0.000000000000000</point>
+              <point>0.000000000000000 0.000000000000000</point>
+            </polyline>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <include>
+      <uri>four_wheel</uri>
+      <pose>2 0 0.002 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

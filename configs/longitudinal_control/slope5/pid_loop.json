@@ -1,0 +1,9 @@
+{
+    "scene": "scenes/slope/flat_slope5_flat_exit_0p1deg_1m.sdf",
+    "duration_s": 20,
+    "target_speed_m_s": 3.0,
+    "kp": 1.3,
+    "ki": 0.3,
+    "kd": 0.1,
+    "refresh_s": 0.02
+}

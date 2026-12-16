@@ -1,0 +1,41 @@
+Running slope: chassis 745.8 kg, continuous simulation
+# slope 动力学与采集检查 PASS
+
+运行命令 `/usr/bin/python3 src/vehicle_validation/test_vehicle.py slope`
+
+Gazebo Sim 8.15.0，seed=42，物理步长0.001 s。
+启动发现阶段保持暂停，准备就绪后只解除暂停一次，随后连续运行。
+使用Gazebo原生--iterations限制5000步（5 s）或9000步（9 s），服务端自行结束，结束时刻不依赖Python停止请求。
+drive/mass在2 s切换为每轮+70.00875 N·m；brake在5 s切为每轮70.00875 N·m制动幅值、驱动归零；rest/slope均为零。
+CSV phase表示预定阶段，0静置、1驱动、2制动、3坡道自由运动。
+
+## 判断
+
+- PASS 793.8 kg 状态完整、有限且时间递增（覆盖起止50 ms内，最大间隔≤50 ms）
+- PASS 793.8 kg 带时间戳扭矩连续覆盖（最大间隔≤10 ms）
+- PASS 793.8 kg 仿真区间未暂停
+- PASS 793.8 kg 指令刷新间隔≤50 ms且无通信错误
+- PASS 793.8 kg 零驱动、零制动，实测扭矩为零
+- PASS 793.8 kg 几何穿透≤2 mm，横滚及相对坡面俯仰≤5°
+- PASS 793.8 kg 2 s后法向高度极差≤2 mm
+- PASS 793.8 kg 5°坡道无驱动后退下滑
+- PASS 793.8 kg 下滑平均加速度为负，量级在重力参考0.2–1.5倍
+
+## 关键结果
+
+- 294 组精确时间戳同步样本，0.017000–4.995000 s，最大间隔 0.018000 s。
+- 指令最大仿真时间刷新间隔 0.020000 s；停机前最后观测仿真时间 5.000000 s。
+- 最大采样穿透 0.0454031 mm；2 s后法向高度极差 1.50768e-10 mm；最大姿态偏差 2.40017e-10°。
+- 坡道末速 -4.14538 m/s，平均加速度 -0.829906 m/s²，重力参考 -0.854998 m/s²，末俯仰 -5°。
+
+## 进程运行检查 PASS
+
+- 793.8 kg Server退出码 0；GUI退出码 未启用；通信分区 offroad_slope_103623_1。
+
+GUI采用已验证的进程级D-Bus隔离和内存偏好设置以规避Qt退出崩溃，该窗口读屏和桌面偏好持久化受限。
+GUI加载后等待终端Enter开始；服务端完成限定步数后自行退出，窗口保留，手动关闭后保存报告。
+异常中断时清理仍运行的进程；真实退出码保留。
+GUI退出状态独立于动力学结果；运行期间GUI异常会另记通信/运行错误。
+
+
+Results saved to /tmp/offroad-utv-validation-1254m7cn/basic_workspace/results/vehicle_validation/slope/20261215_221334_354506
