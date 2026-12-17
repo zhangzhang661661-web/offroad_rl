@@ -26,6 +26,7 @@ bash scripts/vehicle_validation/run.sh
 | `src/longitudinal_control/slope/` | 保留原恒定5°开环、PID实验 |
 | `src/longitudinal_control/slope5_flat/`、`slope10_flat/` | 进坡6段、直接出坡的5°和10°组合坡道实验 |
 | `src/longitudinal_control/slope10/` | 恒定10°开环、PID实验 |
+| `src/longitudinal_control/mixed_friction/` | S3固定驱动、固定制动验证，以及分段道路开环和PID |
 | `scripts/vehicle_validation/` | `build.sh` 编译插件，`run.sh`、`run_slope.sh` 启动 Gazebo |
 | `scripts/longitudinal_control/flat/` | 启动对应平地控制实验的 Shell 脚本 |
 | `configs/longitudinal_control/flat/` | 平地控制实验配置 |
@@ -39,9 +40,11 @@ bash scripts/vehicle_validation/run.sh
 
 修改车辆配置后，在项目根目录运行 `python3 src/vehicle_validation/generate.py` 并重新启动 Gazebo。历史静置实验数据和旧测试代码可在 Git 备份分支 `codex/backup-before-minimal-20261118` 的提交 `54cfcaa` 中查看。
 
+S3仅保留 `scenes/mixed_friction/mixed_friction.sdf`：0–50米高摩擦（0.8），50–100米低摩擦（0.2），道路宽20米，显示与实际碰撞一致。原车和插件保持不变。固定驱动、固定制动测试均使用这一份路面，分别从x=2米和x=52米出生，比较期间车辆保持在各自区域。加载副本仅改变初始出生位置，不在行驶中设置速度或位姿。各命令末尾加 `--headless` 可自动无窗口运行。参数在 `configs/longitudinal_control/mixed_friction/`，结果在 `results/longitudinal_control/mixed_friction/`。摩擦参数是仿真设置，未标定为真实轮胎附着。
+
 ## 控制接口
 
-通信分区为 `offroad_stage2_v1`。下表中的轮名可取 `fl`、`fr`、`rl` 或 `rr`。
+车辆验证默认通信分区为 `offroad_stage2_v1`；S3程序为每个工况建立独立通信分区。下表中的轮名可取 `fl`、`fr`、`rl` 或 `rr`。
 
 | 话题 | 消息类型 | 含义 |
 | --- | --- | --- |
@@ -50,3 +53,15 @@ bash scripts/vehicle_validation/run.sh
 | `/four_wheel/body_twist` | `gz.msgs.Twist` | 从物理状态读取的车身坐标系线速度和角速度 |
 
 指令超过 0.5 仿真秒未刷新会归零。制动扭矩随轮速平滑变化，零轮速时制动扭矩为零。车身质量为 20 kg，每个车轮为 1 kg，采用无悬架结构。接触摩擦参数尚待标定。
+
+S3固定驱动测试：先静置1秒，再于1–3秒每轮驱动3 N·m，最后滑行1秒，制动始终为零。固定制动测试：先静置1秒，1–16秒每轮用0.2 N·m加速，再于16–24秒施加每轮3 N·m制动，驱动归零。程序核对两组指令相同、车辆未跨区，并要求加速准备全程四轮的绝对轮速差 |rω−v| 不超过0.001 m/s、制动初速差不超过0.01 m/s，结果不满足时报告失败。轮速差容差用于允许极小的数值求解差异，不对原始数据滤波或补零。这里固定的是轮端扭矩指令，实际轮地力由物理引擎计算。
+
+两个测试分别输出一个时间戳文件夹，其中 `high/`、`low/` 保存各自CSV、曲线、参数及日志，父目录的 `comparison.png` 和 `summary.json` 保存对比图和检查结果。结果目录不再保存Python或SDF副本，运行场景放在临时目录，结束后自动清理。
+
+分段道路开环和PID均加载同一个50/50路面，从x=2米、零初速出发，经过x=50米的摩擦分界。开环运行10秒：0–1秒静置，1–9秒每轮驱动2 N·m，9–10秒撤去驱动，制动始终为0；3 m/s仅为参考，不参与计算。PID运行30秒，目标保持3 m/s，沿用Kp=1.3、Ki=0.3、Kd=0.1和原车±5 N·m限幅，不重新整定；沿用原有有符号驱动扭矩接口，制动话题保持0。实际速度仍来自插件的 `body_twist.linear.x`，同时保存轮速、姿态、接触和车身位置下的路面参数。
+
+运行后，单组曲线与CSV分别保存到 `results/longitudinal_control/mixed_friction/open_loop/时间戳/mixed/` 和 `pid_loop/时间戳/mixed/`。这些入口各运行一组，不产生高低区域独立试验的 `comparison.png`。图中3 m/s参考线不会限制开环车速。四个子图中的紫色、棕色竖线分别表示前轴、后轴中心越过低摩擦边界的时刻，根据记录的物理位姿和车辆尺寸计算。
+
+S3基础实验已收尾：固定驱动与制动对照验证了高低摩擦区的运动响应差异；补充PID实验观察到低摩擦起步时四轮明显空转、速度超调增大，随后恢复跟踪。已有结果的时间覆盖、数据同步和通信检查通过。匀速过界时驱动力需求很小，没有明显变化，不能据此评价鲁棒性。数据位置、定量对照与限制见 [S3实验小结](docs/mixed_friction_report.md)。
+
+低摩擦到高摩擦PID实验：`bash scripts/longitudinal_control/mixed_friction/pid_step.sh`，配置为 `configs/longitudinal_control/mixed_friction/pid_step.json`。只运行一组，与原PID一样从x=2 m、零初速出发，朝正X方向行驶，目标全程3 m/s，运行30 s，PID参数不变。此工况在临时加载副本中互换两块路面的mu、mu2及显示颜色：0–50 m为低摩擦0.2，50–100 m为高摩擦0.8；源SDF与其他实验保持不变。实际加载参数同时记录在结果配置和日志中。结果位于 `results/longitudinal_control/mixed_friction/pid_step/时间戳/mixed/`，包含CSV、曲线、参数和日志，竖线标出前后轴进入高摩擦区的时刻。已核对 `20261217_221700_188849` 结果：前轮轮速差峰值约15.10 m/s、后轮约8.95 m/s，车速峰值约3.56 m/s，之后恢复跟踪。文件名沿用旧名，当前目标恒定，不含目标阶跃；更早的不同工况结果以各自保存的配置为准。

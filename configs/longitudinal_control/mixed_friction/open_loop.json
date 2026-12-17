@@ -1,0 +1,35 @@
+{
+    "controller": "open_loop",
+    "duration_s": 10,
+    "refresh_s": 0.02,
+    "target_speed_steps": [
+        {
+            "start_s": 0,
+            "speed_m_s": 3.0
+        }
+    ],
+    "phases": [
+        {
+            "start_s": 0,
+            "drive_nm": 0.0,
+            "brake_nm": 0.0
+        },
+        {
+            "start_s": 1,
+            "drive_nm": 2.0,
+            "brake_nm": 0.0
+        },
+        {
+            "start_s": 9,
+            "drive_nm": 0.0,
+            "brake_nm": 0.0
+        }
+    ],
+    "cases": [
+        {
+            "name": "mixed",
+            "scene": "scenes/mixed_friction/mixed_friction.sdf",
+            "start_x_m": 2.0
+        }
+    ]
+}

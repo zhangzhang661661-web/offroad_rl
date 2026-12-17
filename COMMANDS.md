@@ -16,3 +16,8 @@
 - 平地—10°坡道—平地开环：`bash scripts/longitudinal_control/slope10_flat/open_loop.sh`。
 - 平地—10°坡道—平地PID：`bash scripts/longitudinal_control/slope10_flat/pid_loop.sh`。
 - 3米落下测试：`bash scripts/vehicle_validation/contact_drop.sh`。
+- 固定驱动测试：`bash scripts/longitudinal_control/mixed_friction/traction_test.sh`。
+- 固定制动测试：`bash scripts/longitudinal_control/mixed_friction/brake_test.sh`。
+- 分段摩擦开环：`bash scripts/longitudinal_control/mixed_friction/open_loop.sh`。
+- 分段摩擦PID：`bash scripts/longitudinal_control/mixed_friction/pid_loop.sh`。
+- 低摩擦到高摩擦PID（目标3 m/s）：`bash scripts/longitudinal_control/mixed_friction/pid_step.sh`。
