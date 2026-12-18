@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "cases": {
+    "rest": {
+      "final_speed_m_s": 0.0,
+      "first_acceleration_m_s2": 0.0
+    },
+    "coast": {
+      "final_speed_m_s": 3.0,
+      "first_acceleration_m_s2": 0.0
+    },
+    "drive": {
+      "final_speed_m_s": 2.0512820512820995,
+      "first_acceleration_m_s2": 1.0256410256410258
+    },
+    "brake": {
+      "final_speed_m_s": 1.391257093767888e-08,
+      "first_acceleration_m_s2": -1.0256410256410258
+    },
+    "heavy": {
+      "final_speed_m_s": 1.6666666666666095,
+      "first_acceleration_m_s2": 0.8333333333333336
+    },
+    "uphill": {
+      "final_speed_m_s": -1.57845754403909,
+      "first_acceleration_m_s2": -0.7892287720195628
+    },
+    "high_traction": {
+      "final_speed_m_s": 6.153846153846301,
+      "first_acceleration_m_s2": 3.0769230769230784
+    },
+    "low_traction": {
+      "final_speed_m_s": 3.923999999999818,
+      "first_acceleration_m_s2": 1.9620000000000004
+    },
+    "rolling_forward": {
+      "final_speed_m_s": 2.818892307692053,
+      "first_acceleration_m_s2": -0.09055384615384618
+    },
+    "rolling_reverse": {
+      "final_speed_m_s": -2.818892307692053,
+      "first_acceleration_m_s2": 0.09055384615384618
+    },
+    "air_forward": {
+      "final_speed_m_s": 2.689639979482679,
+      "first_acceleration_m_s2": -0.1728874064185385
+    },
+    "air_reverse": {
+      "final_speed_m_s": -2.689639979482679,
+      "first_acceleration_m_s2": 0.1728874064185385
+    }
+  }
+}

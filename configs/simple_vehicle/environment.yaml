@@ -1,0 +1,13 @@
+# 共用速度跟踪任务、奖励和评价标准；当前模型无随机采样。
+seed: 42
+target_speed_m_s: 3.0
+initial_speed_m_s: 0.0
+duration_s: 20.0
+reward_weights:
+  speed_error: 2.0
+  action: 0.01
+  action_change: 2.0
+evaluation:
+  steady_window_s: 4.0
+  success_window_s: 2.0
+  speed_tolerance_m_s: 0.05

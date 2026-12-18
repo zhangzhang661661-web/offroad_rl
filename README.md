@@ -1,8 +1,14 @@
 # 越野四轮车辆仿真
 
+一维Python车辆模型和Gymnasium速度控制环境已建立，参数、用法和简化假设见 [一维模型说明](docs/simple_vehicle.md)。一维模型及后续强化学习使用Conda环境 `offroad_rl`，依赖版本见 `environment.yml`。物理基础检查与官方环境接口检查通过；目标3 m/s的PI/PID基线已跑通，SAC已完成10,000步与50,000步训练预算对照，末段误差均未达标，尚不能称为收敛，现有Gazebo实验保持不变。PI/PID控制器和共用工具在 `src/simple_vehicle/common_tools.py`，分别运行 `bash scripts/simple_vehicle/pi_loop.sh`、`bash scripts/simple_vehicle/pid_loop.sh`，各自生成CSV、指标及曲线，脚本自动使用Conda环境。
+
+本阶段配置按用途拆分到 `configs/simple_vehicle/`。PI、PID的每次结果只保存 `timeseries.csv`、`curves.png`、`metrics.json` 和 `run.log`；实际参数、seed和版本统一记录在日志中。
+
+SAC参数在 `configs/simple_vehicle/sac.yaml`。训练：`bash scripts/simple_vehicle/train_sac.sh`；独立测试：`bash scripts/simple_vehicle/test_sac.sh`。训练模型及记录保存在 `results/simple_vehicle/sac_train/时间戳/`，测试结果保存在 `results/simple_vehicle/sac_test/时间戳/`。当前为固定3 m/s目标的单次训练程序，详见说明文档。
+
 本项目使用 Gazebo Harmonic 研究四轮车辆的纵向速度控制。目前可以在平地场景加载车辆，并向四个车轮分别发送驱动和制动扭矩。已使用的环境为 Ubuntu 24.04、Gazebo Sim 8.15.0 和系统 G++ 13.3.0。
 
-当前 Gazebo 测试与绘图统一使用 `/usr/bin/python3`。绘图依赖通过 `sudo apt install python3-matplotlib` 安装，运行测试前可用 `conda deactivate` 退出已激活的 Conda 环境。
+Gazebo测试与绘图继续使用 `/usr/bin/python3`。绘图依赖通过 `sudo apt install python3-matplotlib` 安装，运行Gazebo测试前可用 `conda deactivate` 退出已激活的 Conda 环境。
 
 ## 启动
 

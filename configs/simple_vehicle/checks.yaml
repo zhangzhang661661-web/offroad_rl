@@ -1,0 +1,71 @@
+# 物理与接口验证工况；非零阻力值仅供计算检查，未经实车标定。
+interface_check:
+  segment_s: 1.0
+  actions:
+  - 0.2
+  - 0.0
+  - -0.2
+  - 0.0
+validation_cases:
+- name: rest
+  duration_s: 2.0
+  initial_speed_m_s: 0.0
+  action: 0.0
+- name: coast
+  duration_s: 2.0
+  initial_speed_m_s: 3.0
+  action: 0.0
+- name: drive
+  duration_s: 2.0
+  initial_speed_m_s: 0.0
+  action: 0.2
+- name: brake
+  duration_s: 4.0
+  initial_speed_m_s: 3.0
+  action: -0.2
+- name: heavy
+  duration_s: 2.0
+  initial_speed_m_s: 0.0
+  action: 0.2
+  changes:
+    chassis_mass_kg: 26.0
+- name: uphill
+  duration_s: 2.0
+  initial_speed_m_s: 0.0
+  action: 0.0
+  changes:
+    slope_deg: 5.0
+- name: high_traction
+  duration_s: 2.0
+  initial_speed_m_s: 0.0
+  action: 0.6
+- name: low_traction
+  duration_s: 2.0
+  initial_speed_m_s: 0.0
+  action: 0.6
+  changes:
+    traction_coefficient: 0.2
+- name: rolling_forward
+  duration_s: 2.0
+  initial_speed_m_s: 3.0
+  action: 0.0
+  changes:
+    rolling_resistance_coefficient: 0.01
+- name: rolling_reverse
+  duration_s: 2.0
+  initial_speed_m_s: -3.0
+  action: 0.0
+  changes:
+    rolling_resistance_coefficient: 0.01
+- name: air_forward
+  duration_s: 2.0
+  initial_speed_m_s: 3.0
+  action: 0.0
+  changes:
+    air_drag_factor_kg_per_m: 0.5
+- name: air_reverse
+  duration_s: 2.0
+  initial_speed_m_s: -3.0
+  action: 0.0
+  changes:
+    air_drag_factor_kg_per_m: 0.5

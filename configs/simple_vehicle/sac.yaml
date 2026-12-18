@@ -1,0 +1,19 @@
+# 第一版SAC：先试跑，不做参数扫描或自动调参。
+training:
+  total_timesteps: 10000
+  device: cpu
+  cpu_threads: 1
+  learning_rate: 0.0003
+  buffer_size: 50000
+  learning_starts: 1000
+  batch_size: 256
+  gamma: 0.99
+  tau: 0.005
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: auto
+  net_arch: [64, 64]
+
+testing:
+  # null表示读取最近一次成功保存的模型；也可填写相对项目根目录的model.zip路径。
+  model_path: null

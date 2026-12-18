@@ -1,0 +1,14 @@
+{
+  "python": "3.12.16",
+  "gymnasium": "1.4.0",
+  "numpy": "2.5.4",
+  "pyyaml": "6.0.5",
+  "seed": 42,
+  "git_commit": "0dacd7f3952e522bed6184597a2156a806136abb",
+  "sha256": {
+    "configs/simple_vehicle.yaml": "f4ffe52364de715132ef523c47167a8632b5764f6436cdf04b6a0aa9781e70e3",
+    "src/simple_vehicle/model.py": "8fe400bd1e9f681506baf581b6f2e3160dfd8dee52b6f7f4a40202638b6f7ce1",
+    "src/simple_vehicle/env.py": "e6314ada57807cf04e4ec708cafbf71e55c9b6a16c43bfa36586b6c23e946751",
+    "src/simple_vehicle/check_interface.py": "e649f839b022bfc62d691e08ed73b5053fa2f6198eb5ea2a5a921f3a9461f7f0"
+  }
+}

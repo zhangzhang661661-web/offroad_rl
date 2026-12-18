@@ -1,0 +1,63 @@
+=== 实验配置（YAML） ===
+controller: pi
+vehicle:
+  chassis_mass_kg: 20.0
+  wheel_mass_kg: 1.0
+  wheel_count: 4
+  wheel_radius_m: 0.15
+  wheel_inertia_kg_m2: 0.01125
+  max_drive_nm: 5.0
+  max_brake_nm: 5.0
+  brake_regularization_rad_s: 0.5
+  gravity_m_s2: 9.81
+  slope_deg: 0.0
+  traction_coefficient: 0.8
+  rolling_resistance_coefficient: 0.0
+  rolling_speed_regularization_m_s: 0.01
+  air_drag_factor_kg_per_m: 0.0
+  physics_dt_s: 0.001
+  control_dt_s: 0.02
+seed: 42
+environment:
+  target_speed_m_s: 3.0
+  initial_speed_m_s: 0.0
+  duration_s: 20.0
+  reward_weights:
+    speed_error: 1.0
+    action: 0.01
+    action_change: 0.05
+gains:
+  kp: 1.3
+  ki: 0.3
+  kd: 0.0
+evaluation:
+  steady_window_s: 4.0
+  success_window_s: 2.0
+  speed_tolerance_m_s: 0.05
+
+=== 版本和代码记录（JSON） ===
+{
+  "python": "3.12.16",
+  "gymnasium": "1.4.0",
+  "numpy": "2.5.4",
+  "pyyaml": "6.0.5",
+  "matplotlib": "3.11.2",
+  "seed": 42,
+  "random_sampling": false,
+  "git_commit": "0dacd7f3952e522bed6184597a2156a806136abb",
+  "sha256": {
+    "configs/simple_vehicle/vehicle.yaml": "9ab89324876cc059bba6e542254b5e735a690f6590e262575c44f6347b67d514",
+    "configs/simple_vehicle/environment.yaml": "01d647436a55982875bc7620fb581a90736b2df5a96a5be3d542922d14f31427",
+    "configs/simple_vehicle/pi_loop.yaml": "b94829bd18b638933e69059ef7e5e2989f377f74977547a814ce7918e7622698",
+    "configs/simple_vehicle/pid_loop.yaml": "dce06a89f87fe4150334a18069185c5a6eaf7f180740ae7a81cf3b8cf3d9f568",
+    "configs/simple_vehicle/checks.yaml": "2a486e3d9f9ee603956af403d87094e4d27718f575228ccaf2dc0d3a627acce1",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/env.py": "59fb1d328713173673272cf70da9980360ab3387c616ce5065312d2d71711251",
+    "src/simple_vehicle/pi_loop.py": "39a6fe39ae755b23462ccc2a1a65530d5e58e86ded64da71264f8c31f3baad82",
+    "src/simple_vehicle/common_tools.py": "3d225c56aeafbc9f2b166fe1797ca0b9899c869f12fbb7c3c9d0cfd982c5ab92"
+  }
+}
+
+=== 运行记录 ===
+PI：1000步，末速度3.003205 m/s。
+独立运行当前控制器，使用共用环境、配置和动作映射；未自动调参。

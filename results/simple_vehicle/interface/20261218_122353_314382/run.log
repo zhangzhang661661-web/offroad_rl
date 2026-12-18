@@ -1,0 +1,5 @@
+Gymnasium提示：[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.[0m
+Gymnasium提示：[33mWARN: A Box observation space maximum value is infinity. This is probably too high.[0m
+Gymnasium官方check_env通过，无渲染功能。
+状态、动作、奖励、重置、重复性及时间截断检查通过。
+固定动作序列不代表PID或SAC控制结果。

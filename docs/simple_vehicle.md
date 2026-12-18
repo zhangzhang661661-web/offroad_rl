@@ -1,0 +1,139 @@
+# 一维车辆模型与速度控制环境
+
+模型在 `src/simple_vehicle/model.py`，本阶段参数集中在 `configs/simple_vehicle/`，按用途分开：
+
+```text
+configs/simple_vehicle/
+├── vehicle.yaml       # 车辆、扭矩、阻力、牵引上限和物理步长
+├── environment.yaml   # 目标、初速、时长、奖励、seed和评价标准
+├── pi_loop.yaml       # PI控制参数
+├── pid_loop.yaml      # PID控制参数
+├── sac.yaml           # SAC训练参数与测试模型选择
+└── checks.yaml        # 物理与接口验证工况
+```
+
+原 `configs/simple_vehicle.yaml` 已拆分并移除，数值保持不变。
+运动模型负责受力与速度、位置的积分计算；`src/simple_vehicle/env.py` 在此基础上封装Gymnasium控制环境。PI/PID基线及独立SAC训练、测试入口已建立。
+
+一维模型及后续强化学习统一使用Conda环境 `offroad_rl`。已安装Gymnasium 1.4.0、PyYAML 6.0.5、Stable-Baselines3 2.9.2和PyTorch 2.16.0+cpu，版本记录在根目录 `environment.yml`。PyTorch使用官方CPU安装包并已校验SHA256；不含CUDA运行库。依赖和环境兼容检查通过；SAC已完成10,000步和50,000步预算对照，均未满足末段速度容差，不称为收敛。原Gazebo实验继续使用 `/usr/bin/python3`。基础安装方式参考 [SB3官方说明](https://stable-baselines3.readthedocs.io/en/master/guide/install.html)。
+
+- 原车整车质量24 kg，车轮半径0.15 m，四轮每轮驱动/制动限幅5 N·m。
+- 单轮转轴惯量0.01125 kg·m²。未触及牵引上限的纯滚动等效质量为26 kg。
+- 动作范围−1至1；正动作按比例映射每轮驱动，负动作映射每轮制动，不作为倒车驱动。
+- 制动采用原插件的 `tanh(omega/0.5)` 平滑形式，但本模型用 `omega≈v/r`，没有独立轮速状态，也没有静态驻车锁止。
+- 物理步长0.001 s，动作保持周期0.02 s。滚动阻力系数及空气阻力合并系数默认均为0，因此默认平地零动作时保持当前速度。
+
+计算过程：先用四轮扭矩、坡道阻力及两项运动阻力，结合等效质量求纯滚动加速度；再由 `F=ma+mg*sin(坡角)+滚动阻力+空气阻力` 求所需驱动接触力，将其限制在 `±traction_coefficient*mg*cos(坡角)`，最后用受力积分更新车速。速度由计算得到，不按目标速度强制赋值。
+
+滚动阻力为 `Cr*mg*cos(坡角)*tanh(v/v0)`，其中 `Cr` 对应配置的 `rolling_resistance_coefficient`，`v0` 对应 `rolling_speed_regularization_m_s`。用低速平滑方式处理方向切换，静止时没有驻车锁止。空气阻力为 `k*v*|v|`，`k=0.5*rho*Cd*A` 对应配置的 `air_drag_factor_kg_per_m`，可直接填写合并参数，无需分别指定密度、风阻系数和面积。前进或后退时阻力都反对运动方向。
+
+默认将Cr和k设为0，是为了保留原Gazebo实验未加入额外阻力的条件，不是老师要求忽略阻力。验证中的Cr=0.01、k=0.5 kg/m仅用于检查计算方向和减速效果，未经过实车或Gazebo标定，不能作为原车的阻力参数。
+
+这个牵引力上限是简化模型假设，不是实测轮胎附着系数。牵引受限标志仅说明计算触及该上限，不能解释为测得真实打滑；模型没有车轮接触、载荷转移或轮胎储能释放。尤其在打滑和恢复接触阶段，不保证与Gazebo逐时刻一致。
+
+运行基础验证：
+
+```bash
+bash scripts/simple_vehicle/check_physics.sh
+```
+
+验证包括原8个工况，以及滚动阻力、空气阻力各自的前进和后退滑行，共12个工况。高、低牵引对照仅改变牵引上限参数；质量对照仅改变车身质量；每个阻力工况只启用一种阻力。每次输出到 `results/simple_vehicle/validation/时间戳/`，保存各工况CSV、配置、Python版本、seed、源码校验值、检查摘要与日志。CSV记录两项阻力的有符号数值，从第一控制步结束时开始记录，初始条件见配置。当前没有随机采样，seed只作记录。
+
+这些是Python模型自身的基础物理检查，不替代Gazebo验证，也不表示已完成环境迁移。
+
+## 统一控制接口
+
+当前为平地、固定牵引参数0.8、零初速、目标3 m/s，回合时长20 s。`environment.yaml` 保存目标、初速、时长、奖励权重、seed和评价标准；底层运动参数在 `vehicle.yaml`，验证工况在 `checks.yaml`。
+
+```python
+from src.simple_vehicle.env import SpeedControlEnv
+
+env = SpeedControlEnv()
+observation, info = env.reset(seed=42)
+observation, reward, terminated, truncated, info = env.step([0.4])
+env.close()
+```
+
+观测是4维float32数组，顺序固定为 `[实际速度, 目标速度, 目标减实际速度, 上一次动作]`。动作是形状为 `(1,)` 的数组，范围为−1至1；例如 `[0.4]` 对应每轮驱动2 N·m，`[-0.4]` 对应每轮制动2 N·m。不接受越界、非有限值或错误形状的动作。
+
+每步保持动作0.02 s，再返回积分后的状态。返回状态中的“上一次动作”是刚执行的动作，供下一次决策使用。奖励根据更新后的速度误差计算：
+
+`reward = -w_v*误差² - w_a*本步动作² - w_delta*(本步动作-前一步动作)²`
+
+默认权重分别为1、0.01、0.05，是尚未训练调优的起点；速度误差单位为m/s，动作无量纲，按每控制步计算，不额外乘dt。各项分别放在 `info` 中，便于检查。达到目标速度不会提前结束持续跟踪任务，20 s时间上限返回 `terminated=False, truncated=True`；结束后必须先重置。
+
+运行接口检查：
+
+```bash
+bash scripts/simple_vehicle/check_interface.sh
+```
+
+检查包括Gymnasium官方 `check_env`、观测顺序、制动映射、奖励公式、重置、同seed重复性和时间上限。结果在 `results/simple_vehicle/interface/时间戳/`，保存配置、版本、源码校验值、CSV、摘要和日志。这里用固定动作序列测试接口，不是速度跟踪成绩或训练结果。官方检查对未设速度上下界会有提示，保存在日志中；未为消除提示而强行限制物理车速。接口规范参考 [Gymnasium官方教程](https://gymnasium.farama.org/introduction/create_custom_env/)。
+
+## PI/PID速度控制基线
+
+```bash
+bash scripts/simple_vehicle/pi_loop.sh
+bash scripts/simple_vehicle/pid_loop.sh
+```
+
+`src/simple_vehicle/common_tools.py` 集中放置PI/PID控制器、实验运行、数据记录、指标和绘图工具。`pi_loop.py`、`pid_loop.py` 分别调用公共工具，独立运行各自实验。两个Shell脚本自动定位项目根目录，通过 `conda run -n offroad_rl` 使用同一Conda环境，不依赖终端当前所在目录；需要 `conda` 命令可用。
+
+两组使用同一车辆、环境配置和seed，分别从零初速重置。默认平地、目标3 m/s、运行20 s、两项阻力为0。控制器参数分别位于 `pi_loop.yaml` 和 `pid_loop.yaml`：PI为Kp=1.3、Ki=0.3、Kd=0；PID为Kp=1.3、Ki=0.3、Kd=0.1。初始PID增益沿用现有S3设置，PI仅去掉微分项，未自动整定。
+
+公共工具中的 `TorquePI` 和 `TorquePID` 分别计算每轮有符号扭矩，并做条件积分抗饱和。PID首步微分为0，PI不计算微分项。扭矩限幅后，正值除以最大驱动扭矩、负值除以最大制动扭矩，转换为环境动作。负动作调用制动映射，区别于旧Gazebo PID直接发送负驱动扭矩的做法。原Gazebo脚本未改，尚不能直接宣称两者控制行为完全一致。每个回合重置积分及PID历史误差；控制器只读取环境观测中的速度误差。
+
+PI结果位于 `results/simple_vehicle/pi_loop/时间戳/`，PID位于 `results/simple_vehicle/pid_loop/时间戳/`。每次仅保留以下4个文件：
+
+```text
+时间戳/
+├── timeseries.csv   # 原始数据
+├── curves.png       # 实验曲线
+├── metrics.json     # 性能指标
+└── run.log          # 实际配置、seed、版本、代码校验值和运行记录
+```
+
+配置与版本信息统一写入 `run.log`，不再单独保存config、metadata或summary文件。旧PI/PID结果也已按此方式合并，原文保存在日志中，CSV、图片和指标未改。物理、接口检查结果的保存方式维持原样。
+
+图中包含当前控制器的速度与归一化动作；每轮驱动、制动指令在CSV中。`command_time_s` 是指令开始执行的时刻，`time_s` 是执行一个控制周期后的采样时刻。
+
+记录全程RMSE、最大速度误差、峰值和末速度、最后4秒平均绝对误差、动作饱和比例、动作平均绝对变化率、简化牵引受限比例及累计奖励。误差指标按每个控制步结束后的样本计算。当前通过条件是最后2秒各采样点的绝对速度误差均不超过0.05 m/s；这些阈值也在配置中，并非通用于所有实验的结论。
+
+默认配置基线结果：[PI结果](../results/simple_vehicle/pi_loop/20261218_122646_629266/)和[PID结果](../results/simple_vehicle/pid_loop/20261218_122723_827061/)。参数拆分后结果保持一致，历史数据按现存记录保留，物理与接口验证数据未清理。
+
+| 控制器 | 全程RMSE | 末速度 | 末段速度容差 |
+| --- | --- | --- | --- |
+| PI | 0.4025 m/s | 3.0032 m/s | 通过 |
+| PID | 0.4229 m/s | 3.0032 m/s | 通过 |
+
+PID在这组参数下的RMSE略高于PI，不预设PID一定更优。这只是无额外阻力、固定目标的初始基线，不代表变化目标、坡道或牵引受限条件下的性能，也不是SAC结果。后续比较SAC时需使用相同环境、动作映射和评价条件。
+
+## SAC训练与测试分开
+
+```bash
+bash scripts/simple_vehicle/train_sac.sh
+bash scripts/simple_vehicle/test_sac.sh
+```
+
+两个脚本使用Conda环境 `offroad_rl`。训练参数在 `configs/simple_vehicle/sac.yaml`；当前固定目标3 m/s，默认训练10,000步。车辆、奖励和控制周期读取本阶段的公共配置，奖励权重为2、0.01、2。训练预算不代表已收敛。
+
+训练结果在 `results/simple_vehicle/sac_train/时间戳/`，包括 `model.zip`、`episodes.monitor.csv`、`learning_curve.png` 和 `run.log`。模型附带训练时的环境和SAC配置。
+
+测试程序独立加载模型，使用 `predict(deterministic=True)`，不更新网络。`testing.model_path: null` 选择最近保存的模型，也可指定相对项目根目录的模型路径。测试还原模型保存的环境配置，结果保存在 `results/simple_vehicle/sac_test/时间戳/`：`timeseries.csv`、`curves.png`、`metrics.json`、`run.log`。
+
+当前修改后的奖励尚未完成新一轮训练验证。以下记录属于旧奖励下的历史试跑，不能与新奖励结果混作单因素对照。算法接口参考 [SAC官方说明](https://stable-baselines3.readthedocs.io/en/master/modules/sac.html)。
+
+## 历史试跑记录
+
+首次10,000步试跑：[训练结果](../results/simple_vehicle/sac_train/20261218_215645_958095/)、[独立测试曲线](../results/simple_vehicle/sac_test/20261218_215735_568738/curves.png)及[测试指标](../results/simple_vehicle/sac_test/20261218_215735_568738/metrics.json)。车辆、目标、初速、周期及评价容差与上述PI/PID一致。
+
+| 控制器 | 全程RMSE | 末速度 | 最后2秒误差均不超过0.05 m/s |
+| --- | --- | --- | --- |
+| PI | 0.4025 m/s | 3.0032 m/s | 是 |
+| PID | 0.4229 m/s | 3.0032 m/s | 是 |
+| SAC（10,000步试跑） | 0.2974 m/s | 2.9370 m/s | 否 |
+| SAC（50,000步） | 0.3142 m/s | 3.1985 m/s | 否 |
+
+10,000步SAC的全程RMSE较低，但末段跟踪不满足容差，不能据此宣称优于PI/PID或已收敛。当前只完成固定目标、单个训练seed的预算对照，没有调参或进行泛化实验。
+
+50,000步对照：[训练结果](../results/simple_vehicle/sac_train/20261218_222123_121628/)、[测试曲线](../results/simple_vehicle/sac_test/20261218_222502_551178/curves.png)、[指标](../results/simple_vehicle/sac_test/20261218_222502_551178/metrics.json)。使用相同seed从头训练，仅改变训练步数；前10个回合的奖励和长度与10,000步试跑一致。延长训练后RMSE和末段误差没有改善，仍未达标，因此未再增加训练步数，也未调整奖励、网络或其他超参数。
