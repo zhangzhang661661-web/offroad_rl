@@ -4,7 +4,9 @@
 
 本阶段配置按用途拆分到 `configs/simple_vehicle/`。PI、PID的每次结果只保存 `timeseries.csv`、`curves.png`、`metrics.json` 和 `run.log`；实际参数、seed和版本统一记录在日志中。
 
-SAC参数在 `configs/simple_vehicle/sac.yaml`。训练：`bash scripts/simple_vehicle/train_sac.sh`；独立测试：`bash scripts/simple_vehicle/test_sac.sh`。训练模型及记录保存在 `results/simple_vehicle/sac_train/时间戳/`，测试结果保存在 `results/simple_vehicle/sac_test/时间戳/`。当前为固定3 m/s目标的单次训练程序，详见说明文档。
+SAC训练曲线单独绘制：`bash scripts/simple_vehicle/plot_sac_training.sh`。读取已有训练CSV，在原训练结果目录生成 `learning_curve.png`，无需重新训练。
+
+SAC参数在 `configs/simple_vehicle/sac.yaml`。固定3 m/s、随机分段目标两类训练已完成：各保存10000/20000/50000步，共6组，每组训练seed为1～10，共60个模型。模型放在 `model/sac/类别/预算/SAC_预算_seed.zip`，训练记录在 `results/simple_vehicle/sac_train/类别/预算/SAC_预算_seed/`。模型、CSV和日志完整性检查通过；尚未进行这批模型的独立评价，不据此宣称收敛或确定最优预算。当前 `test_sac.py` 仍是旧版单模型入口，尚未适配新配置和目录，暂不运行。变速训练模型先保留，后续可能舍弃，详见说明文档。
 
 本项目使用 Gazebo Harmonic 研究四轮车辆的纵向速度控制。目前可以在平地场景加载车辆，并向四个车轮分别发送驱动和制动扭矩。已使用的环境为 Ubuntu 24.04、Gazebo Sim 8.15.0 和系统 G++ 13.3.0。
 

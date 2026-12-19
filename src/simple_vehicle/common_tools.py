@@ -11,6 +11,7 @@ import platform
 import statistics
 import subprocess
 import tempfile
+from copy import deepcopy
 
 import gymnasium as gym
 import numpy as np
@@ -156,8 +157,10 @@ def plot_curves(data, config, output):
         import matplotlib.pyplot as plt
         fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
         duration = config["environment"]["duration_s"]
-        target = config["environment"]["target_speed_m_s"]
-        axes[0].plot([0, duration], [target, target], "--", label="Target speed")
+        reference = next(iter(data.values()))
+        axes[0].step([row["command_time_s"] for row in reference]+[duration],
+                     [row["target_speed_m_s"] for row in reference]+[reference[-1]["target_speed_m_s"]],
+                     where="post", linestyle="--", label="Target speed")
         for name, rows in data.items():
             color = {"pi": "tab:orange", "pid": "tab:green", "sac": "tab:purple"}[name]
             axes[0].plot([0]+[row["time_s"] for row in rows],
@@ -243,3 +246,47 @@ def write_sac_log(log, config, settings, program):
     log.write("\n=== 当前版本和代码记录（JSON） ===\n"+json.dumps(record, indent=2)+"\n")
     log.flush()
 
+
+def sac_jobs(settings):
+    """列出模型清单，不运行训练；默认2×10×3=60个。"""
+    plan = settings["experiment"]
+    scenarios, seeds, budgets = plan["scenarios"], plan["seeds"], plan["budgets"]
+    if not scenarios or len(set(scenarios)) != len(scenarios) or any(s not in ("fixed_3m", "random_segments") for s in scenarios):
+        raise ValueError("工况只能选择fixed_3m、random_segments，且不能重复")
+    if not seeds or len(set(seeds)) != len(seeds) or any(type(s) is not int or s < 0 for s in seeds):
+        raise ValueError("训练seed必须为不重复的非负整数")
+    if not budgets or budgets != sorted(set(budgets)) or any(type(b) is not int or b <= 0 for b in budgets):
+        raise ValueError("预算必须为严格递增的正整数")
+    steps, segment = plan["episode_steps"], plan["segment_steps"]
+    speeds = plan["target_speeds_m_s"]
+    if (type(steps) is not int or type(segment) is not int or steps <= 0 or segment <= 0
+            or segment*len(speeds) != steps or len(set(speeds)) != len(speeds)
+            or any(not math.isfinite(v) or v < 0 for v in speeds)
+            or any(b % steps for b in budgets)):
+        raise ValueError("回合、分段步数或预算无效，预算须包含完整回合")
+    if not math.isfinite(plan["fixed_target_speed_m_s"]) or plan["fixed_target_speed_m_s"] < 0:
+        raise ValueError("固定目标速度必须为非负有限值")
+    return [(scenario, seed, budget) for scenario in scenarios for seed in seeds for budget in budgets]
+
+
+def sac_paths(scenario, seed, budget):
+    name = f"SAC_{budget}_{seed}"
+    suffix = Path(scenario)/str(budget)/name
+    model = ROOT/"model/sac"/scenario/str(budget)/(name+".zip")
+    train = ROOT/"results/simple_vehicle/sac_train"/suffix
+    test = ROOT/"results/simple_vehicle/sac_test"/suffix
+    return model, train, test
+
+
+def make_sac_config(base, settings, scenario, seed):
+    config = deepcopy(base)
+    plan = settings["experiment"]
+    env = config["environment"]
+    config["seed"] = seed
+    env["duration_s"] = plan["episode_steps"]*config["vehicle"]["control_dt_s"]
+    env["target_speed_m_s"] = plan["fixed_target_speed_m_s"]
+    env["target_mode"] = "fixed" if scenario == "fixed_3m" else "random_segments"
+    if scenario == "random_segments":
+        env["segment_steps"] = plan["segment_steps"]
+        env["target_speeds_m_s"] = list(plan["target_speeds_m_s"])
+    return config

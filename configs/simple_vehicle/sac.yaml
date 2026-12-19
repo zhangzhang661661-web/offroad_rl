@@ -1,6 +1,14 @@
-# 第一版SAC：先试跑，不做参数扫描或自动调参。
+# 两种工况×10个训练seed×3个保存预算，共60个模型。
+experiment:
+  scenarios: [fixed_3m, random_segments]
+  seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  budgets: [10000, 20000, 50000]
+  episode_steps: 1000
+  fixed_target_speed_m_s: 3.0
+  segment_steps: 250
+  target_speeds_m_s: [0.0, 1.0, 2.0, 3.0]
+
 training:
-  total_timesteps: 10000
   device: cpu
   cpu_threads: 1
   learning_rate: 0.0003
@@ -15,5 +23,5 @@ training:
   net_arch: [64, 64]
 
 testing:
-  # null表示读取最近一次成功保存的模型；也可填写相对项目根目录的model.zip路径。
-  model_path: null
+  # 对60个模型使用同一测试seed；随机分段曲线因此一致，便于公平对比。
+  seed: 100

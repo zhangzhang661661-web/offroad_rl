@@ -108,22 +108,60 @@ PI结果位于 `results/simple_vehicle/pi_loop/时间戳/`，PID位于 `results/
 
 PID在这组参数下的RMSE略高于PI，不预设PID一定更优。这只是无额外阻力、固定目标的初始基线，不代表变化目标、坡道或牵引受限条件下的性能，也不是SAC结果。后续比较SAC时需使用相同环境、动作映射和评价条件。
 
-## SAC训练与测试分开
+## SAC批量实验：训练与测试分开
 
 ```bash
 bash scripts/simple_vehicle/train_sac.sh
-bash scripts/simple_vehicle/test_sac.sh
+bash scripts/simple_vehicle/plot_sac_training.sh
 ```
 
-两个脚本使用Conda环境 `offroad_rl`。训练参数在 `configs/simple_vehicle/sac.yaml`；当前固定目标3 m/s，默认训练10,000步。车辆、奖励和控制周期读取本阶段的公共配置，奖励权重为2、0.01、2。训练预算不代表已收敛。
+这些命令自动使用Conda环境 `offroad_rl`。配置在 `configs/simple_vehicle/sac.yaml`，不改车辆、PI/PID或共用奖励参数。当前奖励权重保持为2、0.01、2；新批量结果不能与旧奖励下的历史试跑混作单因素对照。
 
-训练结果在 `results/simple_vehicle/sac_train/时间戳/`，包括 `model.zip`、`episodes.monitor.csv`、`learning_curve.png` 和 `run.log`。模型附带训练时的环境和SAC配置。
+训练与训练曲线绘图分开：`train_sac.py` 只保存模型、回合CSV和日志；`plot_sac_training.py` 按配置清单读取已有的 `episodes.monitor.csv`，累计回合步数作为横轴、回合总奖励作为纵轴，在各训练结果目录生成 `learning_curve.png`。可直接绘制已经完成的训练记录，无需重训；重复绘图只替换同名PNG，不修改模型、CSV和日志。测试程序的绘图暂保持原样。
 
-测试程序独立加载模型，使用 `predict(deterministic=True)`，不更新网络。`testing.model_path: null` 选择最近保存的模型，也可指定相对项目根目录的模型路径。测试还原模型保存的环境配置，结果保存在 `results/simple_vehicle/sac_test/时间戳/`：`timeseries.csv`、`curves.png`、`metrics.json`、`run.log`。
+批量训练分两类：
 
-当前修改后的奖励尚未完成新一轮训练验证。以下记录属于旧奖励下的历史试跑，不能与新奖励结果混作单因素对照。算法接口参考 [SAC官方说明](https://stable-baselines3.readthedocs.io/en/master/modules/sac.html)。
+- `fixed_3m`：目标全程3 m/s。
+- `random_segments`：每回合1000步，四段各250步，目标0、1、2、3 m/s各出现一次，每次重置时随机排列。默认控制周期0.02 s，对应每回合20 s、每段5 s。每段值恒定，控制器只看到当前目标。
 
-## 历史试跑记录
+两类各用训练seed 1～10；每类、每个seed连续训练到50000步，在10000、20000、50000步分别保存。因此是20条独立训练轨迹、60个预算模型，同一种子下的三个预算是配对检查点，不是三个独立seed。后两段调用 `learn(reset_num_timesteps=False)` 保留经验池、优化器和当前环境状态，只补足到下一预算，不重新预热。没有参数扫描或自动调整其他超参数。
+
+模型与结果目录示例：
+
+```text
+model/sac/
+├── fixed_3m/
+│   ├── 10000/SAC_10000_1.zip ... SAC_10000_10.zip
+│   ├── 20000/SAC_20000_1.zip ... SAC_20000_10.zip
+│   └── 50000/SAC_50000_1.zip ... SAC_50000_10.zip
+└── random_segments/
+    ├── 10000/...
+    ├── 20000/...
+    └── 50000/...
+
+results/simple_vehicle/
+├── sac_train/类别/预算/SAC_预算_seed/
+│   ├── episodes.monitor.csv
+│   ├── learning_curve.png
+│   └── run.log
+└── sac_test/类别/预算/SAC_预算_seed/
+    ├── timeseries.csv
+    ├── curves.png
+    ├── metrics.json
+    └── run.log
+```
+
+这里的 `model/sac` 是新策略目录，原车辆模型仍在 `models/four_wheel`。旧试跑模型和数据保持原位置，不移动、不删除。每个训练预算目录保存截至该预算的回合记录和曲线；训练CSV额外记录每回合的目标顺序。模型本身仍附带车辆、任务、奖励、SAC配置、工况名和实际训练步数，供独立测试核对。
+
+这批模型尚未完成独立评价。当前 `test_sac.py` 仍是旧版单模型程序，读取 `testing.model_path` 并查找旧目录，与现有配置及批量目录不兼容，暂不运行。后续另行整理评价程序；评价应冻结网络，保持车辆、初始条件和目标一致，保存逐步CSV及指标，不继续训练。配置中的测试seed=100是待评价设置，不代表已经完成测试。
+
+分段边界的约定：第1～250次动作使用第一个目标，第251次动作开始使用第二个。每次先按刚执行动作对应的目标计算奖励，再返回含下一目标的观测；曲线按指令开始时间绘制目标阶跃。指标仍由 `common_tools.py` 计算，不因目标切换而忽略误差。最后2秒的容差仅评价最后一段，不能替代整条分段曲线的RMSE。
+
+训练脚本会提前检查同名路径，已存在则停止，不覆盖历史结果。若想只训练部分工况或seed，可先修改 `sac.yaml` 中的清单。中断训练会保留已完成模型及部分记录；当前未实现自动断点续训，重新运行前需自行移走对应旧文件或调整清单，不会自动删除。
+
+本批训练已经完成：两类目标×三个预算，共6组，每组10个训练seed，共60个模型。已核对模型文件、预算、seed和训练记录完整性；尚未进行独立评价，训练结束不代表收敛。变速训练模型和记录暂时保留，后续可能舍弃；先评价固定3 m/s组，再决定后续使用的预算和训练任务。算法接口参考 [SAC官方说明](https://stable-baselines3.readthedocs.io/en/master/modules/sac.html)。
+
+## 旧版试跑记录（原奖励与旧目录）
 
 首次10,000步试跑：[训练结果](../results/simple_vehicle/sac_train/20261218_215645_958095/)、[独立测试曲线](../results/simple_vehicle/sac_test/20261218_215735_568738/curves.png)及[测试指标](../results/simple_vehicle/sac_test/20261218_215735_568738/metrics.json)。车辆、目标、初速、周期及评价容差与上述PI/PID一致。
 

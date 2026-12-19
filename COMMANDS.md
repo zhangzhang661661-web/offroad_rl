@@ -25,5 +25,5 @@
 - 统一速度环境接口检查：`bash scripts/simple_vehicle/check_interface.sh`。
 - 一维PI基线：`bash scripts/simple_vehicle/pi_loop.sh`。
 - 一维PID基线：`bash scripts/simple_vehicle/pid_loop.sh`。
-- SAC训练：`bash scripts/simple_vehicle/train_sac.sh`。
-- SAC独立测试：`bash scripts/simple_vehicle/test_sac.sh`。
+- SAC批量训练（60个模型）：`bash scripts/simple_vehicle/train_sac.sh`。
+- SAC训练曲线：`bash scripts/simple_vehicle/plot_sac_training.sh`。
