@@ -157,6 +157,12 @@ results/simple_vehicle/
 
 ### 固定3 m/s：比较三个训练预算
 
+10个seed的扩展验证程序直接放在 `src/simple_vehicle/`，文件为 `train_sac_fixed_3m.py`、`test_sac_fixed_3m.py`、`plot_sac_fixed_3m.py` 和 `sac_fixed_3m_tools.py`。配置为 `configs/simple_vehicle/sac_fixed_3m.yaml`，启动脚本直接放在 `scripts/simple_vehicle/`。配置为seed 1～10，在10000、20000、50000步保存，共30个模型。沿用已选定的奖励权重0.5、0.01、2.0，学习率仍为0.0003，熵系数仍为auto。其余车辆、任务和SAC参数均读取原固定3 m/s模型保存的配置。
+
+依次运行 `bash scripts/simple_vehicle/train_sac_fixed_3m.sh`、`bash scripts/simple_vehicle/test_sac_fixed_3m.sh`、`bash scripts/simple_vehicle/plot_sac_fixed_3m.sh`。训练程序先核对已有seed 3、4、8的模型、配置和完整回合记录，再复制模型、CSV和日志到新目录复用，仅训练其余7个seed。旧调试目录只读，已有完整新结果会跳过，不完整或参数不同的结果会报错。
+
+新模型放在 `model/sac/sac_fixed_3m/预算/`，新结果放在 `results/simple_vehicle/sac_fixed_3m/`。其中 `train/预算/SAC_预算_seed/` 保存训练CSV、日志及奖励曲线，`test/` 保存新旧60个检查点的逐步CSV、指标和日志，均使用固定名称。`test/curves.png` 包含六组平均速度及六组平均绝对动作，每组10个seed；`test/actions_by_seed.png` 包含六行原始有符号动作，每行10个seed。每个seed和步数的新旧速度/动作对照图共30张，放在 `test/compare/`。保持原曲线风格，不增加标准差阴影；模型间指标的样本标准差保留在 `budget_summary.csv`。训练、测试和绘图分别运行，测试冻结策略。同seed的三个训练步数为配对检查点，不同奖励权重的累计奖励不可直接比较。
+
 奖励单因素对照使用 `configs/simple_vehicle/sac_reward_comparison.yaml`，训练seed为3、4、8。仅将速度误差权重从2.0改为0.5，其余车辆、环境和SAC参数从原模型读取。每个seed从头连续训练到50000步，在10000、20000、50000步保存，共9个模型。
 
 依次运行 `bash scripts/simple_vehicle/train_sac_reward.sh`、`bash scripts/simple_vehicle/test_sac_reward.sh`、`bash scripts/simple_vehicle/plot_sac_reward.sh`。模型保存在 `model/sac/reward_comparison/fixed_3m/预算/`。在 `results/simple_vehicle/sac_reward_comparison/` 下，`train/` 的各模型目录保存训练CSV、日志和训练曲线，`test/` 保存测试CSV、指标、日志和新旧对照图，均使用固定名称。训练、测试及绘图独立运行，已有测试目录不覆盖。整理前的较早一次测试保留在 `test_previous/`。

@@ -1,0 +1,88 @@
+budgets:
+- 10000
+- 20000
+- 50000
+reuse_seeds:
+- 3
+- 4
+- 8
+reward_weights:
+  action: 0.01
+  action_change: 2.0
+  speed_error: 0.5
+seeds:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+test_seed: 100
+程序SHA256：32d0a3939fd186bdd8e9e9849522421e3e0e40420e994dd9afea642aadfb7d34
+相同seed、相同训练预算配对比较；每种训练步数包含10个seed。
+新旧奖励权重不同，累计奖励不能直接比较。
+完成：original/10000/SAC_10000_1
+完成：adjusted/10000/SAC_10000_1
+完成：original/20000/SAC_20000_1
+完成：adjusted/20000/SAC_20000_1
+完成：original/50000/SAC_50000_1
+完成：adjusted/50000/SAC_50000_1
+完成：original/10000/SAC_10000_2
+完成：adjusted/10000/SAC_10000_2
+完成：original/20000/SAC_20000_2
+完成：adjusted/20000/SAC_20000_2
+完成：original/50000/SAC_50000_2
+完成：adjusted/50000/SAC_50000_2
+完成：original/10000/SAC_10000_3
+完成：adjusted/10000/SAC_10000_3
+完成：original/20000/SAC_20000_3
+完成：adjusted/20000/SAC_20000_3
+完成：original/50000/SAC_50000_3
+完成：adjusted/50000/SAC_50000_3
+完成：original/10000/SAC_10000_4
+完成：adjusted/10000/SAC_10000_4
+完成：original/20000/SAC_20000_4
+完成：adjusted/20000/SAC_20000_4
+完成：original/50000/SAC_50000_4
+完成：adjusted/50000/SAC_50000_4
+完成：original/10000/SAC_10000_5
+完成：adjusted/10000/SAC_10000_5
+完成：original/20000/SAC_20000_5
+完成：adjusted/20000/SAC_20000_5
+完成：original/50000/SAC_50000_5
+完成：adjusted/50000/SAC_50000_5
+完成：original/10000/SAC_10000_6
+完成：adjusted/10000/SAC_10000_6
+完成：original/20000/SAC_20000_6
+完成：adjusted/20000/SAC_20000_6
+完成：original/50000/SAC_50000_6
+完成：adjusted/50000/SAC_50000_6
+完成：original/10000/SAC_10000_7
+完成：adjusted/10000/SAC_10000_7
+完成：original/20000/SAC_20000_7
+完成：adjusted/20000/SAC_20000_7
+完成：original/50000/SAC_50000_7
+完成：adjusted/50000/SAC_50000_7
+完成：original/10000/SAC_10000_8
+完成：adjusted/10000/SAC_10000_8
+完成：original/20000/SAC_20000_8
+完成：adjusted/20000/SAC_20000_8
+完成：original/50000/SAC_50000_8
+完成：adjusted/50000/SAC_50000_8
+完成：original/10000/SAC_10000_9
+完成：adjusted/10000/SAC_10000_9
+完成：original/20000/SAC_20000_9
+完成：adjusted/20000/SAC_20000_9
+完成：original/50000/SAC_50000_9
+完成：adjusted/50000/SAC_50000_9
+完成：original/10000/SAC_10000_10
+完成：adjusted/10000/SAC_10000_10
+完成：original/20000/SAC_20000_10
+完成：adjusted/20000/SAC_20000_10
+完成：original/50000/SAC_50000_10
+完成：adjusted/50000/SAC_50000_10
+测试全部完成，均值和样本标准差已保存。

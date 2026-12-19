@@ -1,0 +1,9 @@
+# 复用原模型保存的车辆、环境和SAC参数，仅使用已选定的奖励权重。
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+budgets: [10000, 20000, 50000]
+reuse_seeds: [3, 4, 8]
+reward_weights:
+  speed_error: 0.5
+  action: 0.01
+  action_change: 2.0
+test_seed: 100
