@@ -11,7 +11,7 @@ from .env import SpeedControlEnv
 from .model import CONFIG_DIR, load_config
 
 
-def train_seed(base, settings, scenario, seed):
+def train_seed(base, settings, scenario, seed, paths=sac_paths):
     """同一种子连续训练，保存10k/20k/50k三个检查点，不重新预热。"""
     from stable_baselines3 import SAC
     from stable_baselines3.common.monitor import Monitor
@@ -22,7 +22,7 @@ def train_seed(base, settings, scenario, seed):
     budgets = settings["experiment"]["budgets"]
     outputs = {}
     for budget in budgets:
-        model_path, output, _ = sac_paths(scenario, seed, budget)
+        model_path, output, _ = paths(scenario, seed, budget)
         model_path.parent.mkdir(parents=True, exist_ok=True)
         output.mkdir(parents=True, exist_ok=False)
         outputs[budget] = output
@@ -65,7 +65,7 @@ def train_seed(base, settings, scenario, seed):
                 if model.num_timesteps != budget:
                     raise RuntimeError("实际训练步数与保存预算不一致")
                 model.training_budget = budget
-                model_path, output, _ = sac_paths(scenario, seed, budget)
+                model_path, output, _ = paths(scenario, seed, budget)
                 if output != final_output:
                     # Monitor每回合刷新文件，当前预算都是完整回合的整数倍。
                     shutil.copyfile(monitor_file, output / "episodes.monitor.csv")

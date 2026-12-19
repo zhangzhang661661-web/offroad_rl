@@ -1,0 +1,5 @@
+# 固定3 m/s单因素对照；其余参数从原模型保存的配置读取。
+seeds: [3, 4, 8]
+budgets: [10000, 20000, 50000]
+speed_error_weight: 0.5
+test_seed: 100

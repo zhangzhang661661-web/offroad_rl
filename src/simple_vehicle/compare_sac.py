@@ -76,7 +76,8 @@ def prepare_comparison(plan):
     return jobs, reference
 
 
-def evaluate_model(path, budget, seed, config, plan, output):
+def evaluate_model(path, budget, seed, config, plan, output,
+                   config_path=CONFIG_DIR / "sac_comparison.yaml"):
     from stable_baselines3 import SAC
 
     output.mkdir(parents=True, exist_ok=False)
@@ -85,7 +86,6 @@ def evaluate_model(path, budget, seed, config, plan, output):
             policy = SAC.load(path, device="cpu")
             write_sac_log(log, config, policy.sac_config, __file__)
             log.write("\n=== 对比配置 ===\n"+yaml.safe_dump(plan, allow_unicode=True, sort_keys=False))
-            config_path = CONFIG_DIR / "sac_comparison.yaml"
             log.write(f"配置SHA256：{hashlib.sha256(config_path.read_bytes()).hexdigest()}\n")
             log.write(f"模型：{path}\n模型SHA256：{hashlib.sha256(path.read_bytes()).hexdigest()}\n")
             log.write(f"训练seed={seed}；测试seed={config['seed']}；训练预算={budget}。\n")

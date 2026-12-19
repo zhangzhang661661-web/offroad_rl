@@ -157,6 +157,12 @@ results/simple_vehicle/
 
 ### 固定3 m/s：比较三个训练预算
 
+奖励单因素对照使用 `configs/simple_vehicle/sac_reward_comparison.yaml`，训练seed为3、4、8。仅将速度误差权重从2.0改为0.5，其余车辆、环境和SAC参数从原模型读取。每个seed从头连续训练到50000步，在10000、20000、50000步保存，共9个模型。
+
+依次运行 `bash scripts/simple_vehicle/train_sac_reward.sh`、`bash scripts/simple_vehicle/test_sac_reward.sh`、`bash scripts/simple_vehicle/plot_sac_reward.sh`。模型保存在 `model/sac/reward_comparison/fixed_3m/预算/`。在 `results/simple_vehicle/sac_reward_comparison/` 下，`train/` 的各模型目录保存训练CSV、日志和训练曲线，`test/` 保存测试CSV、指标、日志和新旧对照图，均使用固定名称。训练、测试及绘图独立运行，已有测试目录不覆盖。整理前的较早一次测试保留在 `test_previous/`。
+
+测试对相同seed和训练步数的新旧模型进行配对比较，保存逐步CSV、指标、日志和均值/样本标准差。每个seed和训练步数各生成一张速度/有符号动作图，共9张。仅3个seed用于初步排查，不能据此宣称稳定收敛；新旧累计奖励因权重不同不可直接比较。此次权重是候选实验值，尚未验证效果。
+
 ```bash
 bash scripts/simple_vehicle/compare_sac.sh
 bash scripts/simple_vehicle/plot_sac_comparison.sh

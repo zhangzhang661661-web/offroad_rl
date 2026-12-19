@@ -29,3 +29,6 @@
 - SAC训练曲线：`bash scripts/simple_vehicle/plot_sac_training.sh`。
 - SAC三种训练步数对比：`bash scripts/simple_vehicle/compare_sac.sh`。
 - SAC对比曲线：`bash scripts/simple_vehicle/plot_sac_comparison.sh`。
+- SAC奖励对照训练（seed 3、4、8）：`bash scripts/simple_vehicle/train_sac_reward.sh`。
+- SAC奖励对照测试：`bash scripts/simple_vehicle/test_sac_reward.sh`。
+- SAC奖励对照绘图：`bash scripts/simple_vehicle/plot_sac_reward.sh`。
