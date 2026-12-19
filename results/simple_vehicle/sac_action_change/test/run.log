@@ -1,0 +1,35 @@
+budgets:
+- 10000
+- 20000
+- 50000
+reward_weights:
+  action: 0.01
+  action_change: 0.5
+  speed_error: 0.5
+seeds:
+- 1
+- 4
+- 9
+test_seed: 100
+程序SHA256：c1518666bc07bd42cf12f3d2500ce2ebc4971887c079b58d2d75d6d4ea6c77c5
+相同seed、相同训练预算配对比较；3个seed仅作初步诊断。
+新旧奖励权重不同，累计奖励不能直接比较。
+完成：original/10000/SAC_10000_1
+完成：adjusted/10000/SAC_10000_1
+完成：original/20000/SAC_20000_1
+完成：adjusted/20000/SAC_20000_1
+完成：original/50000/SAC_50000_1
+完成：adjusted/50000/SAC_50000_1
+完成：original/10000/SAC_10000_4
+完成：adjusted/10000/SAC_10000_4
+完成：original/20000/SAC_20000_4
+完成：adjusted/20000/SAC_20000_4
+完成：original/50000/SAC_50000_4
+完成：adjusted/50000/SAC_50000_4
+完成：original/10000/SAC_10000_9
+完成：adjusted/10000/SAC_10000_9
+完成：original/20000/SAC_20000_9
+完成：adjusted/20000/SAC_20000_9
+完成：original/50000/SAC_50000_9
+完成：adjusted/50000/SAC_50000_9
+测试全部完成，均值和样本标准差已保存。

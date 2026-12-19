@@ -35,3 +35,6 @@
 - 固定3 m/s SAC扩展训练（10个seed）：`bash scripts/simple_vehicle/train_sac_fixed_3m.sh`。
 - 固定3 m/s SAC独立测试：`bash scripts/simple_vehicle/test_sac_fixed_3m.sh`。
 - 固定3 m/s SAC绘图：`bash scripts/simple_vehicle/plot_sac_fixed_3m.sh`。
+- SAC动作变化权重对照训练：`bash scripts/simple_vehicle/train_sac_action_change.sh`。
+- SAC动作变化权重对照测试：`bash scripts/simple_vehicle/test_sac_action_change.sh`。
+- SAC动作变化权重对照绘图：`bash scripts/simple_vehicle/plot_sac_action_change.sh`。

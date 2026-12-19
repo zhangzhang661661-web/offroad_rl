@@ -1,0 +1,8 @@
+# 只改变动作变化惩罚；其余参数读取已完成的sac_fixed_3m模型。
+seeds: [1, 4, 9]
+budgets: [10000, 20000, 50000]
+reward_weights:
+  speed_error: 0.5
+  action: 0.01
+  action_change: 0.5
+test_seed: 100

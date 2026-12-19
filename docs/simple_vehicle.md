@@ -157,6 +157,12 @@ results/simple_vehicle/
 
 ### 固定3 m/s：比较三个训练预算
 
+下一组动作变化权重对照单独使用 `configs/simple_vehicle/sac_action_change.yaml`，程序和Shell脚本直接放在原有目录，以 `sac_action_change` 命名，不新增程序子文件夹。训练seed为1、4、9，均从头训练到50000步，在10000、20000、50000步保存，共9个检查点。只将 `action_change` 从2.0改为0.5，`speed_error=0.5`、`action=0.01`、车辆、任务及SAC参数与已完成的 `sac_fixed_3m` 模型一致。此数值是候选实验值，效果尚待验证。
+
+依次运行 `bash scripts/simple_vehicle/train_sac_action_change.sh`、`bash scripts/simple_vehicle/test_sac_action_change.sh`、`bash scripts/simple_vehicle/plot_sac_action_change.sh`。模型保存到 `model/sac/sac_action_change/预算/`，训练和测试结果分别保存到 `results/simple_vehicle/sac_action_change/train/`、`test/`，采用固定目录名称。训练不会从现有检查点接着学习，也不会复用旧模型权重。
+
+测试冻结策略，将3个seed各自的新旧模型在相同步数下配对比较，保存CSV、指标、日志及模型间指标的均值/样本标准差。绘图独立运行，训练曲线保存在各训练目录，六组速度/平均绝对动作汇总和六行原始动作保存在测试目录，9张单seed对比图放在 `test/compare/`。主要检查稳态误差能否降低，同时观察动作振荡是否增大；不同奖励的累计奖励不可直接比较，3个seed不能代替完整稳定性验证。
+
 10个seed的扩展验证程序直接放在 `src/simple_vehicle/`，文件为 `train_sac_fixed_3m.py`、`test_sac_fixed_3m.py`、`plot_sac_fixed_3m.py` 和 `sac_fixed_3m_tools.py`。配置为 `configs/simple_vehicle/sac_fixed_3m.yaml`，启动脚本直接放在 `scripts/simple_vehicle/`。配置为seed 1～10，在10000、20000、50000步保存，共30个模型。沿用已选定的奖励权重0.5、0.01、2.0，学习率仍为0.0003，熵系数仍为auto。其余车辆、任务和SAC参数均读取原固定3 m/s模型保存的配置。
 
 依次运行 `bash scripts/simple_vehicle/train_sac_fixed_3m.sh`、`bash scripts/simple_vehicle/test_sac_fixed_3m.sh`、`bash scripts/simple_vehicle/plot_sac_fixed_3m.sh`。训练程序先核对已有seed 3、4、8的模型、配置和完整回合记录，再复制模型、CSV和日志到新目录复用，仅训练其余7个seed。旧调试目录只读，已有完整新结果会跳过，不完整或参数不同的结果会报错。
