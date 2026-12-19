@@ -1,0 +1,9 @@
+# 固定3 m/s的10个seed验证；保留已选定的奖励权重。
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+budgets: [10000, 20000, 50000]
+reuse_seeds: [1, 4, 9]
+reward_weights:
+  speed_error: 0.5
+  action: 0.01
+  action_change: 0.5
+test_seed: 100

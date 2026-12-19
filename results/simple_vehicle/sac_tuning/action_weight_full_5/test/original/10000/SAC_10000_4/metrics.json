@@ -1,0 +1,17 @@
+{
+  "speed_rmse_m_s": 0.2943309603320168,
+  "max_abs_speed_error_m_s": 2.9011880189944534,
+  "peak_speed_m_s": 3.0299981190608194,
+  "final_speed_m_s": 3.0259177134587323,
+  "steady_mean_abs_speed_error_m_s": 0.025917713458732283,
+  "saturation_fraction": 0,
+  "mean_abs_action_rate_per_s": 0.09978678822517395,
+  "traction_limited_fraction": 0.0,
+  "total_reward": -45.55315636818987,
+  "overshoot_m_s": 0.029998119060819395,
+  "mean_abs_action": 0.02958233380317688,
+  "end_max_abs_speed_error_percent": 0.8639237819577428,
+  "steady_mean_abs_speed_error_percent": 0.8639237819577428,
+  "tracking_within_2_percent_at_end": true,
+  "tracking_within_5_percent_at_end": true
+}

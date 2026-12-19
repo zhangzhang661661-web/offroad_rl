@@ -1,0 +1,181 @@
+=== 实验配置（YAML） ===
+vehicle:
+  chassis_mass_kg: 20.0
+  wheel_mass_kg: 1.0
+  wheel_count: 4
+  wheel_radius_m: 0.15
+  wheel_inertia_kg_m2: 0.01125
+  max_drive_nm: 5.0
+  max_brake_nm: 5.0
+  brake_regularization_rad_s: 0.5
+  gravity_m_s2: 9.81
+  slope_deg: 0.0
+  traction_coefficient: 0.8
+  rolling_resistance_coefficient: 0.0
+  rolling_speed_regularization_m_s: 0.01
+  air_drag_factor_kg_per_m: 0.0
+  physics_dt_s: 0.001
+  control_dt_s: 0.02
+environment:
+  target_speed_m_s: 3.0
+  initial_speed_m_s: 0.0
+  duration_s: 20.0
+  reward_weights:
+    speed_error: 0.5
+    action: 0.01
+    action_change: 0.5
+  target_mode: fixed
+seed: 100
+sac:
+  experiment:
+    scenarios:
+    - fixed_3m
+    seeds:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    budgets:
+    - 10000
+    - 20000
+    - 50000
+    episode_steps: 1000
+    fixed_target_speed_m_s: 3.0
+    segment_steps: 250
+    target_speeds_m_s:
+    - 0.0
+    - 1.0
+    - 2.0
+    - 3.0
+  training:
+    device: cpu
+    cpu_threads: 1
+    learning_rate: 0.0003
+    buffer_size: 50000
+    learning_starts: 1000
+    batch_size: 256
+    gamma: 0.99
+    tau: 0.005
+    train_freq: 1
+    gradient_steps: 1
+    ent_coef: auto
+    net_arch:
+    - 64
+    - 64
+  testing:
+    seed: 100
+  fixed_speed_validation_v2:
+    seeds:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    budgets:
+    - 10000
+    - 20000
+    - 50000
+    reuse_seeds:
+    - 1
+    - 4
+    - 9
+    reward_weights:
+      speed_error: 0.5
+      action: 0.01
+      action_change: 0.5
+    test_seed: 100
+    baseline_reward_weights:
+      speed_error: 0.5
+      action: 0.01
+      action_change: 2.0
+    config_sha256: f677ef9739ca33b11089435589a8298794fe98f49840544657207a7c289a58f5
+    helper_sha256: 0cd8f5dc2a39e1752a92cb025e446a1c6cf1bece3ff6e93888fde7a1577cf349
+    train_program_sha256: 56dd5f3661b49bbb251d28c153cdb25815035848df33027061ad871045fdfeca
+evaluation:
+  steady_window_s: 4.0
+  success_window_s: 2.0
+  speed_tolerance_m_s: 0.05
+
+=== 当前版本和代码记录（JSON） ===
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "seed": 100,
+  "git_commit": "3e81237bb2070d92770c4b1bbb9cbbb9c97f82d0",
+  "sha256": {
+    "configs/simple_vehicle/vehicle.yaml": "9ab89324876cc059bba6e542254b5e735a690f6590e262575c44f6347b67d514",
+    "configs/simple_vehicle/environment.yaml": "80e3fe6fd1e0b9a9c7a119b1e35453b8710532aec7d76277e339e56170939bd2",
+    "configs/simple_vehicle/pi_loop.yaml": "b94829bd18b638933e69059ef7e5e2989f377f74977547a814ce7918e7622698",
+    "configs/simple_vehicle/pid_loop.yaml": "dce06a89f87fe4150334a18069185c5a6eaf7f180740ae7a81cf3b8cf3d9f568",
+    "configs/simple_vehicle/checks.yaml": "2a486e3d9f9ee603956af403d87094e4d27718f575228ccaf2dc0d3a627acce1",
+    "configs/simple_vehicle/sac.yaml": "c8844bc9c475fda49dba5abb2c438891f035d4a37402f3c607f246e0021958a5",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/env.py": "9a72318a17750587320de4fda782b18db717f0a8438410f0303d76b52981ecfd",
+    "src/simple_vehicle/common_tools.py": "d63f54539f70b92113f0eade167ca182d1e9be6a4ec8cfcf0e8b82ba9719405b",
+    "src/simple_vehicle/compare_sac.py": "487ddc8c6c8cfb83393be8b6083011eb523f80172e43eb6fe17ef3e686a9db53"
+  }
+}
+
+=== 对比配置 ===
+seeds:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+budgets:
+- 10000
+- 20000
+- 50000
+reuse_seeds:
+- 1
+- 4
+- 9
+reward_weights:
+  speed_error: 0.5
+  action: 0.01
+  action_change: 2.0
+test_seed: 100
+pi:
+  kp: 1.3
+  ki: 0.3
+  kd: 0.0
+pid:
+  kp: 1.3
+  ki: 0.3
+  kd: 0.1
+steady_window_s: 4.0
+success_window_s: 2.0
+speed_tolerance_m_s: 0.05
+target_speed_m_s: 3.0
+initial_speed_m_s: 0.0
+duration_s: 20.0
+target_mode: fixed
+配置SHA256：f677ef9739ca33b11089435589a8298794fe98f49840544657207a7c289a58f5
+模型：/home/allin/Projects/offroad_rl/model/sac/sac_fixed_3m_v2/20000/SAC_20000_5.zip
+模型SHA256：05b4edabed068892f46626f83ff13ad47490472fa06b080a59da8a37acfbcff0
+训练seed=5；测试seed=100；训练预算=20000。
+冻结策略，predict(deterministic=True)；没有learn调用。
+完成1000步，RMSE=0.312040 m/s；末段达标=False。

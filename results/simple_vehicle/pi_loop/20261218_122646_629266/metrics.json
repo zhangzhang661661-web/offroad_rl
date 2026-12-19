@@ -8,5 +8,8 @@
   "mean_abs_action_rate_per_s": 0.0794608937605517,
   "traction_limited_fraction": 0.0,
   "total_reward": -162.2018315588242,
-  "tracking_within_tolerance_at_end": true
+  "end_max_abs_speed_error_percent": 0.19167562330674554,
+  "steady_mean_abs_speed_error_percent": 0.20361362323159624,
+  "tracking_within_2_percent_at_end": true,
+  "tracking_within_5_percent_at_end": true
 }

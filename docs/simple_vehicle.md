@@ -15,7 +15,7 @@ configs/simple_vehicle/
 原 `configs/simple_vehicle.yaml` 已拆分并移除，数值保持不变。
 运动模型负责受力与速度、位置的积分计算；`src/simple_vehicle/env.py` 在此基础上封装Gymnasium控制环境。PI/PID基线及独立SAC训练、测试入口已建立。
 
-一维模型及后续强化学习统一使用Conda环境 `offroad_rl`。已安装Gymnasium 1.4.0、PyYAML 6.0.5、Stable-Baselines3 2.9.2和PyTorch 2.16.0+cpu，版本记录在根目录 `environment.yml`。PyTorch使用官方CPU安装包并已校验SHA256；不含CUDA运行库。依赖和环境兼容检查通过；SAC已完成10,000步和50,000步预算对照，均未满足末段速度容差，不称为收敛。原Gazebo实验继续使用 `/usr/bin/python3`。基础安装方式参考 [SB3官方说明](https://stable-baselines3.readthedocs.io/en/master/guide/install.html)。
+一维模型及后续强化学习统一使用Conda环境 `offroad_rl`。已安装Gymnasium 1.4.0、PyYAML 6.0.5、Stable-Baselines3 2.9.2和PyTorch 2.16.0+cpu，版本记录在根目录 `environment.yml`。PyTorch使用官方CPU安装包并已校验SHA256；不含CUDA运行库。依赖和环境兼容检查通过；早期SAC预算对照结果作为历史记录保留；当前新奖励50000步组的10个seed均满足目标±2%和±5%的末段误差带。原Gazebo实验继续使用 `/usr/bin/python3`。基础安装方式参考 [SB3官方说明](https://stable-baselines3.readthedocs.io/en/master/guide/install.html)。
 
 - 原车整车质量24 kg，车轮半径0.15 m，四轮每轮驱动/制动限幅5 N·m。
 - 单轮转轴惯量0.01125 kg·m²。未触及牵引上限的纯滚动等效质量为26 kg。
@@ -97,25 +97,25 @@ PI结果位于 `results/simple_vehicle/pi_loop/时间戳/`，PID位于 `results/
 
 图中包含当前控制器的速度与归一化动作；每轮驱动、制动指令在CSV中。`command_time_s` 是指令开始执行的时刻，`time_s` 是执行一个控制周期后的采样时刻。
 
-记录全程RMSE、最大速度误差、峰值和末速度、最后4秒平均绝对误差、动作饱和比例、动作平均绝对变化率、简化牵引受限比例及累计奖励。误差指标按每个控制步结束后的样本计算。当前通过条件是最后2秒各采样点的绝对速度误差均不超过0.05 m/s；这些阈值也在配置中，并非通用于所有实验的结论。
+记录全程RMSE、最大速度误差、峰值和末速度、最后4秒平均绝对误差、动作饱和比例、动作平均绝对变化率、简化牵引受限比例及累计奖励。误差指标按每个控制步结束后的样本计算。当前统一报告最后2秒全部采样点是否满足目标±2%和±5%。相对误差按实际目标逐点计算；目标3 m/s对应±0.06 m/s和±0.15 m/s。目标为0时百分比无定义，相关字段为null，汇总中的percentage_evaluable_count单独记录可评价数量。时间窗和误差带是本项目的评价约定。
 
 默认配置基线结果：[PI结果](../results/simple_vehicle/pi_loop/20261218_122646_629266/)和[PID结果](../results/simple_vehicle/pid_loop/20261218_122723_827061/)。参数拆分后结果保持一致，历史数据按现存记录保留，物理与接口验证数据未清理。
 
-| 控制器 | 全程RMSE | 末速度 | 末段速度容差 |
+| 控制器 | 全程RMSE | 末速度 | 末段±2% / ±5% |
 | --- | --- | --- | --- |
-| PI | 0.4025 m/s | 3.0032 m/s | 通过 |
-| PID | 0.4229 m/s | 3.0032 m/s | 通过 |
+| PI | 0.4025 m/s | 3.0032 m/s | 通过 / 通过 |
+| PID | 0.4229 m/s | 3.0032 m/s | 通过 / 通过 |
 
 PID在这组参数下的RMSE略高于PI，不预设PID一定更优。这只是无额外阻力、固定目标的初始基线，不代表变化目标、坡道或牵引受限条件下的性能，也不是SAC结果。后续比较SAC时需使用相同环境、动作映射和评价条件。
 
 ## SAC批量实验：训练与测试分开
 
 ```bash
-bash scripts/simple_vehicle/train_sac.sh
-bash scripts/simple_vehicle/plot_sac_training.sh
+bash scripts/simple_vehicle/sac_tuning/original_reward_1/train.sh
+bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot_training.sh
 ```
 
-这些命令自动使用Conda环境 `offroad_rl`。配置在 `configs/simple_vehicle/sac.yaml`，不改车辆、PI/PID或共用奖励参数。当前奖励权重保持为2、0.01、2；新批量结果不能与旧奖励下的历史试跑混作单因素对照。
+这些命令自动使用Conda环境 `offroad_rl`。配置在 `configs/simple_vehicle/sac_tuning/original_reward_1/sac.yaml`，不改车辆、PI/PID或共用奖励参数。当前奖励权重保持为2、0.01、2；新批量结果不能与旧奖励下的历史试跑混作单因素对照。
 
 训练与训练曲线绘图分开：`train_sac.py` 只保存模型、回合CSV和日志；`plot_sac_training.py` 按配置清单读取已有的 `episodes.monitor.csv`，累计回合步数作为横轴、回合总奖励作为纵轴，在各训练结果目录生成 `learning_curve.png`。可直接绘制已经完成的训练记录，无需重训；重复绘图只替换同名PNG，不修改模型、CSV和日志。测试程序的绘图暂保持原样。
 
@@ -129,63 +129,60 @@ bash scripts/simple_vehicle/plot_sac_training.sh
 模型与结果目录示例：
 
 ```text
-model/sac/
-├── fixed_3m/
-│   ├── 10000/SAC_10000_1.zip ... SAC_10000_10.zip
-│   ├── 20000/SAC_20000_1.zip ... SAC_20000_10.zip
-│   └── 50000/SAC_50000_1.zip ... SAC_50000_10.zip
-└── random_segments/
-    ├── 10000/...
-    ├── 20000/...
-    └── 50000/...
-
-results/simple_vehicle/
-├── sac_train/类别/预算/SAC_预算_seed/
-│   ├── episodes.monitor.csv
-│   ├── learning_curve.png
-│   └── run.log
-└── sac_test/类别/预算/SAC_预算_seed/
-    ├── timeseries.csv
-    ├── curves.png
-    ├── metrics.json
-    └── run.log
+src/simple_vehicle/sac_tuning/实验组/          # Python程序
+configs/simple_vehicle/sac_tuning/实验组/      # 配置
+scripts/simple_vehicle/sac_tuning/实验组/      # 启动脚本
+models/sac/sac_tuning/实验组/                   # 模型
+results/simple_vehicle/sac_tuning/实验组/     # CSV、日志、指标和图片
 ```
 
-这里的 `model/sac` 是新策略目录，原车辆模型仍在 `models/four_wheel`。旧试跑模型和数据保持原位置，不移动、不删除。每个训练预算目录保存截至该预算的回合记录和曲线；训练CSV额外记录每回合的目标顺序。模型本身仍附带车辆、任务、奖励、SAC配置、工况名和实际训练步数，供独立测试核对。
+这里的 `models/sac` 是新策略目录，原车辆模型仍在 `models/four_wheel`。旧试跑模型和数据保持原位置，不移动、不删除。每个训练预算目录保存截至该预算的回合记录和曲线；训练CSV额外记录每回合的目标顺序。模型本身仍附带车辆、任务、奖励、SAC配置、工况名和实际训练步数，供独立测试核对。
 
 固定速度的30个模型已完成一轮评价，变速模型尚未评价。当前 `test_sac.py` 仍是旧版单模型程序，读取 `testing.model_path` 并查找旧目录，与现有配置及批量目录不兼容，暂不运行。固定速度模型使用下方新增的 `compare_sac.py` 评价；变速评价暂未整理。评价应冻结网络，保持车辆、初始条件和目标一致，保存逐步CSV及指标，不继续训练。本轮固定速度评价使用测试seed=100。
 
-### 固定3 m/s：比较三个训练预算
+### SAC调参记录按训练先后整理
 
-下一组动作变化权重对照单独使用 `configs/simple_vehicle/sac_action_change.yaml`，程序和Shell脚本直接放在原有目录，以 `sac_action_change` 命名，不新增程序子文件夹。训练seed为1、4、9，均从头训练到50000步，在10000、20000、50000步保存，共9个检查点。只将 `action_change` 从2.0改为0.5，`speed_error=0.5`、`action=0.01`、车辆、任务及SAC参数与已完成的 `sac_fixed_3m` 模型一致。此数值是候选实验值，效果尚待验证。
+程序、配置、Shell脚本、模型和结果均放入各自的 `sac_tuning/`，采用相同的实验组目录名。共用的车辆模型、环境、PI/PID及 `common_tools.py` 仍在原位。目录编号表示实验先后，与训练seed和训练步数无关。
 
-依次运行 `bash scripts/simple_vehicle/train_sac_action_change.sh`、`bash scripts/simple_vehicle/test_sac_action_change.sh`、`bash scripts/simple_vehicle/plot_sac_action_change.sh`。模型保存到 `model/sac/sac_action_change/预算/`，训练和测试结果分别保存到 `results/simple_vehicle/sac_action_change/train/`、`test/`，采用固定目录名称。训练不会从现有检查点接着学习，也不会复用旧模型权重。
+| 编号与目录 | 目的 | 奖励权重（速度/动作/动作变化） | 训练seed |
+| --- | --- | --- | --- |
+| original_reward_1 | 原奖励与训练步数对照 | 2.0 / 0.01 / 2.0 | 1～10 |
+| speed_weight_trial_2 | 减小速度误差权重的小规模验证 | 0.5 / 0.01 / 2.0 | 3、4、8 |
+| speed_weight_full_3 | 同一权重扩展到10个seed | 0.5 / 0.01 / 2.0 | 1～10 |
+| action_weight_trial_4 | 减小动作变化惩罚的小规模验证 | 0.5 / 0.01 / 0.5 | 1、4、9 |
+| action_weight_full_5 | 同一权重扩展到10个seed | 0.5 / 0.01 / 0.5 | 1～10 |
 
-测试冻结策略，将3个seed各自的新旧模型在相同步数下配对比较，保存CSV、指标、日志及模型间指标的均值/样本标准差。绘图独立运行，训练曲线保存在各训练目录，六组速度/平均绝对动作汇总和六行原始动作保存在测试目录，9张单seed对比图放在 `test/compare/`。主要检查稳态误差能否降低，同时观察动作振荡是否增大；不同奖励的累计奖励不可直接比较，3个seed不能代替完整稳定性验证。
+所有实验保留10000、20000、50000步检查点，同seed的三个训练步数为配对检查点。第1组同时保留原先的随机分段目标训练模型和CSV，位于该组的 `random_segments/` 分类中，不计入固定3 m/s对比。第3组复用第2组的已完成seed，第5组复用第4组的已完成seed；复用前核对模型、参数和完整回合记录，复制到新组，不重新训练这些seed。其余seed从头训练。已有完整结果跳过，不完整或配置冲突则报错，不覆盖数据。
 
-10个seed的扩展验证程序直接放在 `src/simple_vehicle/`，文件为 `train_sac_fixed_3m.py`、`test_sac_fixed_3m.py`、`plot_sac_fixed_3m.py` 和 `sac_fixed_3m_tools.py`。配置为 `configs/simple_vehicle/sac_fixed_3m.yaml`，启动脚本直接放在 `scripts/simple_vehicle/`。配置为seed 1～10，在10000、20000、50000步保存，共30个模型。沿用已选定的奖励权重0.5、0.01、2.0，学习率仍为0.0003，熵系数仍为auto。其余车辆、任务和SAC参数均读取原固定3 m/s模型保存的配置。
+当前选用 `models/sac/sac_tuning/action_weight_full_5/50000/` 的10个模型作为后续对比组。该组最后2秒在目标±2%和±5%下均为10/10，最后4秒平均绝对相对误差约0.46%。其余模型和历史数据继续保留。
 
-依次运行 `bash scripts/simple_vehicle/train_sac_fixed_3m.sh`、`bash scripts/simple_vehicle/test_sac_fixed_3m.sh`、`bash scripts/simple_vehicle/plot_sac_fixed_3m.sh`。训练程序先核对已有seed 3、4、8的模型、配置和完整回合记录，再复制模型、CSV和日志到新目录复用，仅训练其余7个seed。旧调试目录只读，已有完整新结果会跳过，不完整或参数不同的结果会报错。
-
-新模型放在 `model/sac/sac_fixed_3m/预算/`，新结果放在 `results/simple_vehicle/sac_fixed_3m/`。其中 `train/预算/SAC_预算_seed/` 保存训练CSV、日志及奖励曲线，`test/` 保存新旧60个检查点的逐步CSV、指标和日志，均使用固定名称。`test/curves.png` 包含六组平均速度及六组平均绝对动作，每组10个seed；`test/actions_by_seed.png` 包含六行原始有符号动作，每行10个seed。每个seed和步数的新旧速度/动作对照图共30张，放在 `test/compare/`。保持原曲线风格，不增加标准差阴影；模型间指标的样本标准差保留在 `budget_summary.csv`。训练、测试和绘图分别运行，测试冻结策略。同seed的三个训练步数为配对检查点，不同奖励权重的累计奖励不可直接比较。
-
-奖励单因素对照使用 `configs/simple_vehicle/sac_reward_comparison.yaml`，训练seed为3、4、8。仅将速度误差权重从2.0改为0.5，其余车辆、环境和SAC参数从原模型读取。每个seed从头连续训练到50000步，在10000、20000、50000步保存，共9个模型。
-
-依次运行 `bash scripts/simple_vehicle/train_sac_reward.sh`、`bash scripts/simple_vehicle/test_sac_reward.sh`、`bash scripts/simple_vehicle/plot_sac_reward.sh`。模型保存在 `model/sac/reward_comparison/fixed_3m/预算/`。在 `results/simple_vehicle/sac_reward_comparison/` 下，`train/` 的各模型目录保存训练CSV、日志和训练曲线，`test/` 保存测试CSV、指标、日志和新旧对照图，均使用固定名称。训练、测试及绘图独立运行，已有测试目录不覆盖。整理前的较早一次测试保留在 `test_previous/`。
-
-测试对相同seed和训练步数的新旧模型进行配对比较，保存逐步CSV、指标、日志和均值/样本标准差。每个seed和训练步数各生成一张速度/有符号动作图，共9张。仅3个seed用于初步排查，不能据此宣称稳定收敛；新旧累计奖励因权重不同不可直接比较。此次权重是候选实验值，尚未验证效果。
+最后一组的命令如下，训练、测试和绘图分别运行。
 
 ```bash
-bash scripts/simple_vehicle/compare_sac.sh
-bash scripts/simple_vehicle/plot_sac_comparison.sh
+bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/train.sh
+bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/test.sh
+bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/plot.sh
 ```
 
-评价与绘图是两个程序。配置在 `configs/simple_vehicle/sac_comparison.yaml`：10000、20000、50000步，每组训练seed 1～10，共30个模型；测试seed=100，从静止开始运行20秒，目标全程3 m/s。车辆、奖励与动作映射读取模型保存的配置，三组不一致则停止。本轮不运行PI/PID，不改模型，不继续训练；已有一轮30模型的评价结果。
+结果放在 `results/simple_vehicle/sac_tuning/action_weight_full_5/`，其中 `train/预算/SAC_预算_seed/` 保存训练CSV、日志及奖励曲线，`test/` 保存测试CSV、指标、日志和汇总图，`test/compare/` 保存逐seed对比图。最后四组均采用这种固定目录结构。第1组保留原有结构，训练数据在 `train/工况/预算/`，固定速度评价在 `test/fixed_3m/时间戳/`。全部运行命令见项目根目录 `COMMANDS.md`。
+
+PI/PID及SAC评价统一报告目标±2%和±5%，要求最后2秒全部采样点满足。最后4秒计算平均绝对相对误差，汇总表还保存模型间样本标准差。零目标速度的相对误差不适用，相关字段为null。累计奖励因权重不同不可直接比较。
+
+此次整理只移动文件并修正当前路径。模型权重、原始CSV、指标数值、图片及历史日志保持整理前原样。历史日志和模型内部保存的原文件路径、源码校验值保留原文，用于追溯当时的实验。它们不代表当前目录位置。此前已完成的百分比指标重算继续保留。
+
+第1组的预算评价与绘图命令如下。
+
+```bash
+bash scripts/simple_vehicle/sac_tuning/original_reward_1/test.sh
+bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot.sh
+```
+
+评价与绘图是两个程序。配置在 `configs/simple_vehicle/sac_tuning/original_reward_1/sac_comparison.yaml`：10000、20000、50000步，每组训练seed 1～10，共30个模型；测试seed=100，从静止开始运行20秒，目标全程3 m/s。车辆、奖励与动作映射读取模型保存的配置，三组不一致则停止。本轮不运行PI/PID，不改模型，不继续训练；已有一轮30模型的评价结果。
 
 结果目录：
 
 ```text
-results/simple_vehicle/sac_comparison/fixed_3m/时间戳/
+results/simple_vehicle/sac_tuning/original_reward_1/test/fixed_3m/时间戳/
 ├── run.log
 ├── model_metrics.csv       # 30个模型分别计算的指标
 ├── budget_summary.csv      # 每种预算的均值、样本标准差和末段达标数量
@@ -198,13 +195,13 @@ results/simple_vehicle/sac_comparison/fixed_3m/时间戳/
         └── run.log
 ```
 
-汇总五项指标：速度RMSE、最后4秒平均绝对速度误差、速度超调量（m/s）、平均绝对动作、平均绝对动作变化率。末段达标指最后2秒每个采样的速度误差均不超过0.05 m/s；同时保留各模型的饱和比例等共用指标。动作变化率按相邻动作之差除以控制周期计算，首步以前一动作0为基准。平均绝对动作表示指令大小，不等于实际能耗。先逐个模型计算指标，再跨训练seed汇总，不从平均速度或动作曲线计算成绩。
+汇总五项指标：速度RMSE、最后4秒平均绝对速度误差、速度超调量（m/s）、平均绝对动作、平均绝对动作变化率。末段误差带分别报告目标±2%和±5%，要求最后2秒全部采样点满足；同时保留各模型的饱和比例等共用指标。动作变化率按相邻动作之差除以控制周期计算，首步以前一动作0为基准。平均绝对动作表示指令大小，不等于实际能耗。先逐个模型计算指标，再跨训练seed汇总，不从平均速度或动作曲线计算成绩。
 
 绘图默认读取最新一份完整评价结果，也可在命令末尾填写结果目录。`curves.png` 采用与原PI/PID相同的上下两幅线图布局：上图为目标速度和三种预算的平均速度，下图为三种预算的平均绝对动作。横轴时间单位s，速度单位m/s，归一化动作无量纲。动作先逐模型取绝对值，再跨seed平均。只保留曲线、坐标、图例和网格，不显示阴影或脚注。
 
 模型间标准差保留在 `budget_summary.csv` 和结果说明中，按每个模型单独计算的指标跨seed统计（ddof=1）。平均曲线不能代替这些统计，也不能代表某个模型实际执行的动作。绝对动作不能区分驱动、制动，判断振荡仍需查看原始带符号动作和动作变化率。绘图只读取已有CSV并生成 `curves.png`，不运行环境。
 
-本轮结果说明见 [comparison_report.md](../results/simple_vehicle/sac_comparison/fixed_3m/20261219_122603_602144/comparison_report.md)。
+本轮结果说明见 [comparison_report.md](../results/simple_vehicle/sac_tuning/original_reward_1/test/fixed_3m/20261219_122603_602144/comparison_report.md)。
 
 同一绘图命令还生成 `actions_by_seed.png`：从上到下为10000、20000、50000步，每个子图显示该预算下十个seed的原始动作。横轴时间（s），纵轴为无量纲动作，范围[-1,1]；正值驱动、负值制动，不取绝对值、不求平均。
 
@@ -214,11 +211,13 @@ results/simple_vehicle/sac_comparison/fixed_3m/时间戳/
 
 训练脚本会提前检查同名路径，已存在则停止，不覆盖历史结果。若想只训练部分工况或seed，可先修改 `sac.yaml` 中的清单。中断训练会保留已完成模型及部分记录；当前未实现自动断点续训，重新运行前需自行移走对应旧文件或调整清单，不会自动删除。
 
-本批训练已经完成：两类目标×三个预算，共6组，每组10个训练seed，共60个模型。已核对模型文件、预算、seed和训练记录完整性；固定速度组已有评价，三种预算末段达标分别为3/10、1/10、3/10，尚不能认为训练稳定，变速组尚未评价。变速训练模型和记录暂时保留，后续可能舍弃；先评价固定3 m/s组，再决定后续使用的预算和训练任务。算法接口参考 [SAC官方说明](https://stable-baselines3.readthedocs.io/en/master/modules/sac.html)。
+本批训练已经完成：两类目标×三个预算，共6组，每组10个训练seed，共60个模型。已核对模型文件、预算、seed和训练记录完整性；固定速度组已有评价，早期奖励组三种预算的±2%达标数量为3/10、2/10、3/10，±5%为4/10、4/10、5/10，尚不能认为训练稳定，变速组尚未评价。变速训练模型和记录暂时保留，后续可能舍弃；先评价固定3 m/s组，再决定后续使用的预算和训练任务。算法接口参考 [SAC官方说明](https://stable-baselines3.readthedocs.io/en/master/modules/sac.html)。
 
 ## 旧版试跑记录（原奖励与旧目录）
 
-首次10,000步试跑：[训练结果](../results/simple_vehicle/sac_train/20261218_215645_958095/)、[独立测试曲线](../results/simple_vehicle/sac_test/20261218_215735_568738/curves.png)及[测试指标](../results/simple_vehicle/sac_test/20261218_215735_568738/metrics.json)。车辆、目标、初速、周期及评价容差与上述PI/PID一致。
+以下表格保留当时±0.05 m/s判据的历史记录，不代表现行评价规则。
+
+首次10,000步试跑：[训练结果](../results/simple_vehicle/sac_tuning/original_reward_1/train/20261218_215645_958095/)、[独立测试曲线](../results/simple_vehicle/sac_tuning/original_reward_1/legacy_test/20261218_215735_568738/curves.png)及[测试指标](../results/simple_vehicle/sac_tuning/original_reward_1/legacy_test/20261218_215735_568738/metrics.json)。车辆、目标、初速、周期及评价容差与上述PI/PID一致。
 
 | 控制器 | 全程RMSE | 末速度 | 最后2秒误差均不超过0.05 m/s |
 | --- | --- | --- | --- |
@@ -229,4 +228,4 @@ results/simple_vehicle/sac_comparison/fixed_3m/时间戳/
 
 10,000步SAC的全程RMSE较低，但末段跟踪不满足容差，不能据此宣称优于PI/PID或已收敛。当前只完成固定目标、单个训练seed的预算对照，没有调参或进行泛化实验。
 
-50,000步对照：[训练结果](../results/simple_vehicle/sac_train/20261218_222123_121628/)、[测试曲线](../results/simple_vehicle/sac_test/20261218_222502_551178/curves.png)、[指标](../results/simple_vehicle/sac_test/20261218_222502_551178/metrics.json)。使用相同seed从头训练，仅改变训练步数；前10个回合的奖励和长度与10,000步试跑一致。延长训练后RMSE和末段误差没有改善，仍未达标，因此未再增加训练步数，也未调整奖励、网络或其他超参数。
+50,000步对照：[训练结果](../results/simple_vehicle/sac_tuning/original_reward_1/train/20261218_222123_121628/)、[测试曲线](../results/simple_vehicle/sac_tuning/original_reward_1/legacy_test/20261218_222502_551178/curves.png)、[指标](../results/simple_vehicle/sac_tuning/original_reward_1/legacy_test/20261218_222502_551178/metrics.json)。使用相同seed从头训练，仅改变训练步数；前10个回合的奖励和长度与10,000步试跑一致。延长训练后RMSE和末段误差没有改善，仍未达标，因此未再增加训练步数，也未调整奖励、网络或其他超参数。

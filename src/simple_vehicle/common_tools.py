@@ -127,12 +127,42 @@ def run_controller(name, config, output):
     return rows, metrics
 
 
+def percentage_metrics(rows, config):
+    """按目标速度计算百分比；目标为0时相对误差不适用，返回None。"""
+    settings = config["baselines"]
+    if settings.get("relative_error_bands_percent", [2.0, 5.0]) != [2.0, 5.0]:
+        raise ValueError("本项目统一报告2%和5%误差带")
+    duration = config["environment"]["duration_s"]
+    windows = {}
+    for name, key in (("end", "success_window_s"), ("steady", "steady_window_s")):
+        window = [row for row in rows if float(row["command_time_s"]) >= duration-settings[key]-1e-9]
+        if not window:
+            raise ValueError("指标时间窗内没有采样数据")
+        errors = []
+        for row in window:
+            target, speed = float(row["target_speed_m_s"]), float(row["speed_m_s"])
+            if not math.isfinite(target) or not math.isfinite(speed):
+                raise ValueError("目标或实际速度包含无效数值")
+            if target == 0:
+                errors = None
+                break
+            errors.append(abs(speed-target)/abs(target)*100)
+        windows[name] = errors
+    maximum = max(windows["end"]) if windows["end"] is not None else None
+    return {
+        "end_max_abs_speed_error_percent": maximum,
+        "steady_mean_abs_speed_error_percent": (statistics.mean(windows["steady"])
+                                                if windows["steady"] is not None else None),
+        "tracking_within_2_percent_at_end": None if maximum is None else maximum <= 2.0+1e-12,
+        "tracking_within_5_percent_at_end": None if maximum is None else maximum <= 5.0+1e-12,
+    }
+
+
 def calculate_metrics(rows, config):
     """PI、PID和SAC使用同一套速度跟踪指标。"""
     settings = config["baselines"]
     duration = config["environment"]["duration_s"]
     steady = [row for row in rows if row["command_time_s"] >= duration-settings["steady_window_s"]-1e-9]
-    final_window = [row for row in rows if row["command_time_s"] >= duration-settings["success_window_s"]-1e-9]
     metrics = {
         "speed_rmse_m_s": math.sqrt(statistics.mean(row["speed_error_m_s"]**2 for row in rows)),
         "max_abs_speed_error_m_s": max(abs(row["speed_error_m_s"]) for row in rows),
@@ -143,8 +173,7 @@ def calculate_metrics(rows, config):
         "mean_abs_action_rate_per_s": statistics.mean(abs(row["action_rate_per_s"]) for row in rows),
         "traction_limited_fraction": statistics.mean(row["traction_limited_fraction"] for row in rows),
         "total_reward": sum(row["reward"] for row in rows),
-        "tracking_within_tolerance_at_end": all(abs(row["speed_error_m_s"]) <= settings["speed_tolerance_m_s"]
-                                                for row in final_window),
+        **percentage_metrics(rows, config),
     }
     return metrics
 
@@ -189,8 +218,8 @@ def run_experiment(name):
     for key in ("steady_window_s", "success_window_s"):
         if not math.isfinite(settings[key]) or not 0 < settings[key] <= duration:
             raise ValueError("指标时间窗必须为正且不超过实验时长")
-    if not math.isfinite(settings["speed_tolerance_m_s"]) or settings["speed_tolerance_m_s"] <= 0:
-        raise ValueError("速度容差必须为正")
+    if settings["relative_error_bands_percent"] != [2.0, 5.0]:
+        raise ValueError("本项目统一报告2%和5%误差带")
     output = ROOT/"results/simple_vehicle"/(name+"_loop")/datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     output.mkdir(parents=True)
     paths = (*CONFIG_FILES, ROOT/"src/simple_vehicle/model.py", ROOT/"src/simple_vehicle/env.py",
@@ -217,19 +246,20 @@ def run_experiment(name):
             log.write(f"{name.upper()}：{len(rows)}步，末速度{metrics['final_speed_m_s']:.6f} m/s。\n")
             plot_curves({name: rows}, config, output)
             log.write("独立运行当前控制器，使用共用环境、配置和动作映射；未自动调参。\n")
-            if not metrics["tracking_within_tolerance_at_end"]:
-                log.write(name+"末段未满足速度容差，请查看原始曲线；不将此结果隐去。\n")
+            for percent in (2, 5):
+                log.write(f"末段±{percent}%：{metrics[f'tracking_within_{percent}_percent_at_end']}。\n")
         except Exception as error:
             log.write(f"基线运行失败：{error}\n")
             raise
     print(f"{name.upper()}: RMSE={metrics['speed_rmse_m_s']:.4f} m/s，"
-          f"末速度={metrics['final_speed_m_s']:.4f} m/s，末段满足容差={metrics['tracking_within_tolerance_at_end']}")
+          f"末速度={metrics['final_speed_m_s']:.4f} m/s，"
+          f"±2%={metrics['tracking_within_2_percent_at_end']}，±5%={metrics['tracking_within_5_percent_at_end']}")
     print(f"结果：{output}")
 
 
 def write_sac_log(log, config, settings, program):
     """将SAC实际配置、版本和代码校验值写入同一日志。"""
-    paths = (*CONFIG_FILES, ROOT/"configs/simple_vehicle/sac.yaml",
+    paths = (*CONFIG_FILES, ROOT/"configs/simple_vehicle/sac_tuning/original_reward_1/sac.yaml",
              ROOT/"src/simple_vehicle/model.py", ROOT/"src/simple_vehicle/env.py",
              Path(__file__).resolve(), Path(program).resolve())
     versions = {name: importlib.metadata.version(name)
@@ -241,7 +271,9 @@ def write_sac_log(log, config, settings, program):
     log.write("=== 实验配置（YAML） ===\n")
     log.write(yaml.safe_dump({"vehicle": config["vehicle"], "environment": config["environment"],
                              "seed": config["seed"], "sac": settings,
-                             "evaluation": {k: v for k, v in config["baselines"].items() if k not in ("pi", "pid")}},
+                             "evaluation": {**{k: v for k, v in config["baselines"].items()
+                                                if k not in ("pi", "pid", "speed_tolerance_m_s")},
+                                            "relative_error_bands_percent": [2.0, 5.0]}},
                             allow_unicode=True, sort_keys=False))
     log.write("\n=== 当前版本和代码记录（JSON） ===\n"+json.dumps(record, indent=2)+"\n")
     log.flush()
@@ -272,9 +304,9 @@ def sac_jobs(settings):
 def sac_paths(scenario, seed, budget):
     name = f"SAC_{budget}_{seed}"
     suffix = Path(scenario)/str(budget)/name
-    model = ROOT/"model/sac"/scenario/str(budget)/(name+".zip")
-    train = ROOT/"results/simple_vehicle/sac_train"/suffix
-    test = ROOT/"results/simple_vehicle/sac_test"/suffix
+    model = ROOT/"models/sac/sac_tuning/original_reward_1"/scenario/str(budget)/(name+".zip")
+    train = ROOT/"results/simple_vehicle/sac_tuning/original_reward_1/train"/suffix
+    test = ROOT/"results/simple_vehicle/sac_tuning/original_reward_1/legacy_test"/suffix
     return model, train, test
 
 

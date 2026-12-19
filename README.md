@@ -1,14 +1,16 @@
 # 越野四轮车辆仿真
 
-一维Python车辆模型和Gymnasium速度控制环境已建立，参数、用法和简化假设见 [一维模型说明](docs/simple_vehicle.md)。一维模型及后续强化学习使用Conda环境 `offroad_rl`，依赖版本见 `environment.yml`。物理基础检查与官方环境接口检查通过；目标3 m/s的PI/PID基线已跑通，SAC已完成10,000步与50,000步训练预算对照，末段误差均未达标，尚不能称为收敛，现有Gazebo实验保持不变。PI/PID控制器和共用工具在 `src/simple_vehicle/common_tools.py`，分别运行 `bash scripts/simple_vehicle/pi_loop.sh`、`bash scripts/simple_vehicle/pid_loop.sh`，各自生成CSV、指标及曲线，脚本自动使用Conda环境。
+一维Python车辆模型和Gymnasium速度控制环境已建立，参数、用法和简化假设见 [一维模型说明](docs/simple_vehicle.md)。一维模型及后续强化学习使用Conda环境 `offroad_rl`，依赖版本见 `environment.yml`。物理基础检查与官方环境接口检查通过；目标3 m/s的PI/PID基线已跑通，新奖励SAC的50000步组已完成10个seed验证，最后2秒均满足目标±2%和±5%的误差带，当前保留该组用于后续对比，现有Gazebo实验保持不变。PI/PID控制器和共用工具在 `src/simple_vehicle/common_tools.py`，分别运行 `bash scripts/simple_vehicle/pi_loop.sh`、`bash scripts/simple_vehicle/pid_loop.sh`，各自生成CSV、指标及曲线，脚本自动使用Conda环境。
+
+SAC调参程序、配置、脚本、模型及结果已归入各自的 `sac_tuning/`，按实验先后使用5组编号目录，详见 [目录与实验组说明](docs/simple_vehicle.md#sac调参记录按训练先后整理)。当前选用第5组50000步模型。
 
 本阶段配置按用途拆分到 `configs/simple_vehicle/`。PI、PID的每次结果只保存 `timeseries.csv`、`curves.png`、`metrics.json` 和 `run.log`；实际参数、seed和版本统一记录在日志中。
 
-SAC训练曲线单独绘制：`bash scripts/simple_vehicle/plot_sac_training.sh`。读取已有训练CSV，在原训练结果目录生成 `learning_curve.png`，无需重新训练。
+SAC训练曲线单独绘制：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot_training.sh`。读取已有训练CSV，在原训练结果目录生成 `learning_curve.png`，无需重新训练。
 
-SAC参数在 `configs/simple_vehicle/sac.yaml`。固定3 m/s、随机分段目标两类训练已完成：各保存10000/20000/50000步，共6组，每组训练seed为1～10，共60个模型。模型放在 `model/sac/类别/预算/SAC_预算_seed.zip`，训练记录在 `results/simple_vehicle/sac_train/类别/预算/SAC_预算_seed/`。模型、CSV和日志完整性检查通过；固定速度的30个模型已完成一轮评价，末段达标数量分别为3/10、1/10、3/10，尚未确定最优预算，变速组尚未评价。当前 `test_sac.py` 仍是旧版单模型入口，尚未适配新配置和目录，暂不运行。变速训练模型先保留，后续可能舍弃，详见说明文档。
+SAC参数在 `configs/simple_vehicle/sac_tuning/original_reward_1/sac.yaml`。固定3 m/s、随机分段目标两类训练已完成：各保存10000/20000/50000步，共6组，每组训练seed为1～10，共60个模型。模型放在 `models/sac/sac_tuning/original_reward_1/类别/预算/SAC_预算_seed.zip`，训练记录在 `results/simple_vehicle/sac_tuning/original_reward_1/train/类别/预算/SAC_预算_seed/`。模型、CSV和日志完整性检查通过；固定速度的30个模型已完成一轮评价，早期奖励组三种预算的±2%达标数量为3/10、2/10、3/10，±5%为4/10、4/10、5/10，变速组尚未评价。当前 `test_sac.py` 仍是旧版单模型入口，尚未适配新配置和目录，暂不运行。变速训练模型先保留，后续可能舍弃，详见说明文档。
 
-固定3 m/s的三种SAC预算评价：`bash scripts/simple_vehicle/compare_sac.sh`；评价后单独绘图：`bash scripts/simple_vehicle/plot_sac_comparison.sh`。配置在 `configs/simple_vehicle/sac_comparison.yaml`，新结果保存到 `results/simple_vehicle/sac_comparison/fixed_3m/时间戳/`。本轮只比较30个固定速度SAC，不包含PI/PID；绘图生成上下两个子图的 `curves.png`，上图平均速度，下图平均绝对动作；标准差保留在统计表中。
+固定3 m/s的三种SAC预算评价：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/test.sh`；评价后单独绘图：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot.sh`。配置在 `configs/simple_vehicle/sac_tuning/original_reward_1/sac_comparison.yaml`，新结果保存到 `results/simple_vehicle/sac_tuning/original_reward_1/test/fixed_3m/时间戳/`。本轮只比较30个固定速度SAC，不包含PI/PID；绘图生成上下两个子图的 `curves.png`，上图平均速度，下图平均绝对动作；标准差保留在统计表中。
 
 本项目使用 Gazebo Harmonic 研究四轮车辆的纵向速度控制。目前可以在平地场景加载车辆，并向四个车轮分别发送驱动和制动扭矩。已使用的环境为 Ubuntu 24.04、Gazebo Sim 8.15.0 和系统 G++ 13.3.0。
 

@@ -25,16 +25,19 @@
 - 统一速度环境接口检查：`bash scripts/simple_vehicle/check_interface.sh`。
 - 一维PI基线：`bash scripts/simple_vehicle/pi_loop.sh`。
 - 一维PID基线：`bash scripts/simple_vehicle/pid_loop.sh`。
-- SAC批量训练（60个模型）：`bash scripts/simple_vehicle/train_sac.sh`。
-- SAC训练曲线：`bash scripts/simple_vehicle/plot_sac_training.sh`。
-- SAC三种训练步数对比：`bash scripts/simple_vehicle/compare_sac.sh`。
-- SAC对比曲线：`bash scripts/simple_vehicle/plot_sac_comparison.sh`。
-- SAC奖励对照训练（seed 3、4、8）：`bash scripts/simple_vehicle/train_sac_reward.sh`。
-- SAC奖励对照测试：`bash scripts/simple_vehicle/test_sac_reward.sh`。
-- SAC奖励对照绘图：`bash scripts/simple_vehicle/plot_sac_reward.sh`。
-- 固定3 m/s SAC扩展训练（10个seed）：`bash scripts/simple_vehicle/train_sac_fixed_3m.sh`。
-- 固定3 m/s SAC独立测试：`bash scripts/simple_vehicle/test_sac_fixed_3m.sh`。
-- 固定3 m/s SAC绘图：`bash scripts/simple_vehicle/plot_sac_fixed_3m.sh`。
-- SAC动作变化权重对照训练：`bash scripts/simple_vehicle/train_sac_action_change.sh`。
-- SAC动作变化权重对照测试：`bash scripts/simple_vehicle/test_sac_action_change.sh`。
-- SAC动作变化权重对照绘图：`bash scripts/simple_vehicle/plot_sac_action_change.sh`。
+- SAC批量训练（60个模型）：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/train.sh`。
+- SAC训练曲线：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot_training.sh`。
+- SAC三种训练步数对比：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/test.sh`。
+- SAC对比曲线：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot.sh`。
+- SAC奖励对照训练（seed 3、4、8）：`bash scripts/simple_vehicle/sac_tuning/speed_weight_trial_2/train.sh`。
+- SAC奖励对照测试：`bash scripts/simple_vehicle/sac_tuning/speed_weight_trial_2/test.sh`。
+- SAC奖励对照绘图：`bash scripts/simple_vehicle/sac_tuning/speed_weight_trial_2/plot.sh`。
+- 固定3 m/s SAC扩展训练（10个seed）：`bash scripts/simple_vehicle/sac_tuning/speed_weight_full_3/train.sh`。
+- 固定3 m/s SAC独立测试：`bash scripts/simple_vehicle/sac_tuning/speed_weight_full_3/test.sh`。
+- 固定3 m/s SAC绘图：`bash scripts/simple_vehicle/sac_tuning/speed_weight_full_3/plot.sh`。
+- SAC动作变化权重对照训练：`bash scripts/simple_vehicle/sac_tuning/action_weight_trial_4/train.sh`。
+- SAC动作变化权重对照测试：`bash scripts/simple_vehicle/sac_tuning/action_weight_trial_4/test.sh`。
+- SAC动作变化权重对照绘图：`bash scripts/simple_vehicle/sac_tuning/action_weight_trial_4/plot.sh`。
+- SAC新奖励完整训练（10个seed）：`bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/train.sh`。
+- SAC新奖励完整测试（2%/5%）：`bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/test.sh`。
+- SAC新奖励完整绘图：`bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/plot.sh`。
