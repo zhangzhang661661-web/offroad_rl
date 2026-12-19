@@ -27,3 +27,5 @@
 - 一维PID基线：`bash scripts/simple_vehicle/pid_loop.sh`。
 - SAC批量训练（60个模型）：`bash scripts/simple_vehicle/train_sac.sh`。
 - SAC训练曲线：`bash scripts/simple_vehicle/plot_sac_training.sh`。
+- SAC三种训练步数对比：`bash scripts/simple_vehicle/compare_sac.sh`。
+- SAC对比曲线：`bash scripts/simple_vehicle/plot_sac_comparison.sh`。

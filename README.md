@@ -6,7 +6,9 @@
 
 SAC训练曲线单独绘制：`bash scripts/simple_vehicle/plot_sac_training.sh`。读取已有训练CSV，在原训练结果目录生成 `learning_curve.png`，无需重新训练。
 
-SAC参数在 `configs/simple_vehicle/sac.yaml`。固定3 m/s、随机分段目标两类训练已完成：各保存10000/20000/50000步，共6组，每组训练seed为1～10，共60个模型。模型放在 `model/sac/类别/预算/SAC_预算_seed.zip`，训练记录在 `results/simple_vehicle/sac_train/类别/预算/SAC_预算_seed/`。模型、CSV和日志完整性检查通过；尚未进行这批模型的独立评价，不据此宣称收敛或确定最优预算。当前 `test_sac.py` 仍是旧版单模型入口，尚未适配新配置和目录，暂不运行。变速训练模型先保留，后续可能舍弃，详见说明文档。
+SAC参数在 `configs/simple_vehicle/sac.yaml`。固定3 m/s、随机分段目标两类训练已完成：各保存10000/20000/50000步，共6组，每组训练seed为1～10，共60个模型。模型放在 `model/sac/类别/预算/SAC_预算_seed.zip`，训练记录在 `results/simple_vehicle/sac_train/类别/预算/SAC_预算_seed/`。模型、CSV和日志完整性检查通过；固定速度的30个模型已完成一轮评价，末段达标数量分别为3/10、1/10、3/10，尚未确定最优预算，变速组尚未评价。当前 `test_sac.py` 仍是旧版单模型入口，尚未适配新配置和目录，暂不运行。变速训练模型先保留，后续可能舍弃，详见说明文档。
+
+固定3 m/s的三种SAC预算评价：`bash scripts/simple_vehicle/compare_sac.sh`；评价后单独绘图：`bash scripts/simple_vehicle/plot_sac_comparison.sh`。配置在 `configs/simple_vehicle/sac_comparison.yaml`，新结果保存到 `results/simple_vehicle/sac_comparison/fixed_3m/时间戳/`。本轮只比较30个固定速度SAC，不包含PI/PID；绘图生成上下两个子图的 `curves.png`，上图平均速度，下图平均绝对动作；标准差保留在统计表中。
 
 本项目使用 Gazebo Harmonic 研究四轮车辆的纵向速度控制。目前可以在平地场景加载车辆，并向四个车轮分别发送驱动和制动扭矩。已使用的环境为 Ubuntu 24.04、Gazebo Sim 8.15.0 和系统 G++ 13.3.0。
 

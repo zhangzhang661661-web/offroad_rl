@@ -1,0 +1,12 @@
+# 仅比较固定3 m/s训练的SAC；不重新训练，不包含PI/PID。
+budgets: [10000, 20000, 50000]
+training_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+test_seed: 100
+cpu_threads: 1
+target_speed_m_s: 3.0
+initial_speed_m_s: 0.0
+duration_s: 20.0
+evaluation:
+  steady_window_s: 4.0
+  success_window_s: 2.0
+  speed_tolerance_m_s: 0.05
