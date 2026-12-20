@@ -1,52 +1,96 @@
 # 常用命令
 
-在项目根目录执行。
+在项目根目录执行。以下按实验推进顺序分组，调参实验按编号1～5排列。
+
+## 1. 车辆与插件验证
 
 - 编译车辆插件：`bash scripts/vehicle_validation/build.sh`。
 - 车辆静置验证：`/usr/bin/python3 src/vehicle_validation/test_vehicle.py rest --gui`。
+- 3米落下测试：`bash scripts/vehicle_validation/contact_drop.sh`。
+
+## 2. S1：Gazebo平地速度控制
+
 - 平地开环：`bash scripts/longitudinal_control/flat/open_loop.sh`。
 - 平地PI：`bash scripts/longitudinal_control/flat/pi_loop.sh`。
 - 平地PID：`bash scripts/longitudinal_control/flat/pid_loop.sh`。
+
+## 3. S2：Gazebo坡道速度控制
+
 - 恒定5°开环：`bash scripts/longitudinal_control/slope/open_loop.sh`。
 - 恒定5°PID：`bash scripts/longitudinal_control/slope/pid_loop.sh`。
-- 恒定10°开环：`bash scripts/longitudinal_control/slope10/open_loop.sh`。
-- 恒定10°PID：`bash scripts/longitudinal_control/slope10/pid_loop.sh`。
 - 平地—5°坡道—平地开环：`bash scripts/longitudinal_control/slope5_flat/open_loop.sh`。
 - 平地—5°坡道—平地PID：`bash scripts/longitudinal_control/slope5_flat/pid_loop.sh`。
+- 恒定10°开环：`bash scripts/longitudinal_control/slope10/open_loop.sh`。
+- 恒定10°PID：`bash scripts/longitudinal_control/slope10/pid_loop.sh`。
 - 平地—10°坡道—平地开环：`bash scripts/longitudinal_control/slope10_flat/open_loop.sh`。
 - 平地—10°坡道—平地PID：`bash scripts/longitudinal_control/slope10_flat/pid_loop.sh`。
-- 3米落下测试：`bash scripts/vehicle_validation/contact_drop.sh`。
+
+## 4. S3：Gazebo分段摩擦路面
+
 - 固定驱动测试：`bash scripts/longitudinal_control/mixed_friction/traction_test.sh`。
 - 固定制动测试：`bash scripts/longitudinal_control/mixed_friction/brake_test.sh`。
 - 分段摩擦开环：`bash scripts/longitudinal_control/mixed_friction/open_loop.sh`。
 - 分段摩擦PID：`bash scripts/longitudinal_control/mixed_friction/pid_loop.sh`。
 - 低摩擦到高摩擦PID（目标3 m/s）：`bash scripts/longitudinal_control/mixed_friction/pid_step.sh`。
+
+## 5. 一维模型与PI/PID基线
+
 - 一维车辆模型基础检查：`bash scripts/simple_vehicle/check_physics.sh`。
 - 统一速度环境接口检查：`bash scripts/simple_vehicle/check_interface.sh`。
 - 一维PI基线：`bash scripts/simple_vehicle/pi_loop.sh`。
 - 一维PID基线：`bash scripts/simple_vehicle/pid_loop.sh`。
+
+## 6. SAC训练与调参
+
+### 6.1 原奖励与训练步数对照（实验组1）
+
+- SAC批量训练（60个模型）：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/train.sh`。
+- SAC训练曲线：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot_training.sh`。
+- SAC三种训练步数对比：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/test.sh`。
+- SAC对比曲线：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot.sh`。
+
+### 6.2 速度误差权重小规模对照（实验组2）
+
+- SAC奖励对照训练（seed 3、4、8）：`bash scripts/simple_vehicle/sac_tuning/speed_weight_trial_2/train.sh`。
+- SAC奖励对照测试：`bash scripts/simple_vehicle/sac_tuning/speed_weight_trial_2/test.sh`。
+- SAC奖励对照绘图：`bash scripts/simple_vehicle/sac_tuning/speed_weight_trial_2/plot.sh`。
+
+### 6.3 速度误差权重十种子验证（实验组3）
+
+- 固定3 m/s SAC扩展训练（10个seed）：`bash scripts/simple_vehicle/sac_tuning/speed_weight_full_3/train.sh`。
+- 固定3 m/s SAC独立测试：`bash scripts/simple_vehicle/sac_tuning/speed_weight_full_3/test.sh`。
+- 固定3 m/s SAC绘图：`bash scripts/simple_vehicle/sac_tuning/speed_weight_full_3/plot.sh`。
+
+### 6.4 动作变化权重小规模对照（实验组4）
+
+- SAC动作变化权重对照训练：`bash scripts/simple_vehicle/sac_tuning/action_weight_trial_4/train.sh`。
+- SAC动作变化权重对照测试：`bash scripts/simple_vehicle/sac_tuning/action_weight_trial_4/test.sh`。
+- SAC动作变化权重对照绘图：`bash scripts/simple_vehicle/sac_tuning/action_weight_trial_4/plot.sh`。
+
+### 6.5 动作变化权重十种子验证（实验组5）
+
+- SAC新奖励完整训练（10个seed）：`bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/train.sh`。
+- SAC新奖励完整测试（2%/5%）：`bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/test.sh`。
+- SAC新奖励完整绘图：`bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/plot.sh`。
+
+## 7. 选定SAC与PI/PID对比
+
+### 7.1 单模型训练与固定速度
+
 - 固定3 m/s单模型SAC训练（seed 11）：`bash scripts/simple_vehicle/train_sac_fixed_3m.sh`。
 - 固定3 m/s PI/PID/SAC比较：`bash scripts/simple_vehicle/compare_fixed_3m.sh`。
 - 固定3 m/s PI/PID/SAC绘图：`bash scripts/simple_vehicle/plot_compare_fixed_3m.sh`。
 - 固定5 m/s PI/PID/SAC比较：`bash scripts/simple_vehicle/compare_fixed_5m.sh`。
 - 固定5 m/s PI/PID/SAC绘图：`bash scripts/simple_vehicle/plot_compare_fixed_5m.sh`。
+
+### 7.2 阶跃与初步分段目标
+
 - 阶跃目标PI/PID/SAC比较：`bash scripts/simple_vehicle/compare_step.sh`。
 - 阶跃目标PI/PID/SAC绘图：`bash scripts/simple_vehicle/plot_compare_step.sh`。
-- 分段目标2→1→3→0 PI/PID/SAC比较：`bash scripts/simple_vehicle/compare_segments.sh`。
+- 初步分段PI/PID/SAC比较（每段5秒）：`bash scripts/simple_vehicle/compare_segments.sh`。
 - 分段目标PI/PID/SAC绘图：`bash scripts/simple_vehicle/plot_compare_segments.sh`。
-- SAC批量训练（60个模型）：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/train.sh`。
-- SAC训练曲线：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot_training.sh`。
-- SAC三种训练步数对比：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/test.sh`。
-- SAC对比曲线：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot.sh`。
-- SAC奖励对照训练（seed 3、4、8）：`bash scripts/simple_vehicle/sac_tuning/speed_weight_trial_2/train.sh`。
-- SAC奖励对照测试：`bash scripts/simple_vehicle/sac_tuning/speed_weight_trial_2/test.sh`。
-- SAC奖励对照绘图：`bash scripts/simple_vehicle/sac_tuning/speed_weight_trial_2/plot.sh`。
-- 固定3 m/s SAC扩展训练（10个seed）：`bash scripts/simple_vehicle/sac_tuning/speed_weight_full_3/train.sh`。
-- 固定3 m/s SAC独立测试：`bash scripts/simple_vehicle/sac_tuning/speed_weight_full_3/test.sh`。
-- 固定3 m/s SAC绘图：`bash scripts/simple_vehicle/sac_tuning/speed_weight_full_3/plot.sh`。
-- SAC动作变化权重对照训练：`bash scripts/simple_vehicle/sac_tuning/action_weight_trial_4/train.sh`。
-- SAC动作变化权重对照测试：`bash scripts/simple_vehicle/sac_tuning/action_weight_trial_4/test.sh`。
-- SAC动作变化权重对照绘图：`bash scripts/simple_vehicle/sac_tuning/action_weight_trial_4/plot.sh`。
-- SAC新奖励完整训练（10个seed）：`bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/train.sh`。
-- SAC新奖励完整测试（2%/5%）：`bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/test.sh`。
-- SAC新奖励完整绘图：`bash scripts/simple_vehicle/sac_tuning/action_weight_full_5/plot.sh`。
+
+### 7.3 随机分段十测试种子（每段10秒）
+
+- 随机分段十种子比较（每段10秒）：`bash scripts/simple_vehicle/compare_random_segments.sh`。
+- 随机分段十种子绘图：`bash scripts/simple_vehicle/plot_compare_random_segments.sh`。
