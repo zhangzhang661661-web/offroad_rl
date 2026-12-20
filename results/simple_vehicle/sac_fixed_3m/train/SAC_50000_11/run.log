@@ -1,0 +1,87 @@
+=== 实验配置（YAML） ===
+vehicle:
+  chassis_mass_kg: 20.0
+  wheel_mass_kg: 1.0
+  wheel_count: 4
+  wheel_radius_m: 0.15
+  wheel_inertia_kg_m2: 0.01125
+  max_drive_nm: 5.0
+  max_brake_nm: 5.0
+  brake_regularization_rad_s: 0.5
+  gravity_m_s2: 9.81
+  slope_deg: 0.0
+  traction_coefficient: 0.8
+  rolling_resistance_coefficient: 0.0
+  rolling_speed_regularization_m_s: 0.01
+  air_drag_factor_kg_per_m: 0.0
+  physics_dt_s: 0.001
+  control_dt_s: 0.02
+environment:
+  target_speed_m_s: 3.0
+  initial_speed_m_s: 0.0
+  duration_s: 20.0
+  reward_weights: &id001
+    speed_error: 0.5
+    action: 0.01
+    action_change: 0.5
+  target_mode: fixed
+seed: 11
+sac:
+  seed: 11
+  total_timesteps: 50000
+  environment:
+    target_speed_m_s: 3.0
+    initial_speed_m_s: 0.0
+    duration_s: 20.0
+    reward_weights: *id001
+  training:
+    device: cpu
+    cpu_threads: 1
+    learning_rate: 0.0003
+    buffer_size: 50000
+    learning_starts: 1000
+    batch_size: 256
+    gamma: 0.99
+    tau: 0.005
+    train_freq: 1
+    gradient_steps: 1
+    ent_coef: auto
+    net_arch:
+    - 64
+    - 64
+evaluation:
+  steady_window_s: 4.0
+  success_window_s: 2.0
+  relative_error_bands_percent:
+  - 2.0
+  - 5.0
+
+=== 当前版本和代码记录（JSON） ===
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "seed": 11,
+  "git_commit": "e8ee24ccbfe61839ef417f5df7579bf9d8024018",
+  "sha256": {
+    "configs/simple_vehicle/vehicle.yaml": "9ab89324876cc059bba6e542254b5e735a690f6590e262575c44f6347b67d514",
+    "configs/simple_vehicle/environment.yaml": "8c2cc88810b4a7f10477f755dfeeb22a088089bc11bff2622405d5f29679ab02",
+    "configs/simple_vehicle/pi_loop.yaml": "b94829bd18b638933e69059ef7e5e2989f377f74977547a814ce7918e7622698",
+    "configs/simple_vehicle/pid_loop.yaml": "dce06a89f87fe4150334a18069185c5a6eaf7f180740ae7a81cf3b8cf3d9f568",
+    "configs/simple_vehicle/checks.yaml": "2a486e3d9f9ee603956af403d87094e4d27718f575228ccaf2dc0d3a627acce1",
+    "configs/simple_vehicle/sac_fixed_3m.yaml": "05d2d8269d7096f1127752d9b68f1538087952fa4db582b734b77d4f2e8137fa",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/env.py": "9a72318a17750587320de4fda782b18db717f0a8438410f0303d76b52981ecfd",
+    "src/simple_vehicle/common_tools.py": "f51a1af501605e52f67d41b4f43153be9f229be986501fcb1ea2d7d1c1e137e0",
+    "src/simple_vehicle/train_sac_fixed_3m.py": "516c8994fc1e1e0d2ef0f8e56e0a1a0c9206379ec0ed42db4ee37082f2910d7f"
+  }
+}
+训练配置：configs/simple_vehicle/sac_fixed_3m.yaml
+训练配置SHA256：05d2d8269d7096f1127752d9b68f1538087952fa4db582b734b77d4f2e8137fa
+从头训练单个模型，不加载历史模型，不自动测试或绘图。
+完成训练50000步；模型：/home/allin/Projects/offroad_rl/models/sac/fixed_3m/SAC_50000_11.zip

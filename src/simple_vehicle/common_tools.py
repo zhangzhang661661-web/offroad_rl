@@ -257,9 +257,11 @@ def run_experiment(name):
     print(f"结果：{output}")
 
 
-def write_sac_log(log, config, settings, program):
+def write_sac_log(log, config, settings, program, config_path=None):
     """将SAC实际配置、版本和代码校验值写入同一日志。"""
-    paths = (*CONFIG_FILES, ROOT/"configs/simple_vehicle/sac_tuning/original_reward_1/sac.yaml",
+    config_path = (ROOT/"configs/simple_vehicle/sac_tuning/original_reward_1/sac.yaml"
+                   if config_path is None else Path(config_path))
+    paths = (*CONFIG_FILES, config_path,
              ROOT/"src/simple_vehicle/model.py", ROOT/"src/simple_vehicle/env.py",
              Path(__file__).resolve(), Path(program).resolve())
     versions = {name: importlib.metadata.version(name)

@@ -25,6 +25,11 @@
 - 统一速度环境接口检查：`bash scripts/simple_vehicle/check_interface.sh`。
 - 一维PI基线：`bash scripts/simple_vehicle/pi_loop.sh`。
 - 一维PID基线：`bash scripts/simple_vehicle/pid_loop.sh`。
+- 固定3 m/s单模型SAC训练（seed 11）：`bash scripts/simple_vehicle/train_sac_fixed_3m.sh`。
+- 固定3 m/s PI/PID/SAC比较：`bash scripts/simple_vehicle/compare_fixed_3m.sh`。
+- 固定3 m/s PI/PID/SAC绘图：`bash scripts/simple_vehicle/plot_compare_fixed_3m.sh`。
+- 固定5 m/s PI/PID/SAC比较：`bash scripts/simple_vehicle/compare_fixed_5m.sh`。
+- 固定5 m/s PI/PID/SAC绘图：`bash scripts/simple_vehicle/plot_compare_fixed_5m.sh`。
 - SAC批量训练（60个模型）：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/train.sh`。
 - SAC训练曲线：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot_training.sh`。
 - SAC三种训练步数对比：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/test.sh`。

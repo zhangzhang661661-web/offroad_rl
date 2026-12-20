@@ -110,6 +110,33 @@ PID在这组参数下的RMSE略高于PI，不预设PID一定更优。这只是�
 
 ## SAC批量实验：训练与测试分开
 
+单模型固定3 m/s训练使用 `configs/simple_vehicle/sac_fixed_3m.yaml`，程序为 `src/simple_vehicle/train_sac_fixed_3m.py`。运行 `bash scripts/simple_vehicle/train_sac_fixed_3m.sh`，使用Conda环境 `offroad_rl`，从头训练seed 11、50000步。目标全程3 m/s，初速0，每回合20秒，控制周期沿用车辆配置0.02秒。奖励权重为0.5、0.01、0.5，SAC参数沿用第5组已验证设置，未重新调参。
+
+模型保存为 `models/sac/fixed_3m/SAC_50000_11.zip`，训练记录保存在 `results/simple_vehicle/sac_fixed_3m/train/SAC_50000_11/`，仅包含 `episodes.monitor.csv` 和 `run.log`。日志保存实际参数、seed、版本、源码和配置校验值。现有模型或结果不覆盖。此程序只训练，不自动测试或绘图，调参历史继续保留在 `sac_tuning/`。
+
+PI/PID/SAC比较先运行 `bash scripts/simple_vehicle/compare_fixed_3m.sh`，再运行 `bash scripts/simple_vehicle/plot_compare_fixed_3m.sh`。比较配置为 `configs/simple_vehicle/compare_fixed_3m.yaml`，其中 `target_speed_m_s` 设置三者共同的测试目标，默认3 m/s；默认使用seed 11训练的50000步模型，测试seed=100。三个控制器各自重置，沿用模型保存的车辆、奖励及动作映射，运行20秒，初速0。修改测试目标不改变模型的训练目标。PI/PID增益分别读取当前 `pi_loop.yaml`、`pid_loop.yaml`，不调参；SAC使用冻结的确定性预测，不训练。
+
+结果固定保存在 `results/simple_vehicle/sac_fixed_3m/comparison/`。各控制器子目录 `pi/`、`pid/`、`sac/` 保存原始 `timeseries.csv`、`metrics.json`，根目录保存三行指标表 `metrics.csv` 和共用 `run.log`。日志记录实际参数、PI/PID增益、模型校验值、训练seed和测试seed。绘图单独读取CSV，在该目录生成 `curves.png`，上图为目标与三者实际速度，下图为保留正负号的归一化动作。评价包括RMSE、超调、稳态误差、动作变化率以及最后2秒全部采样点是否满足目标±2%/±5%。已有结果不覆盖，单个SAC模型的比较不代替之前10个seed的稳定性结果。
+
+固定5 m/s比较使用 `configs/simple_vehicle/compare_fixed_5m.yaml`，仅将共同测试目标改为5 m/s，仍使用3 m/s训练的同一SAC模型，其他条件和PI/PID参数不变。运行 `bash scripts/simple_vehicle/compare_fixed_5m.sh`，再运行 `bash scripts/simple_vehicle/plot_compare_fixed_5m.sh`。结果单独保存到 `results/simple_vehicle/sac_fixed_5m/comparison/`，与 `sac_fixed_3m/` 并列，图和指标格式相同。这组检验已训练策略对新目标速度的表现，不重新训练SAC。
+
+### 固定3 m/s和5 m/s比较结果（2026-12-20核对）
+
+两组均从静止运行20秒，控制周期0.02秒，测试seed=100；SAC为固定3 m/s训练50000步的seed 11模型，冻结后测试。每个控制器各1000条CSV记录，时间、动作范围及结束标志正常；从原始CSV重算的指标与JSON、汇总表一致。训练记录为50个完整回合，共50000步。两组车辆、奖励、PI/PID参数及评价条件一致，仅测试目标速度不同。
+
+| 目标（m/s） | 控制器 | 全程RMSE（m/s） | 超调（m/s） | 最后4秒平均绝对相对误差 | 最后2秒±2% / ±5% |
+| --- | --- | --- | --- | --- | --- |
+| 3 | PI | 0.4025 | 0.3162 | 0.204% | 通过 / 通过 |
+| 3 | PID | 0.4229 | 0.3383 | 0.211% | 通过 / 通过 |
+| 3 | SAC | 0.2936 | 0.0630 | 1.629% | 通过 / 通过 |
+| 5 | PI | 0.6947 | 0.3972 | 0.165% | 通过 / 通过 |
+| 5 | PID | 0.7169 | 0.4723 | 0.186% | 通过 / 通过 |
+| 5 | SAC | 0.6366 | 0.1170 | 2.112% | 未通过 / 通过 |
+
+SAC达到目标90%的时间在两组中分别为0.56秒、0.90秒，响应更快、超调更小，全程RMSE更低；PI/PID的稳态精度更高。SAC末速度分别为3.0489和5.1056 m/s，5 m/s末段最大相对误差2.112%，未满足±2%，因此不能称三者在所有指标上均达标。3 m/s下SAC的平均绝对动作变化率也高于PI/PID，不能只凭曲线平滑就认定控制输入更平缓。
+
+本轮是单个SAC、固定初始条件、零滚阻和零空气阻力下的简化模型对照，不代表多训练seed结论或Gazebo迁移结果。原始数据和曲线见 [3 m/s结果](../results/simple_vehicle/sac_fixed_3m/comparison/) 与 [5 m/s结果](../results/simple_vehicle/sac_fixed_5m/comparison/)。下一步保持现有模型及控制参数，先测试加速和减速阶跃，再测试分段目标；记录逐段误差及动作，检查目标变化后的响应能力。
+
 ```bash
 bash scripts/simple_vehicle/sac_tuning/original_reward_1/train.sh
 bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot_training.sh

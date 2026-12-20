@@ -1,0 +1,8 @@
+model_path: models/sac/fixed_3m/SAC_50000_11.zip
+target_speed_m_s: 3.0  # PI、PID和SAC共同使用的测试目标速度
+test_seed: 100
+cpu_threads: 1
+evaluation:
+  steady_window_s: 4.0
+  success_window_s: 2.0
+  relative_error_bands_percent: [2.0, 5.0]
