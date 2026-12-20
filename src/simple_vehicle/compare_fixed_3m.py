@@ -50,6 +50,9 @@ def prepare_comparison(config_path=CONFIG_PATH):
     if saved["num_timesteps"] != saved["training_budget"]:
         raise ValueError("模型实际训练步数与记录不一致")
     task["target_speed_m_s"] = target_speed
+    if "target_schedule" in plan:
+        task.update(target_mode="scheduled", duration_s=plan["duration_s"],
+                    target_schedule=deepcopy(plan["target_schedule"]))
     evaluation = plan["evaluation"]
     for name in ("steady_window_s", "success_window_s"):
         if not math.isfinite(evaluation[name]) or not 0 < evaluation[name] <= task["duration_s"]:
@@ -96,9 +99,32 @@ def run_trial(name, config, policy):
     finally:
         env.close()
     metrics = calculate_metrics(rows, config)
-    metrics["overshoot_m_s"] = max(0.0, metrics["peak_speed_m_s"]-config["environment"]["target_speed_m_s"])
+    if config["environment"].get("target_mode", "fixed") == "fixed":
+        metrics["overshoot_m_s"] = max(0.0, metrics["peak_speed_m_s"]-config["environment"]["target_speed_m_s"])
     metrics["mean_abs_action"] = statistics.mean(abs(row["action"]) for row in rows)
     return rows, metrics
+
+
+def segment_metrics(rows, config):
+    """按指令开始时间划分阶跃段，评价窗口相对于每段结束时间。"""
+    task = config["environment"]
+    schedule = task["target_schedule"]
+    records = []
+    dt = config["vehicle"]["control_dt_s"]
+    for index, segment in enumerate(schedule):
+        start = segment["start_time_s"]
+        end = schedule[index+1]["start_time_s"] if index+1 < len(schedule) else task["duration_s"]
+        if any(config["baselines"][key] > end-start for key in ("steady_window_s", "success_window_s")):
+            raise ValueError("逐段评价时间窗不能超过该段时长")
+        selected = [row for row in rows
+                    if round(start/dt) <= round(row["command_time_s"]/dt) < round(end/dt)]
+        local_config = deepcopy(config)
+        local_config["environment"]["duration_s"] = end
+        metrics = calculate_metrics(selected, local_config)
+        metrics["mean_abs_action"] = statistics.mean(abs(row["action"]) for row in selected)
+        records.append({"segment": index+1, "start_time_s": start, "end_time_s": end,
+                        "target_speed_m_s": segment["target_speed_m_s"], **metrics})
+    return records
 
 
 def main(config_path=CONFIG_PATH, output=OUTPUT):
@@ -109,6 +135,7 @@ def main(config_path=CONFIG_PATH, output=OUTPUT):
     policy = SAC.load(model_path, device="cpu")
     output.mkdir(parents=True, exist_ok=False)
     summary = []
+    segments = []
     with (output / "run.log").open("w") as log:
         write_sac_log(log, config, saved["sac_config"], __file__, config_path=config_path)
         log.write(f"SAC模型：{model_path}\n模型SHA256：{hashlib.sha256(model_path.read_bytes()).hexdigest()}\n")
@@ -116,6 +143,10 @@ def main(config_path=CONFIG_PATH, output=OUTPUT):
         log.write(f"三者使用相同测试seed={plan['test_seed']}及模型保存的车辆和奖励配置。\n")
         log.write(f"测试目标读取YAML：{config['environment']['target_speed_m_s']} m/s；"
                   f"模型训练目标：{saved['experiment_config']['environment']['target_speed_m_s']} m/s。\n")
+        scheduled = config["environment"].get("target_mode") == "scheduled"
+        if scheduled:
+            log.write(f"阶跃时间表：{config['environment']['target_schedule']}\n")
+            log.write("逐段指标见segment_metrics.csv；metrics.csv中的末段窗口仅指最后一段。\n")
         log.write(f"PI参数：{config['baselines']['pi']}\nPID参数：{config['baselines']['pid']}\n")
         log.write("冻结SAC策略，使用确定性预测，不调用learn。每个控制器单独重置环境。\n")
         log.write("最后2秒逐点统计2%和5%，最后4秒计算稳态误差；单模型对照不代表多seed总体性能。\n")
@@ -128,6 +159,9 @@ def main(config_path=CONFIG_PATH, output=OUTPUT):
                 write_csv(folder / "timeseries.csv", rows)
                 (folder / "metrics.json").write_text(json.dumps(metrics, indent=2)+"\n")
                 summary.append({"controller": name.upper(), **metrics})
+                if scheduled:
+                    segments.extend({"controller": name.upper(), **record}
+                                    for record in segment_metrics(rows, config))
                 message = (f"{name.upper()}：RMSE={metrics['speed_rmse_m_s']:.4f} m/s，"
                            f"±2%={metrics['tracking_within_2_percent_at_end']}，"
                            f"±5%={metrics['tracking_within_5_percent_at_end']}")
@@ -135,6 +169,8 @@ def main(config_path=CONFIG_PATH, output=OUTPUT):
                 log.flush()
                 print(message, flush=True)
             write_csv(output / "metrics.csv", summary)
+            if scheduled:
+                write_csv(output / "segment_metrics.csv", segments)
         except Exception as error:
             log.write(f"比较未完成：{error}\n")
             raise

@@ -1,5 +1,6 @@
 """基于一维运动模型的最小Gymnasium速度控制环境，无渲染。"""
 import math
+from bisect import bisect_right
 from copy import deepcopy
 
 import gymnasium as gym
@@ -32,8 +33,8 @@ class SpeedControlEnv(gym.Env):
         if self.max_steps < 1 or not math.isclose(self.max_steps*dt, self.duration_s, abs_tol=1e-12):
             raise ValueError("实验时长必须是控制周期的整数倍")
         self.target_mode = settings.get("target_mode", "fixed")
-        if self.target_mode not in ("fixed", "random_segments"):
-            raise ValueError("目标模式必须为fixed或random_segments")
+        if self.target_mode not in ("fixed", "random_segments", "scheduled"):
+            raise ValueError("目标模式必须为fixed、random_segments或scheduled")
         self.segment_steps = settings.get("segment_steps", self.max_steps)
         self.target_values = settings.get("target_speeds_m_s", [self.target_speed])
         if self.target_mode == "random_segments":
@@ -42,6 +43,25 @@ class SpeedControlEnv(gym.Env):
                     or len(set(self.target_values)) != len(self.target_values)
                     or any(not math.isfinite(v) or v < 0 for v in self.target_values)):
                 raise ValueError("分段目标必须唯一、非负，各段合计步数必须等于回合步数")
+        if self.target_mode == "scheduled":
+            schedule = settings["target_schedule"]
+            if not isinstance(schedule, list) or not schedule:
+                raise ValueError("阶跃目标时间表不能为空")
+            self.target_change_steps = []
+            self.target_values = []
+            for segment in schedule:
+                start, target = segment["start_time_s"], segment["target_speed_m_s"]
+                if (not math.isfinite(start) or not 0 <= start < self.duration_s
+                        or not math.isfinite(target) or target < 0):
+                    raise ValueError("阶跃开始时间和目标速度无效")
+                step = round(start/dt)
+                if (not math.isclose(step*dt, start, rel_tol=0, abs_tol=1e-9)
+                        or (self.target_change_steps and step <= self.target_change_steps[-1])):
+                    raise ValueError("阶跃时间必须递增，并对齐控制周期")
+                self.target_change_steps.append(step)
+                self.target_values.append(target)
+            if self.target_change_steps[0] != 0 or self.target_values[0] != self.target_speed:
+                raise ValueError("阶跃时间表必须从0秒和初始目标速度开始")
         self.fixed_target = self.target_speed
         self.target_order = [self.target_speed]
         self.action_space = gym.spaces.Box(-1.0, 1.0, shape=(1,), dtype=np.float32)
@@ -70,6 +90,8 @@ class SpeedControlEnv(gym.Env):
         self.needs_reset = False
         if self.target_mode == "random_segments":
             self.target_order = self.np_random.permutation(self.target_values).tolist()
+        elif self.target_mode == "scheduled":
+            self.target_order = list(self.target_values)
         else:
             self.target_order = [self.fixed_target]
         self.target_speed = self.target_order[0]
@@ -96,9 +118,12 @@ class SpeedControlEnv(gym.Env):
                     reward_action_change=reward_change, target_order=tuple(self.target_order))
         self.previous_action = value
         self.elapsed_steps += 1
-        # 返回的观测包含下一动作应跟踪的目标；第250/500/750步结束后切换。
+        # 先按本步目标记录奖励，再切换下一步观测的目标，不重置车辆状态。
         if self.target_mode == "random_segments" and self.elapsed_steps < self.max_steps:
             self.target_speed = self.target_order[self.elapsed_steps//self.segment_steps]
+        elif self.target_mode == "scheduled" and self.elapsed_steps < self.max_steps:
+            index = bisect_right(self.target_change_steps, self.elapsed_steps)-1
+            self.target_speed = self.target_order[index]
         info["next_target_speed_m_s"] = self.target_speed
         # 跟踪任务不因短暂达到目标而结束；达到时间上限属于truncated。
         terminated = False

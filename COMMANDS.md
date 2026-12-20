@@ -30,6 +30,10 @@
 - 固定3 m/s PI/PID/SAC绘图：`bash scripts/simple_vehicle/plot_compare_fixed_3m.sh`。
 - 固定5 m/s PI/PID/SAC比较：`bash scripts/simple_vehicle/compare_fixed_5m.sh`。
 - 固定5 m/s PI/PID/SAC绘图：`bash scripts/simple_vehicle/plot_compare_fixed_5m.sh`。
+- 阶跃目标PI/PID/SAC比较：`bash scripts/simple_vehicle/compare_step.sh`。
+- 阶跃目标PI/PID/SAC绘图：`bash scripts/simple_vehicle/plot_compare_step.sh`。
+- 分段目标2→1→3→0 PI/PID/SAC比较：`bash scripts/simple_vehicle/compare_segments.sh`。
+- 分段目标PI/PID/SAC绘图：`bash scripts/simple_vehicle/plot_compare_segments.sh`。
 - SAC批量训练（60个模型）：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/train.sh`。
 - SAC训练曲线：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/plot_training.sh`。
 - SAC三种训练步数对比：`bash scripts/simple_vehicle/sac_tuning/original_reward_1/test.sh`。
