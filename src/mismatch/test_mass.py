@@ -12,7 +12,7 @@ from stable_baselines3 import SAC
 
 from src.simple_vehicle.comparison_tools import run_trial, write_csv, write_log
 from src.simple_vehicle.model import ROOT
-from .metrics import response_metrics
+from .metrics import evaluate
 
 CONFIG_PATH = ROOT / "configs/mismatch/test_mass.yaml"
 OUTPUT = ROOT / "results/mismatch/mass"
@@ -55,24 +55,6 @@ def prepare_cases():
             cases.append({"training_seed": seed, "mass_ratio": ratio,
                           "total_mass_kg": mass0*ratio, "model_path": path, "config": config})
     return settings, cases
-
-
-def evaluate(rows, settings):
-    """原七项指标加超调量、稳定时间；成功仍只判断终点。"""
-    final_error = abs(rows[-1]["speed_error_m_s"])
-    dt = rows[0]["time_s"]-rows[0]["command_time_s"]
-    actions = [0.0]+[r["action"] for r in rows]
-    return {
-        "speed_rmse_m_s": math.sqrt(statistics.mean(r["speed_error_m_s"]**2 for r in rows)),
-        "max_abs_speed_error_m_s": max(abs(r["speed_error_m_s"]) for r in rows),
-        "final_abs_speed_error_m_s": final_error,
-        "mean_abs_action_rate_per_s": statistics.mean(abs(b-a)/dt for a, b in zip(actions, actions[1:])),
-        "saturation_fraction": statistics.mean(abs(r["action"]) >= 1-1e-7 for r in rows),
-        "traction_limited_fraction": statistics.mean(r["traction_limited_fraction"] for r in rows),
-        "task_success": final_error <= settings["target_speed_m_s"]
-                        *settings["success_tolerance_percent"]/100+1e-12,
-        **response_metrics(rows, settings["success_tolerance_percent"]),
-    }
 
 
 def main():
