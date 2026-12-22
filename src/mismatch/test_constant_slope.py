@@ -12,9 +12,9 @@ from stable_baselines3 import SAC
 
 from src.simple_vehicle.comparison_tools import run_trial, write_csv, write_log
 from src.simple_vehicle.model import ROOT
-from ..metrics import evaluate
+from .metrics import evaluate
 
-CONFIG_PATH = ROOT / "configs/mismatch/slope/test_constant.yaml"
+CONFIG_PATH = ROOT / "configs/mismatch/test_constant_slope.yaml"
 OUTPUT = ROOT / "results/mismatch/slope/constant"
 
 
@@ -60,7 +60,7 @@ def main():
         raise FileExistsError(f"已有结果，不会覆盖：{OUTPUT}")
     torch.set_num_threads(settings["cpu_threads"])
     OUTPUT.mkdir(parents=True, exist_ok=False)
-    sources = [CONFIG_PATH, ROOT / "src/mismatch/slope/test_constant.py", ROOT / "src/mismatch/metrics.py",
+    sources = [CONFIG_PATH, ROOT / "src/mismatch/test_constant_slope.py", ROOT / "src/mismatch/metrics.py",
                ROOT / "src/simple_vehicle/model.py", ROOT / "src/simple_vehicle/env.py",
                ROOT / "src/simple_vehicle/common_tools.py", ROOT / "src/simple_vehicle/comparison_tools.py"]
     records, policy, current_seed = [], None, None

@@ -26,7 +26,7 @@
 
 评价复用 `metrics.py`，与质量实验相同，包含七项指标及超调量、稳定时间。末速度在目标±5%内判成功；稳定时间要求进入该范围后直到记录结束不再越界，未稳定留空，任一模型未稳定时平均稳定时间也留空。
 
-程序、配置和脚本分别放在 `src/mismatch/slope/`、`configs/mismatch/slope/`、`scripts/mismatch/slope/`，配置为 `test_constant.yaml`。运行 `bash scripts/mismatch/slope/test_constant.sh` 测试，再运行 `bash scripts/mismatch/slope/plot_constant.sh` 绘图。全部结果保存在 `results/mismatch/slope/constant/`，其中 `SAC_seed编号_test/slope_角度deg/` 保留CSV和指标，复现日志和汇总表也在该结果目录下。速度/动作图命名为 `curves_sac_seed编号.png`，综合图 `summary.png` 为平均RMSE/饱和比例。不再绘制 `response.png`；超调量和稳定时间数值仍保存在指标表中。平地—坡道切换另行开展。
+程序和脚本分别直接放在 `src/mismatch/`、`scripts/mismatch/`，配置为 `configs/mismatch/test_constant_slope.yaml`。运行 `bash scripts/mismatch/test_constant_slope.sh` 测试，再运行 `bash scripts/mismatch/plot_constant_slope.sh` 绘图。全部结果保存在 `results/mismatch/slope/constant/`，其中 `SAC_seed编号_test/slope_角度deg/` 保留CSV和指标，复现日志和汇总表也在该结果目录下。速度/动作图命名为 `curves_sac_seed编号.png`，综合图 `summary.png` 为平均RMSE/饱和比例。不再绘制 `response.png`；超调量和稳定时间数值仍保存在指标表中。平地—坡道切换另行开展。
 
 ### 实验结果
 
@@ -43,3 +43,13 @@
 各组执行器饱和与牵引受限比例均为0。末段动作随坡度增加，5°约0.154、10°约0.307；10°维持匀速所需每轮扭矩约1.53 N·m，低于5 N·m上限，牵引能力也足以平衡坡向重力。结果更符合冻结策略存在跟踪偏差，不能解释为车辆物理上无法爬坡；进一步归因仍需同工况控制器对照。
 
 本实验未调整网络或奖励，仅验证一维模型下的恒定坡度失配，不涉及三维轮地接触及坡道切换。
+
+## 平地—坡道切换
+
+冻结相同三个SAC，目标3 m/s、初速0、总时长20秒。0～5秒平地，5～20秒保持5°或10°坡道；另设0°全程平地对照，共9组。去掉最后的平地，避免回到平地后的恢复掩盖坡道误差。每组独立重置，切换时保留车速和上一动作，只改变模型受力计算中的坡角，不改变网络观测或动作映射，不模拟三维过渡段及接触冲击。
+
+配置为 `configs/mismatch/test_switch_slope.yaml`，使用 `test_switch_slope.sh` 测试、`plot_switch_slope.sh` 绘图。新结果保存到 `results/mismatch/slope/switch/`，原5–10–5秒结果保存在 `results/mismatch/slope/switch_5_10_5/`。CSV额外记录坡角，保留每轮驱动/制动扭矩及限幅后的平均纵向接触力。每个seed的 `curves_sac_seed编号.png` 包含速度、每轮扭矩指令、接触力三个子图，只标出进坡时刻。
+
+保留全程指标，另统计5～20秒的RMSE、最大绝对速度误差和末速度绝对误差，字段分别为 `slope_speed_rmse_m_s`、`slope_max_abs_speed_error_m_s`、`slope_final_abs_speed_error_m_s`。0°对照也取相同窗口，按控制周期末速度计算。综合图上图为全程0～20秒的平均RMSE，下图为全程平均饱和比例；坡道段指标保留在CSV中。
+
+扭矩指令不等于实际有效接触力；力采用模型原始返回值。整体RMSE包含起步，终点成功不能代表中途无偏差，整体稳定时间也不等于进坡恢复时间。程序已更新，前5秒平地、后15秒坡道方案待用户运行后分析。

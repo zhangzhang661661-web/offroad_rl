@@ -100,5 +100,7 @@
 - Original SAC三种子训练（12、13、14）：`bash scripts/mismatch/train_original_sac.sh`。
 - 质量失配测试：`bash scripts/mismatch/test_mass.sh`。
 - 质量失配绘图：`bash scripts/mismatch/plot_mass.sh`。
-- 恒定坡度失配测试：`bash scripts/mismatch/slope/test_constant.sh`。
-- 恒定坡度失配绘图：`bash scripts/mismatch/slope/plot_constant.sh`。
+- 恒定坡度失配测试：`bash scripts/mismatch/test_constant_slope.sh`。
+- 恒定坡度失配绘图：`bash scripts/mismatch/plot_constant_slope.sh`。
+- 平地—坡道切换测试：`bash scripts/mismatch/test_switch_slope.sh`。
+- 平地—坡道切换绘图：`bash scripts/mismatch/plot_switch_slope.sh`。
