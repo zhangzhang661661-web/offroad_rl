@@ -1,0 +1,93 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "git_commit": "93525809acf9021a2e1730c4b53f07831eb06afa",
+  "sha256": {
+    "configs/mismatch/test_traction_open_loop.yaml": "f62017845c9912074b80bbc7121a3f0b07b453fd6c268cb7bd760620f076f0fe",
+    "src/mismatch/test_traction_open_loop.py": "aded3d3ce9d1b2e2f37bdf5dd5451ccb66ab363317bccc52a6d63f38a8741cdb",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/comparison_tools.py": "4fca6a21bfcf28c6819b9f1641a7e03f5dd36d7ad4ddd88ef47cd5ee516e3a3b",
+    "models/sac/mismatch/original/SAC_50000_12.zip": "694980fcaea2388143f422b325c0fa50fa4c17ef7977b55f3cd50177f9efe03f"
+  },
+  "settings": {
+    "reference_model": "models/sac/mismatch/original/SAC_50000_12.zip",
+    "traction_coefficients": [
+      0.8,
+      0.4,
+      0.2
+    ],
+    "seed": 100,
+    "initial_speed_m_s": 0.0,
+    "duration_s": 3.0,
+    "drive_start_time_s": 1.0,
+    "drive_per_wheel_nm": 5.0
+  },
+  "vehicle_cases": [
+    {
+      "chassis_mass_kg": 20.0,
+      "wheel_mass_kg": 1.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.01125,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 0.0,
+      "traction_coefficient": 0.8,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02
+    },
+    {
+      "chassis_mass_kg": 20.0,
+      "wheel_mass_kg": 1.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.01125,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 0.0,
+      "traction_coefficient": 0.4,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02
+    },
+    {
+      "chassis_mass_kg": 20.0,
+      "wheel_mass_kg": 1.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.01125,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 0.0,
+      "traction_coefficient": 0.2,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02
+    }
+  ],
+  "assumption": "简化一维牵引上限测试，无独立轮速或真实轮地接触，不代表真实土壤mu标定",
+  "control": "三组使用相同固定驱动，零制动；seed仅记录，无随机扰动，不调用SAC策略",
+  "evaluation": "drive_指标仅统计固定驱动区间，final_speed为全程末速度；不计算速度跟踪RMSE"
+}
+牵引系数=0.8，驱动阶段平均加速度=5.1282 m/s²，牵引受限比例=0.0%
+牵引系数=0.4，驱动阶段平均加速度=3.9240 m/s²，牵引受限比例=100.0%
+牵引系数=0.2，驱动阶段平均加速度=1.9620 m/s²，牵引受限比例=100.0%

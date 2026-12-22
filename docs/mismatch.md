@@ -53,3 +53,21 @@
 保留全程指标，另统计5～20秒的RMSE、最大绝对速度误差和末速度绝对误差，字段分别为 `slope_speed_rmse_m_s`、`slope_max_abs_speed_error_m_s`、`slope_final_abs_speed_error_m_s`。0°对照也取相同窗口，按控制周期末速度计算。综合图上图为全程0～20秒的平均RMSE，下图为全程平均饱和比例；坡道段指标保留在CSV中。
 
 扭矩指令不等于实际有效接触力；力采用模型原始返回值。整体RMSE包含起步，终点成功不能代表中途无偏差，整体稳定时间也不等于进坡恢复时间。程序已更新，前5秒平地、后15秒坡道方案待用户运行后分析。
+
+## C：接触条件变化——开环验证
+
+在一维模型中重新比较牵引系数0.8、0.4、0.2，仅改变该系数。车辆参数从训练seed12的Original SAC ZIP读取，不加载策略。三组均为标准质量、平地、零初速：0～1秒静置，1～3秒每轮5 N·m固定驱动，3秒结束，全程不制动。原滚阻、风阻及扭矩上限保持不变；因模型没有独立轮速状态，本次不研究撤去驱动后的车轮滑移恢复过程。
+
+采用5 N·m是为了验证中档上限：原车每轮3 N·m所需纵向接触力约73.85 N，低于0.4档上限94.18 N，无法区分高、中档；每轮5 N·m对应纯滚动所需接触力约123.08 N，仍在原执行器能力内，预计会触发中、低档限制。上述仅为受力预估，实际响应以测试CSV为准。
+
+配置为 `configs/mismatch/test_traction_open_loop.yaml`。先运行 `bash scripts/mismatch/test_traction_open_loop.sh`，再运行 `bash scripts/mismatch/plot_traction_open_loop.sh`。新结果在 `results/mismatch/traction/open_loop/`：三组原始CSV、驱动阶段指标 `summary.csv`、配置/版本/seed/校验值日志 `run.log`，以及速度、加速度、纵向接触力三子图 `curves.png`。旧4秒结果完整保留在 `results/mismatch/traction/open_loop_4s/`。
+
+已有3秒开环结果中，三档驱动阶段平均加速度分别为5.1282、3.9240、1.9620 m/s²；高档未触发牵引限制，中、低档驱动阶段受限比例均为100%，确认参数改变了本模型的加速能力。此处没有目标车速跟踪，不计算RMSE；该验证不代表真实土壤mu标定，也不测量真实轮胎打滑。
+
+### 冻结SAC测试
+
+固定训练seed12、13、14的三个Original SAC，分别测试牵引系数0.8、0.4、0.2，共9组。各组初速0、目标3 m/s、时长20秒，平地；只改变牵引系数，质量、轮惯量、阻力、动作映射及网络权重不变。每组独立重置，使用确定性预测，不重新训练。
+
+配置为 `configs/mismatch/test_traction_sac.yaml`，测试和绘图分别使用 `scripts/mismatch/test_traction_sac.sh`、`scripts/mismatch/plot_traction_sac.sh`。结果独立保存在 `results/mismatch/traction/sac/`，各 `SAC_seed编号_test/traction_系数/` 保存原始CSV及指标JSON，根目录保存日志、逐模型指标、按系数汇总指标和图片。评价沿用全程七项指标及超调量、稳定时间；成功只判断20秒末速度是否在3 m/s的±5%内。
+
+每个seed的 `curves_sac_seed编号.png` 为速度、每轮扭矩指令、纵向接触力三子图；`summary.png` 比较三个模型平均RMSE及平均牵引受限比例，饱和比例等其他指标保留在CSV中。程序已建立，实际结果待运行分析；本测试只能评价简化牵引约束变化下的速度控制，不对真实轮胎打滑作结论。

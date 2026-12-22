@@ -1,0 +1,9 @@
+# 只读取该ZIP中的训练车辆参数，不加载策略、不训练网络。
+reference_model: models/sac/mismatch/original/SAC_50000_12.zip
+traction_coefficients: [0.8, 0.4, 0.2]
+seed: 100
+initial_speed_m_s: 0.0
+duration_s: 3.0
+drive_start_time_s: 1.0
+drive_per_wheel_nm: 5.0
+# 平地，0～1秒静置，1～3秒固定驱动，3秒结束，全程不制动。
