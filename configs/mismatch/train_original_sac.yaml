@@ -1,0 +1,4 @@
+# 固定使用三个独立训练seed，运行时不重新抽样。
+original_config: configs/mismatch/original_sac.yaml
+seeds: [12, 13, 14]
+# 训练参数复用original_sac.yaml，三个模型均从头训练，不加载旧网络权重。

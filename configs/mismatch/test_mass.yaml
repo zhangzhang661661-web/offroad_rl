@@ -1,0 +1,11 @@
+model_dir: models/sac/mismatch/original
+training_seeds: [12, 13, 14]
+training_steps: 50000
+mass_ratios: [0.70, 0.85, 1.00, 1.15, 1.30]
+test_seed: 100
+target_speed_m_s: 3.0
+initial_speed_m_s: 0.0
+duration_s: 20.0
+success_tolerance_percent: 5.0  # 仅按20秒结束时的速度是否处于目标±5%判断
+cpu_threads: 1
+# 车身质量、每轮质量和轮转动惯量同比缩放；尺寸与其他参数固定。

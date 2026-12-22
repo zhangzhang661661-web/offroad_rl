@@ -1,0 +1,9 @@
+{
+  "speed_rmse_m_s": 0.33357420447272734,
+  "max_abs_speed_error_m_s": 2.9213443752341486,
+  "final_abs_speed_error_m_s": 0.031146559254435324,
+  "mean_abs_action_rate_per_s": 0.10143030285835267,
+  "saturation_fraction": 0,
+  "traction_limited_fraction": 0.0,
+  "task_success": true
+}

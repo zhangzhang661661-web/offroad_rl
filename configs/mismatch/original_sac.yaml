@@ -1,0 +1,45 @@
+# 已训练的Original SAC，供动力学失配实验统一引用。
+# 测试时加载ZIP中的权重，不根据此文件重新初始化或训练网络。
+# 基准车辆参数以ZIP内保存的训练配置为准。
+model_path: models/sac/fixed_3m/SAC_50000_11.zip
+policy: MlpPolicy
+
+inference:
+  frozen: true
+  deterministic: true
+  device: cpu
+
+# 输入顺序与训练环境一致；上一动作不是加速度。
+observation_fields: [speed_m_s, target_speed_m_s, speed_error_m_s, previous_action]
+action_mapping:
+  range: [-1.0, 1.0]
+  max_drive_nm_per_wheel: 5.0   # 正动作：驱动
+  max_brake_nm_per_wheel: 5.0   # 负动作：制动
+control_dt_s: 0.02
+
+# 以下记录该模型实际使用的训练参数。
+seed: 11
+total_timesteps: 50000
+environment:
+  target_mode: fixed
+  target_speed_m_s: 3.0
+  initial_speed_m_s: 0.0
+  duration_s: 20.0
+  reward_weights:
+    speed_error: 0.5
+    action: 0.01
+    action_change: 0.5
+
+training:
+  device: cpu
+  cpu_threads: 1
+  learning_rate: 0.0003
+  buffer_size: 50000
+  learning_starts: 1000
+  batch_size: 256
+  gamma: 0.99
+  tau: 0.005
+  train_freq: 1
+  gradient_steps: 1
+  ent_coef: auto
+  net_arch: [64, 64]  # Actor及Critic均采用两层64单元的隐藏层

@@ -94,3 +94,9 @@
 
 - 随机分段十种子比较（每段10秒）：`bash scripts/simple_vehicle/compare_random_segments.sh`。
 - 随机分段十种子绘图：`bash scripts/simple_vehicle/plot_compare_random_segments.sh`。
+
+## 8. 动力学失配实验
+
+- Original SAC三种子训练（12、13、14）：`bash scripts/mismatch/train_original_sac.sh`。
+- 质量失配测试：`bash scripts/mismatch/test_mass.sh`。
+- 质量失配绘图：`bash scripts/mismatch/plot_mass.sh`。
