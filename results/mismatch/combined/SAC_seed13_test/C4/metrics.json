@@ -1,0 +1,11 @@
+{
+  "speed_rmse_m_s": 1.403981665746356,
+  "max_abs_speed_error_m_s": 2.9954259162300527,
+  "final_abs_speed_error_m_s": 0.14832125334165802,
+  "mean_abs_action_rate_per_s": 0.0801685094833374,
+  "saturation_fraction": 0,
+  "traction_limited_fraction": 0.62,
+  "task_success": true,
+  "overshoot_m_s": 0.0,
+  "settling_time_s": 12.499999999999822
+}

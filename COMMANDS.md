@@ -108,3 +108,5 @@
 - 三档牵引开环绘图：`bash scripts/mismatch/plot_traction_open_loop.sh`。
 - 三档牵引冻结SAC测试：`bash scripts/mismatch/test_traction_sac.sh`。
 - 三档牵引冻结SAC绘图：`bash scripts/mismatch/plot_traction_sac.sh`。
+- 组合工况冻结SAC测试：`bash scripts/mismatch/test_combined.sh`。
+- 组合工况冻结SAC绘图：`bash scripts/mismatch/plot_combined.sh`。
