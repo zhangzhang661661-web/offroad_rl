@@ -1,0 +1,197 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "git_commit": "b04ff589777bc64edb8951f2e1e85f6a8711a2de",
+  "sha256": {
+    "configs/mismatch/test_c4_baselines.yaml": "a99e45f96c737c2ee6170b22cf4d0cbb2b14a8aa2c38b778c08b3929211d2189",
+    "results/mismatch/c4/test/run.log": "3f4e5ea593c0f3ca4d36ae925ff294772f620813cedfc59a1a8d89ce08d9ba1c",
+    "src/mismatch/test_c4_baselines.py": "3462ef7e157bad135cbbf2221d3b45c6e702ef53a87c12b2f1aa6f234a3cf34a",
+    "src/mismatch/metrics.py": "d84e81e1a554c5cb963015d01ddbaab49afbbcf681058be14d44641f2c1ad26d",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/env.py": "f254a4c94b9ccf39d6c41d69b0a544b201c88a196c3677a38e208b7b2af4e8af",
+    "src/simple_vehicle/common_tools.py": "f51a1af501605e52f67d41b4f43153be9f229be986501fcb1ea2d7d1c1e137e0",
+    "src/simple_vehicle/comparison_tools.py": "4fca6a21bfcf28c6819b9f1641a7e03f5dd36d7ad4ddd88ef47cd5ee516e3a3b"
+  },
+  "settings": {
+    "reference_log": "results/mismatch/c4/test/run.log",
+    "test_seed": 100,
+    "target_speed_m_s": 3.0,
+    "initial_speed_m_s": 0.0,
+    "duration_s": 20.0,
+    "success_tolerance_percent": 5.0,
+    "pi": {
+      "kp": 1.3,
+      "ki": 0.1,
+      "kd": 0.0
+    },
+    "pid": {
+      "kp": 1.3,
+      "ki": 0.1,
+      "kd": 0.1
+    }
+  },
+  "experiment_config": {
+    "vehicle": {
+      "chassis_mass_kg": 26.0,
+      "wheel_mass_kg": 1.3,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.014624999999999999,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 10.0,
+      "traction_coefficient": 0.2,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02
+    },
+    "seed": 100,
+    "environment": {
+      "target_speed_m_s": 3.0,
+      "initial_speed_m_s": 0.0,
+      "duration_s": 20.0,
+      "reward_weights": {
+        "speed_error": 0.5,
+        "action": 0.01,
+        "action_change": 0.5
+      },
+      "target_mode": "fixed"
+    },
+    "baselines": {
+      "pi": {
+        "kp": 1.3,
+        "ki": 0.1,
+        "kd": 0.0
+      },
+      "pid": {
+        "kp": 1.3,
+        "ki": 0.1,
+        "kd": 0.1
+      },
+      "steady_window_s": 4.0,
+      "success_window_s": 2.0,
+      "relative_error_bands_percent": [
+        2.0,
+        5.0
+      ]
+    },
+    "interface_check": {
+      "segment_s": 1.0,
+      "actions": [
+        0.2,
+        0.0,
+        -0.2,
+        0.0
+      ]
+    },
+    "validation_cases": [
+      {
+        "name": "rest",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0
+      },
+      {
+        "name": "coast",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0
+      },
+      {
+        "name": "drive",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2
+      },
+      {
+        "name": "brake",
+        "duration_s": 4.0,
+        "initial_speed_m_s": 3.0,
+        "action": -0.2
+      },
+      {
+        "name": "heavy",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2,
+        "changes": {
+          "chassis_mass_kg": 26.0
+        }
+      },
+      {
+        "name": "uphill",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0,
+        "changes": {
+          "slope_deg": 5.0
+        }
+      },
+      {
+        "name": "high_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6
+      },
+      {
+        "name": "low_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6,
+        "changes": {
+          "traction_coefficient": 0.2
+        }
+      },
+      {
+        "name": "rolling_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "rolling_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "air_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      },
+      {
+        "name": "air_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      }
+    ]
+  },
+  "comparison": "复用C4车辆与任务，每个控制器独立重置；PI/PID各运行一次，不重复训练seed",
+  "evaluation": "沿用本阶段指标；成功只按终点速度在目标±5%内判断，不自动调参"
+}
+PI：RMSE=1.4013 m/s，末速度=2.9952 m/s，成功=True
+PID：RMSE=1.4014 m/s，末速度=2.9962 m/s，成功=True

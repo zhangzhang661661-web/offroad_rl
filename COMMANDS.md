@@ -113,3 +113,9 @@
 - C7专用SAC三种子训练（12、13、14）：`bash scripts/mismatch/train_c7_sac.sh`。
 - C7专用SAC逐seed测试对比：`bash scripts/mismatch/test_c7_sac.sh`。
 - C7专用SAC逐seed对照绘图：`bash scripts/mismatch/plot_c7_sac.sh`。
+- C4专用SAC三种子训练（12、13、14）：`bash scripts/mismatch/train_c4_sac.sh`。
+- C4专用SAC逐seed测试对比：`bash scripts/mismatch/test_c4_sac.sh`。
+- C4专用SAC逐seed对照绘图：`bash scripts/mismatch/plot_c4_sac.sh`。
+- C4同工况PI/PID测试：`bash scripts/mismatch/test_c4_baselines.sh`。
+- C4同工况PI/PID绘图：`bash scripts/mismatch/plot_c4_baselines.sh`。
+- C4两种SAC与PI/PID汇总绘图：`bash scripts/mismatch/plot_c4_summary.sh`。

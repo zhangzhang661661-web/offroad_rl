@@ -1,0 +1,8 @@
+# C4专用SAC：三个模型从头训练，不继承旧网络权重。
+# 网络、奖励及50000步训练预算复用configs/mismatch/original_sac.yaml。
+# 目标3 m/s、初速0、每回合20秒；沿用零滚阻、零风阻。
+seeds: [12, 13, 14]
+mass_ratio: 1.3
+slope_deg: 10.0
+traction_coefficient: 0.2
+
