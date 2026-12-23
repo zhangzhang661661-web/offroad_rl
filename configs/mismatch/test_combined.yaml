@@ -9,6 +9,7 @@ success_tolerance_percent: 5.0  # 仅按终点速度判断成功
 cpu_threads: 1
 
 # C0基准，C1重车，C2上坡，C3上坡+低牵引，C4重车+上坡+低牵引，C5平地+低牵引。
+# C6：标准质量、平地0.1档；C7：增加30%质量、10°坡、0.8档。
 # 质量、轮惯量同比缩放；沿用零滚阻、零风阻，不修改扭矩上限。
 conditions:
   - case: C0
@@ -35,3 +36,11 @@ conditions:
     mass_ratio: 1.0
     slope_deg: 0.0
     traction_coefficient: 0.2
+  - case: C6
+    mass_ratio: 1.0
+    slope_deg: 0.0
+    traction_coefficient: 0.1
+  - case: C7
+    mass_ratio: 1.3
+    slope_deg: 10.0
+    traction_coefficient: 0.8
