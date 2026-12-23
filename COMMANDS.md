@@ -110,3 +110,6 @@
 - 三档牵引冻结SAC绘图：`bash scripts/mismatch/plot_traction_sac.sh`。
 - 组合工况冻结SAC测试：`bash scripts/mismatch/test_combined.sh`。
 - 组合工况冻结SAC绘图：`bash scripts/mismatch/plot_combined.sh`。
+- C7专用SAC三种子训练（12、13、14）：`bash scripts/mismatch/train_c7_sac.sh`。
+- C7专用SAC逐seed测试对比：`bash scripts/mismatch/test_c7_sac.sh`。
+- C7专用SAC逐seed对照绘图：`bash scripts/mismatch/plot_c7_sac.sh`。

@@ -96,3 +96,15 @@ C6为平地0.1档，仅作为简化模型的极低牵引条件，不直接标定
 评价复用已有七项指标及超调量、稳定时间；成功仅按20秒末速度在目标±5%内判断。CSV和汇总表额外记录坡向重力、牵引上限及匀速每轮理论扭矩需求，便于结合实际指令分析物理余量；这些静态量不能保证20秒内动态跟踪成功。每个seed一张速度/扭矩指令/接触力3×1图，综合图为平均RMSE，以及执行器饱和、牵引受限比例。
 
 若出现未达标工况，先核对扭矩和牵引余量，再安排同工况PID或专用SAC对照，不能仅凭Original SAC失败判定物理不可行。
+
+## C7专用SAC训练
+
+在C7（总质量31.2 kg、10°坡、牵引系数0.8）中，从头训练seed12、13、14三个SAC，各50000步。网络、奖励、训练参数及动作映射沿用Original SAC；目标3 m/s、初速0、每回合20秒，滚阻和风阻保持0。此程序仅训练，不自动测试、绘图或运行PI/PID。
+
+配置为 `configs/mismatch/train_c7_sac.yaml`，运行 `bash scripts/mismatch/train_c7_sac.sh`。模型保存至 `models/sac/mismatch/c7/SAC_50000_编号.zip`，训练记录保存在 `results/mismatch/c7/train/SAC_50000_编号/`，包括 `run.log` 和回合数据 `episodes.monitor.csv`；已有模型和记录均不覆盖。
+
+### 逐seed测试对比
+
+使用 `configs/mismatch/test_c7_sac.yaml`，测试seed统一为100，初速0、目标3 m/s、时长20秒。仅测试三个冻结的C7专用SAC；Original SAC使用已有组合实验的同seed C7原始数据，先核对模型、车辆和任务配置，不重复运行旧模型，不加入PI/PID。评价复用本阶段原指标和原饱和判定。
+
+先运行 `bash scripts/mismatch/test_c7_sac.sh`，再运行 `bash scripts/mismatch/plot_c7_sac.sh`。结果在 `results/mismatch/c7/test/`：各 `SAC_seed编号_test/original/`、`specialized/` 保存CSV和指标JSON；根目录保存日志、逐模型指标、两类模型的均值汇总，以及每个seed的速度/每轮扭矩2×1图 `curves_sac_seed编号.png`。另保存2×1汇总图 `summary.png`，上图同时显示三个seed的平均RMSE和平均最终速度绝对误差，下图为平均执行器饱和比例。程序只生成对应阶段的数据或图片，不自动衔接执行。

@@ -41,6 +41,11 @@ def load_training_plan():
     episode_steps = round(config["environment"]["duration_s"]/config["vehicle"]["control_dt_s"])
     if type(budget) is not int or budget < 1 or budget % episode_steps:
         raise ValueError("训练步数必须为正整数并包含完整回合")
+    # plan：configs/mismatch/train_original_sac.yaml 读取后的字典。
+    # original：configs/mismatch/original_sac.yaml 读取后的字典。
+    # config：参考ZIP内data文件的experiment_config副本，不直接读取当前车辆YAML。
+    # original_path：指向 configs/mismatch/original_sac.yaml 的路径对象。
+    # reference_path：指向 models/sac/fixed_3m/SAC_50000_11.zip 的路径对象。
     return plan, original, config, original_path, reference_path
 
 
