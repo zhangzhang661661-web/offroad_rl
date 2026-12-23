@@ -60,16 +60,17 @@ def main():
             plt.close(fig)
         coefficients = [float(r["traction_coefficient"]) for r in summary]
         fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
-        fields = [("mean_speed_rmse_m_s", "Whole-run mean RMSE (m/s)", 1),
-                  ("mean_traction_limited_fraction", "Mean traction-limited time (%)", 100)]
-        for ax, (key, label, scale) in zip(axes, fields):
-            values = [float(r[key])*scale for r in summary]
-            ax.plot(coefficients, values, marker="o")
-            ax.set_ylabel(label)
+        axes[0].plot(coefficients, [float(r["mean_speed_rmse_m_s"]) for r in summary], marker="o")
+        axes[0].set_ylabel("Whole-run mean RMSE (m/s)")
+        for key, label in (("mean_saturation_fraction", "Actuator saturation"),
+                           ("mean_traction_limited_fraction", "Traction limited")):
+            axes[1].plot(coefficients, [100*float(r[key]) for r in summary], marker="o", label=label)
+        axes[1].set_ylabel("Mean time (%)")
+        axes[1].legend(loc="best")
+        for ax in axes:
             ax.set_ylim(bottom=0)
-            if key == "mean_traction_limited_fraction":
-                ax.set_ylim(bottom=-0.1*ax.get_ylim()[1])
             ax.grid(True, alpha=.3)
+        axes[1].set_ylim(bottom=-0.1*axes[1].get_ylim()[1])
         axes[0].set_ylim(top=max(0.35, 1.15*max(float(r["mean_speed_rmse_m_s"]) for r in summary)))
         axes[1].set_xlabel("Traction coefficient")
         fig.tight_layout()

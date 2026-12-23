@@ -70,7 +70,7 @@
 
 配置为 `configs/mismatch/test_traction_sac.yaml`，测试和绘图分别使用 `scripts/mismatch/test_traction_sac.sh`、`scripts/mismatch/plot_traction_sac.sh`。结果独立保存在 `results/mismatch/traction/sac/`，各 `SAC_seed编号_test/traction_系数/` 保存原始CSV及指标JSON，根目录保存日志、逐模型指标、按系数汇总指标和图片。评价沿用全程七项指标及超调量、稳定时间；成功只判断20秒末速度是否在3 m/s的±5%内。
 
-每个seed的 `curves_sac_seed编号.png` 为速度、每轮扭矩指令、纵向接触力三子图；`summary.png` 比较三个模型平均RMSE及平均牵引受限比例，饱和比例等其他指标保留在CSV中。程序已建立，实际结果待运行分析；本测试只能评价简化牵引约束变化下的速度控制，不对真实轮胎打滑作结论。
+每个seed的 `curves_sac_seed编号.png` 为速度、每轮扭矩指令、纵向接触力三子图；`summary.png` 上图比较三个模型平均RMSE，下图同时显示平均执行器饱和比例和牵引受限比例。程序已建立，实际结果待运行分析；本测试只能评价简化牵引约束变化下的速度控制，不对真实轮胎打滑作结论。
 
 ## D：组合工况
 
