@@ -1,0 +1,839 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "git_commit": "8b132c2a218f6a1b2b2b28274580b974fd18ca0d",
+  "sha256": {
+    "configs/randomization/test_out_of_range.yaml": "53630679776feb85a6fb8eab13a240cfa168686a22df6395641bb411bce76d28",
+    "src/randomization/test_out_mass.py": "2e5cbfbddbe12c0f09d7ccac34cb46665e600a3121014f8ac03e228fa5f5ff76",
+    "src/randomization/test_out_common.py": "59077b400c6672bddca62881ded7bb38a9fdd70da882159a7f1f3349a02f939a",
+    "src/randomization/test_common.py": "be7597bb8fbdf9ac04c3ea0e10973936d0f3eaadcc31f7d383393ae152270dec",
+    "src/mismatch/metrics.py": "d84e81e1a554c5cb963015d01ddbaab49afbbcf681058be14d44641f2c1ad26d",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/env.py": "f254a4c94b9ccf39d6c41d69b0a544b201c88a196c3677a38e208b7b2af4e8af",
+    "src/simple_vehicle/common_tools.py": "f51a1af501605e52f67d41b4f43153be9f229be986501fcb1ea2d7d1c1e137e0",
+    "src/simple_vehicle/comparison_tools.py": "4fca6a21bfcf28c6819b9f1641a7e03f5dd36d7ad4ddd88ef47cd5ee516e3a3b"
+  },
+  "group": "mass",
+  "test_type": "out_of_range",
+  "settings": {
+    "original_model_dir": "models/sac/mismatch/original",
+    "randomized_model_dir": "models/sac/randomization",
+    "training_seeds": [
+      12,
+      13,
+      14
+    ],
+    "training_steps": 50000,
+    "test_seed": 100,
+    "initial_speed_m_s": 0.0,
+    "target_speed_m_s": 3.0,
+    "duration_s": 20.0,
+    "settling_tolerance_percent": 5.0,
+    "cpu_threads": 1,
+    "pid": {
+      "kp": 1.3,
+      "ki": 0.1,
+      "kd": 0.1
+    },
+    "conditions": {
+      "mass": [
+        {
+          "case": "mass_0.60",
+          "mass_ratio": 0.6,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8
+        },
+        {
+          "case": "mass_0.70",
+          "mass_ratio": 0.7,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8
+        },
+        {
+          "case": "mass_1.30",
+          "mass_ratio": 1.3,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8
+        },
+        {
+          "case": "mass_1.40",
+          "mass_ratio": 1.4,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8
+        }
+      ],
+      "slope": [
+        {
+          "case": "slope_9deg",
+          "mass_ratio": 1.0,
+          "slope_deg": 9.0,
+          "traction_coefficient": 0.8
+        },
+        {
+          "case": "slope_10deg",
+          "mass_ratio": 1.0,
+          "slope_deg": 10.0,
+          "traction_coefficient": 0.8
+        }
+      ],
+      "friction": [
+        {
+          "case": "traction_0.1",
+          "mass_ratio": 1.0,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.1
+        },
+        {
+          "case": "traction_0.9",
+          "mass_ratio": 1.0,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.9
+        }
+      ],
+      "full": [
+        {
+          "case": "C4",
+          "mass_ratio": 1.3,
+          "slope_deg": 10.0,
+          "traction_coefficient": 0.2
+        },
+        {
+          "case": "C7",
+          "mass_ratio": 1.3,
+          "slope_deg": 10.0,
+          "traction_coefficient": 0.8
+        }
+      ]
+    }
+  },
+  "policy": "冻结、确定性预测，不调用learn；固定工况下独立重置，不使用随机化训练环境",
+  "pid": "每个工况只测试一次，各seed目录复制同一结果；汇总样本数为1，不计算训练seed标准差",
+  "metrics": "响应时间采用±5%稳定时间；未稳定留空，任一SAC未稳定则平均稳定时间留空；指令幅值为归一化动作的绝对值，满幅对应每轮5 N·m",
+  "models": [
+    {
+      "training_seed": 12,
+      "paths": {
+        "original_sac": "models/sac/mismatch/original/SAC_50000_12.zip",
+        "randomized_sac": "models/sac/randomization/mass/SAC_50000_12.zip"
+      },
+      "sha256": {
+        "original_sac": "694980fcaea2388143f422b325c0fa50fa4c17ef7977b55f3cd50177f9efe03f",
+        "randomized_sac": "1f265586be05d62f491d1827db668fb433a8ab4ba7a440d0b5e62607949aed9d"
+      }
+    },
+    {
+      "training_seed": 13,
+      "paths": {
+        "original_sac": "models/sac/mismatch/original/SAC_50000_13.zip",
+        "randomized_sac": "models/sac/randomization/mass/SAC_50000_13.zip"
+      },
+      "sha256": {
+        "original_sac": "592c74175eda79da464f52f553d8c7c0162bc324d34230d4afd9de622aa448de",
+        "randomized_sac": "589b42d8009b2cfc3a7b721f990263dcd2c4fb091d0dfa0b8d386591c882e571"
+      }
+    },
+    {
+      "training_seed": 14,
+      "paths": {
+        "original_sac": "models/sac/mismatch/original/SAC_50000_14.zip",
+        "randomized_sac": "models/sac/randomization/mass/SAC_50000_14.zip"
+      },
+      "sha256": {
+        "original_sac": "007d45e662a901d580d4ea6d73bef1b9f593b9e4fcc232e375080bb4a4459d81",
+        "randomized_sac": "c902fbd01bf046947957d9f5298442dda3b6307a361671bded42e3daf488ec69"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "condition": {
+        "case": "mass_0.60",
+        "mass_ratio": 0.6,
+        "slope_deg": 0.0,
+        "traction_coefficient": 0.8
+      },
+      "config": {
+        "vehicle": {
+          "chassis_mass_kg": 12.0,
+          "wheel_mass_kg": 0.6,
+          "wheel_count": 4,
+          "wheel_radius_m": 0.15,
+          "wheel_inertia_kg_m2": 0.00675,
+          "max_drive_nm": 5.0,
+          "max_brake_nm": 5.0,
+          "brake_regularization_rad_s": 0.5,
+          "gravity_m_s2": 9.81,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8,
+          "rolling_resistance_coefficient": 0.0,
+          "rolling_speed_regularization_m_s": 0.01,
+          "air_drag_factor_kg_per_m": 0.0,
+          "physics_dt_s": 0.001,
+          "control_dt_s": 0.02
+        },
+        "seed": 100,
+        "environment": {
+          "target_speed_m_s": 3.0,
+          "initial_speed_m_s": 0.0,
+          "duration_s": 20.0,
+          "reward_weights": {
+            "speed_error": 0.5,
+            "action": 0.01,
+            "action_change": 0.5
+          },
+          "target_mode": "fixed"
+        },
+        "baselines": {
+          "pi": {
+            "kp": 1.3,
+            "ki": 0.3,
+            "kd": 0.0
+          },
+          "pid": {
+            "kp": 1.3,
+            "ki": 0.1,
+            "kd": 0.1
+          },
+          "steady_window_s": 4.0,
+          "success_window_s": 2.0,
+          "relative_error_bands_percent": [
+            2.0,
+            5.0
+          ]
+        },
+        "interface_check": {
+          "segment_s": 1.0,
+          "actions": [
+            0.2,
+            0.0,
+            -0.2,
+            0.0
+          ]
+        },
+        "validation_cases": [
+          {
+            "name": "rest",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.0
+          },
+          {
+            "name": "coast",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0
+          },
+          {
+            "name": "drive",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.2
+          },
+          {
+            "name": "brake",
+            "duration_s": 4.0,
+            "initial_speed_m_s": 3.0,
+            "action": -0.2
+          },
+          {
+            "name": "heavy",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.2,
+            "changes": {
+              "chassis_mass_kg": 26.0
+            }
+          },
+          {
+            "name": "uphill",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.0,
+            "changes": {
+              "slope_deg": 5.0
+            }
+          },
+          {
+            "name": "high_traction",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.6
+          },
+          {
+            "name": "low_traction",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.6,
+            "changes": {
+              "traction_coefficient": 0.2
+            }
+          },
+          {
+            "name": "rolling_forward",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0,
+            "changes": {
+              "rolling_resistance_coefficient": 0.01
+            }
+          },
+          {
+            "name": "rolling_reverse",
+            "duration_s": 2.0,
+            "initial_speed_m_s": -3.0,
+            "action": 0.0,
+            "changes": {
+              "rolling_resistance_coefficient": 0.01
+            }
+          },
+          {
+            "name": "air_forward",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0,
+            "changes": {
+              "air_drag_factor_kg_per_m": 0.5
+            }
+          },
+          {
+            "name": "air_reverse",
+            "duration_s": 2.0,
+            "initial_speed_m_s": -3.0,
+            "action": 0.0,
+            "changes": {
+              "air_drag_factor_kg_per_m": 0.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "condition": {
+        "case": "mass_0.70",
+        "mass_ratio": 0.7,
+        "slope_deg": 0.0,
+        "traction_coefficient": 0.8
+      },
+      "config": {
+        "vehicle": {
+          "chassis_mass_kg": 14.0,
+          "wheel_mass_kg": 0.7,
+          "wheel_count": 4,
+          "wheel_radius_m": 0.15,
+          "wheel_inertia_kg_m2": 0.007875,
+          "max_drive_nm": 5.0,
+          "max_brake_nm": 5.0,
+          "brake_regularization_rad_s": 0.5,
+          "gravity_m_s2": 9.81,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8,
+          "rolling_resistance_coefficient": 0.0,
+          "rolling_speed_regularization_m_s": 0.01,
+          "air_drag_factor_kg_per_m": 0.0,
+          "physics_dt_s": 0.001,
+          "control_dt_s": 0.02
+        },
+        "seed": 100,
+        "environment": {
+          "target_speed_m_s": 3.0,
+          "initial_speed_m_s": 0.0,
+          "duration_s": 20.0,
+          "reward_weights": {
+            "speed_error": 0.5,
+            "action": 0.01,
+            "action_change": 0.5
+          },
+          "target_mode": "fixed"
+        },
+        "baselines": {
+          "pi": {
+            "kp": 1.3,
+            "ki": 0.3,
+            "kd": 0.0
+          },
+          "pid": {
+            "kp": 1.3,
+            "ki": 0.1,
+            "kd": 0.1
+          },
+          "steady_window_s": 4.0,
+          "success_window_s": 2.0,
+          "relative_error_bands_percent": [
+            2.0,
+            5.0
+          ]
+        },
+        "interface_check": {
+          "segment_s": 1.0,
+          "actions": [
+            0.2,
+            0.0,
+            -0.2,
+            0.0
+          ]
+        },
+        "validation_cases": [
+          {
+            "name": "rest",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.0
+          },
+          {
+            "name": "coast",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0
+          },
+          {
+            "name": "drive",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.2
+          },
+          {
+            "name": "brake",
+            "duration_s": 4.0,
+            "initial_speed_m_s": 3.0,
+            "action": -0.2
+          },
+          {
+            "name": "heavy",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.2,
+            "changes": {
+              "chassis_mass_kg": 26.0
+            }
+          },
+          {
+            "name": "uphill",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.0,
+            "changes": {
+              "slope_deg": 5.0
+            }
+          },
+          {
+            "name": "high_traction",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.6
+          },
+          {
+            "name": "low_traction",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.6,
+            "changes": {
+              "traction_coefficient": 0.2
+            }
+          },
+          {
+            "name": "rolling_forward",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0,
+            "changes": {
+              "rolling_resistance_coefficient": 0.01
+            }
+          },
+          {
+            "name": "rolling_reverse",
+            "duration_s": 2.0,
+            "initial_speed_m_s": -3.0,
+            "action": 0.0,
+            "changes": {
+              "rolling_resistance_coefficient": 0.01
+            }
+          },
+          {
+            "name": "air_forward",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0,
+            "changes": {
+              "air_drag_factor_kg_per_m": 0.5
+            }
+          },
+          {
+            "name": "air_reverse",
+            "duration_s": 2.0,
+            "initial_speed_m_s": -3.0,
+            "action": 0.0,
+            "changes": {
+              "air_drag_factor_kg_per_m": 0.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "condition": {
+        "case": "mass_1.30",
+        "mass_ratio": 1.3,
+        "slope_deg": 0.0,
+        "traction_coefficient": 0.8
+      },
+      "config": {
+        "vehicle": {
+          "chassis_mass_kg": 26.0,
+          "wheel_mass_kg": 1.3,
+          "wheel_count": 4,
+          "wheel_radius_m": 0.15,
+          "wheel_inertia_kg_m2": 0.014624999999999999,
+          "max_drive_nm": 5.0,
+          "max_brake_nm": 5.0,
+          "brake_regularization_rad_s": 0.5,
+          "gravity_m_s2": 9.81,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8,
+          "rolling_resistance_coefficient": 0.0,
+          "rolling_speed_regularization_m_s": 0.01,
+          "air_drag_factor_kg_per_m": 0.0,
+          "physics_dt_s": 0.001,
+          "control_dt_s": 0.02
+        },
+        "seed": 100,
+        "environment": {
+          "target_speed_m_s": 3.0,
+          "initial_speed_m_s": 0.0,
+          "duration_s": 20.0,
+          "reward_weights": {
+            "speed_error": 0.5,
+            "action": 0.01,
+            "action_change": 0.5
+          },
+          "target_mode": "fixed"
+        },
+        "baselines": {
+          "pi": {
+            "kp": 1.3,
+            "ki": 0.3,
+            "kd": 0.0
+          },
+          "pid": {
+            "kp": 1.3,
+            "ki": 0.1,
+            "kd": 0.1
+          },
+          "steady_window_s": 4.0,
+          "success_window_s": 2.0,
+          "relative_error_bands_percent": [
+            2.0,
+            5.0
+          ]
+        },
+        "interface_check": {
+          "segment_s": 1.0,
+          "actions": [
+            0.2,
+            0.0,
+            -0.2,
+            0.0
+          ]
+        },
+        "validation_cases": [
+          {
+            "name": "rest",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.0
+          },
+          {
+            "name": "coast",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0
+          },
+          {
+            "name": "drive",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.2
+          },
+          {
+            "name": "brake",
+            "duration_s": 4.0,
+            "initial_speed_m_s": 3.0,
+            "action": -0.2
+          },
+          {
+            "name": "heavy",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.2,
+            "changes": {
+              "chassis_mass_kg": 26.0
+            }
+          },
+          {
+            "name": "uphill",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.0,
+            "changes": {
+              "slope_deg": 5.0
+            }
+          },
+          {
+            "name": "high_traction",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.6
+          },
+          {
+            "name": "low_traction",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.6,
+            "changes": {
+              "traction_coefficient": 0.2
+            }
+          },
+          {
+            "name": "rolling_forward",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0,
+            "changes": {
+              "rolling_resistance_coefficient": 0.01
+            }
+          },
+          {
+            "name": "rolling_reverse",
+            "duration_s": 2.0,
+            "initial_speed_m_s": -3.0,
+            "action": 0.0,
+            "changes": {
+              "rolling_resistance_coefficient": 0.01
+            }
+          },
+          {
+            "name": "air_forward",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0,
+            "changes": {
+              "air_drag_factor_kg_per_m": 0.5
+            }
+          },
+          {
+            "name": "air_reverse",
+            "duration_s": 2.0,
+            "initial_speed_m_s": -3.0,
+            "action": 0.0,
+            "changes": {
+              "air_drag_factor_kg_per_m": 0.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "condition": {
+        "case": "mass_1.40",
+        "mass_ratio": 1.4,
+        "slope_deg": 0.0,
+        "traction_coefficient": 0.8
+      },
+      "config": {
+        "vehicle": {
+          "chassis_mass_kg": 28.0,
+          "wheel_mass_kg": 1.4,
+          "wheel_count": 4,
+          "wheel_radius_m": 0.15,
+          "wheel_inertia_kg_m2": 0.01575,
+          "max_drive_nm": 5.0,
+          "max_brake_nm": 5.0,
+          "brake_regularization_rad_s": 0.5,
+          "gravity_m_s2": 9.81,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8,
+          "rolling_resistance_coefficient": 0.0,
+          "rolling_speed_regularization_m_s": 0.01,
+          "air_drag_factor_kg_per_m": 0.0,
+          "physics_dt_s": 0.001,
+          "control_dt_s": 0.02
+        },
+        "seed": 100,
+        "environment": {
+          "target_speed_m_s": 3.0,
+          "initial_speed_m_s": 0.0,
+          "duration_s": 20.0,
+          "reward_weights": {
+            "speed_error": 0.5,
+            "action": 0.01,
+            "action_change": 0.5
+          },
+          "target_mode": "fixed"
+        },
+        "baselines": {
+          "pi": {
+            "kp": 1.3,
+            "ki": 0.3,
+            "kd": 0.0
+          },
+          "pid": {
+            "kp": 1.3,
+            "ki": 0.1,
+            "kd": 0.1
+          },
+          "steady_window_s": 4.0,
+          "success_window_s": 2.0,
+          "relative_error_bands_percent": [
+            2.0,
+            5.0
+          ]
+        },
+        "interface_check": {
+          "segment_s": 1.0,
+          "actions": [
+            0.2,
+            0.0,
+            -0.2,
+            0.0
+          ]
+        },
+        "validation_cases": [
+          {
+            "name": "rest",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.0
+          },
+          {
+            "name": "coast",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0
+          },
+          {
+            "name": "drive",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.2
+          },
+          {
+            "name": "brake",
+            "duration_s": 4.0,
+            "initial_speed_m_s": 3.0,
+            "action": -0.2
+          },
+          {
+            "name": "heavy",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.2,
+            "changes": {
+              "chassis_mass_kg": 26.0
+            }
+          },
+          {
+            "name": "uphill",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.0,
+            "changes": {
+              "slope_deg": 5.0
+            }
+          },
+          {
+            "name": "high_traction",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.6
+          },
+          {
+            "name": "low_traction",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 0.0,
+            "action": 0.6,
+            "changes": {
+              "traction_coefficient": 0.2
+            }
+          },
+          {
+            "name": "rolling_forward",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0,
+            "changes": {
+              "rolling_resistance_coefficient": 0.01
+            }
+          },
+          {
+            "name": "rolling_reverse",
+            "duration_s": 2.0,
+            "initial_speed_m_s": -3.0,
+            "action": 0.0,
+            "changes": {
+              "rolling_resistance_coefficient": 0.01
+            }
+          },
+          {
+            "name": "air_forward",
+            "duration_s": 2.0,
+            "initial_speed_m_s": 3.0,
+            "action": 0.0,
+            "changes": {
+              "air_drag_factor_kg_per_m": 0.5
+            }
+          },
+          {
+            "name": "air_reverse",
+            "duration_s": 2.0,
+            "initial_speed_m_s": -3.0,
+            "action": 0.0,
+            "changes": {
+              "air_drag_factor_kg_per_m": 0.5
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+mass，seed=12，mass_0.60，original_sac：RMSE=0.2322 m/s，稳定时间=0.38 s
+mass，seed=12，mass_0.60，randomized_sac：RMSE=0.2302 m/s，稳定时间=0.38 s
+mass，seed=12，mass_0.60，pid：RMSE=0.3331 m/s，稳定时间=1.32 s
+mass，seed=12，mass_0.70，original_sac：RMSE=0.2415 m/s，稳定时间=0.42 s
+mass，seed=12，mass_0.70，randomized_sac：RMSE=0.2396 m/s，稳定时间=0.42 s
+mass，seed=12，mass_0.70，pid：RMSE=0.3575 m/s，稳定时间=1.50 s
+mass，seed=12，mass_1.30，original_sac：RMSE=0.3336 m/s，稳定时间=0.78 s
+mass，seed=12，mass_1.30，randomized_sac：RMSE=0.3322 m/s，稳定时间=0.76 s
+mass，seed=12，mass_1.30，pid：RMSE=0.4781 m/s，稳定时间=9.00 s
+mass，seed=12，mass_1.40，original_sac：RMSE=0.3466 m/s，稳定时间=0.84 s
+mass，seed=12，mass_1.40，randomized_sac：RMSE=0.3452 m/s，稳定时间=0.82 s
+mass，seed=12，mass_1.40，pid：RMSE=0.4952 m/s，稳定时间=10.04 s
+mass，seed=13，mass_0.60，original_sac：RMSE=0.2322 m/s，稳定时间=0.38 s
+mass，seed=13，mass_0.60，randomized_sac：RMSE=0.2301 m/s，稳定时间=0.38 s
+mass，seed=13，mass_0.60，pid：RMSE=0.3331 m/s，稳定时间=1.32 s
+mass，seed=13，mass_0.70，original_sac：RMSE=0.2415 m/s，稳定时间=0.40 s
+mass，seed=13，mass_0.70，randomized_sac：RMSE=0.2397 m/s，稳定时间=0.42 s
+mass，seed=13，mass_0.70，pid：RMSE=0.3575 m/s，稳定时间=1.50 s
+mass，seed=13，mass_1.30，original_sac：RMSE=0.3334 m/s，稳定时间=0.76 s
+mass，seed=13，mass_1.30，randomized_sac：RMSE=0.3324 m/s，稳定时间=0.76 s
+mass，seed=13，mass_1.30，pid：RMSE=0.4781 m/s，稳定时间=9.00 s
+mass，seed=13，mass_1.40，original_sac：RMSE=0.3464 m/s，稳定时间=0.80 s
+mass，seed=13，mass_1.40，randomized_sac：RMSE=0.3455 m/s，稳定时间=0.82 s
+mass，seed=13，mass_1.40，pid：RMSE=0.4952 m/s，稳定时间=10.04 s
+mass，seed=14，mass_0.60，original_sac：RMSE=0.2335 m/s，稳定时间=0.38 s
+mass，seed=14，mass_0.60，randomized_sac：RMSE=0.2301 m/s，稳定时间=0.38 s
+mass，seed=14，mass_0.60，pid：RMSE=0.3331 m/s，稳定时间=1.32 s
+mass，seed=14，mass_0.70，original_sac：RMSE=0.2428 m/s，稳定时间=0.42 s
+mass，seed=14，mass_0.70，randomized_sac：RMSE=0.2397 m/s，稳定时间=0.40 s
+mass，seed=14，mass_0.70，pid：RMSE=0.3575 m/s，稳定时间=1.50 s
+mass，seed=14，mass_1.30，original_sac：RMSE=0.3344 m/s，稳定时间=0.76 s
+mass，seed=14，mass_1.30，randomized_sac：RMSE=0.3323 m/s，稳定时间=0.76 s
+mass，seed=14，mass_1.30，pid：RMSE=0.4781 m/s，稳定时间=9.00 s
+mass，seed=14，mass_1.40，original_sac：RMSE=0.3474 m/s，稳定时间=0.82 s
+mass，seed=14，mass_1.40，randomized_sac：RMSE=0.3454 m/s，稳定时间=0.82 s
+mass，seed=14，mass_1.40，pid：RMSE=0.4952 m/s，稳定时间=10.04 s
