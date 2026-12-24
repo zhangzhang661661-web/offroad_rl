@@ -123,3 +123,11 @@
 ## 9. 动力学随机化训练
 
 - 四组随机化SAC训练（每组seed 12、13、14）：`bash scripts/randomization/train_sac.sh`。
+- 范围内质量测试：`bash scripts/randomization/test_mass.sh`。
+- 范围内质量绘图：`bash scripts/randomization/plot_mass.sh`。
+- 范围内坡度测试：`bash scripts/randomization/test_slope.sh`。
+- 范围内坡度绘图：`bash scripts/randomization/plot_slope.sh`。
+- 范围内牵引条件测试：`bash scripts/randomization/test_friction.sh`。
+- 范围内牵引条件绘图：`bash scripts/randomization/plot_friction.sh`。
+- 范围内组合测试：`bash scripts/randomization/test_full.sh`。
+- 范围内组合绘图：`bash scripts/randomization/plot_full.sh`。
