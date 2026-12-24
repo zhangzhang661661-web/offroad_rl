@@ -133,3 +133,11 @@
 - 范围内组合绘图：`bash scripts/randomization/plot_full.sh`。
 - 标准工况测试（复用已有数据，补测其余三类SAC）：`bash scripts/randomization/test_standard.sh`。
 - 标准工况绘图：`bash scripts/randomization/plot_standard.sh`。
+- 范围外质量测试：`bash scripts/randomization/test_out_mass.sh`。
+- 范围外质量绘图：`bash scripts/randomization/plot_out_mass.sh`。
+- 范围外坡度测试：`bash scripts/randomization/test_out_slope.sh`。
+- 范围外坡度绘图：`bash scripts/randomization/plot_out_slope.sh`。
+- 范围外牵引条件测试：`bash scripts/randomization/test_out_friction.sh`。
+- 范围外牵引条件绘图：`bash scripts/randomization/plot_out_friction.sh`。
+- 范围外组合C4/C7测试：`bash scripts/randomization/test_out_full.sh`。
+- 范围外组合C4/C7绘图：`bash scripts/randomization/plot_out_full.sh`。
