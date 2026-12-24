@@ -19,8 +19,8 @@ CONFIG_PATH = ROOT / "configs/randomization/test_in_range.yaml"
 RESULT_DIR = ROOT / "results/randomization/in_range"
 
 
-def prepare_test(group):
-    settings = yaml.safe_load(CONFIG_PATH.read_text())
+def prepare_test(group, config_path=CONFIG_PATH):
+    settings = yaml.safe_load(config_path.read_text())
     pairs = []
     reference = None
     for seed in settings["training_seeds"]:
@@ -42,8 +42,8 @@ def prepare_test(group):
             if reference is not None and training != reference:
                 raise ValueError("标准车辆、奖励或SAC训练参数不一致，不能直接对照")
             reference = training
-        if saved["original_sac"]["scenario_name"] != "fixed_3m":
-            raise ValueError("Original SAC须为标准固定3 m/s模型")
+        if saved["original_sac"]["scenario_name"] != f"fixed_{settings['target_speed_m_s']:g}m":
+            raise ValueError("Original SAC的训练目标速度与测试配置不符")
         randomized = saved["randomized_sac"]
         if randomized["randomization_group"] != group:
             raise ValueError(f"随机化模型组别不符：{paths['randomized_sac']}")
@@ -121,14 +121,14 @@ def summarize(records, conditions):
     return summary
 
 
-def run_test(group):
-    settings, pairs = prepare_test(group)
-    output = RESULT_DIR / group
+def run_test(group, config_path=CONFIG_PATH, result_dir=RESULT_DIR):
+    settings, pairs = prepare_test(group, config_path)
+    output = result_dir / group
     if output.exists():
         raise FileExistsError(f"已有结果，不会覆盖：{output}")
     torch.set_num_threads(settings["cpu_threads"])
     output.mkdir(parents=True)
-    sources = [CONFIG_PATH, ROOT / f"src/randomization/test_{group}.py", ROOT / "src/randomization/test_common.py",
+    sources = [config_path, ROOT / f"src/randomization/test_{group}.py", ROOT / "src/randomization/test_common.py",
                ROOT / "src/mismatch/metrics.py", ROOT / "src/simple_vehicle/model.py", ROOT / "src/simple_vehicle/env.py",
                ROOT / "src/simple_vehicle/common_tools.py", ROOT / "src/simple_vehicle/comparison_tools.py"]
     records, pid_cache = [], {}

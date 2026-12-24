@@ -16,10 +16,12 @@ MODEL_DIR = ROOT / "models/sac/randomization"
 RESULT_DIR = ROOT / "results/randomization/train"
 
 
-def main():
+def main(plan_path=PLAN_PATH, model_dir=MODEL_DIR, result_dir=RESULT_DIR):
     # 1. 读取随机化范围，复用原来的车辆、奖励和SAC训练参数。
-    plan = yaml.safe_load(PLAN_PATH.read_text())
+    plan = yaml.safe_load(plan_path.read_text())
     _, original, base_config, original_path, reference_path = load_training_plan()
+    if "target_speed_m_s" in plan:
+        base_config["environment"].update(target_mode="fixed", target_speed_m_s=plan["target_speed_m_s"])
     budget = original["total_timesteps"]
     training = deepcopy(original["training"])
     torch.set_num_threads(training.pop("cpu_threads"))
@@ -30,15 +32,15 @@ def main():
             config = deepcopy(base_config)
             config["seed"] = seed
             name = f"SAC_{budget}_{seed}"
-            model_path = MODEL_DIR / group / (name+".zip")
-            output = RESULT_DIR / group / name
+            model_path = model_dir / group / (name+".zip")
+            output = result_dir / group / name
             if model_path.exists() or output.exists():
                 raise FileExistsError(f"已有模型或记录：{group}/{name}")
             output.mkdir(parents=True)
             model_path.parent.mkdir(parents=True, exist_ok=True)
 
             # 2. 记录实际配置、seed、版本和源码校验值。
-            sources = [PLAN_PATH, original_path, reference_path,
+            sources = [plan_path, original_path, reference_path,
                        ROOT / "src/randomization/train_sac.py", ROOT / "src/randomization/env.py",
                        ROOT / "src/mismatch/train_original_sac.py", ROOT / "configs/mismatch/train_original_sac.yaml",
                        ROOT / "src/simple_vehicle/env.py", ROOT / "src/simple_vehicle/model.py",
@@ -54,7 +56,7 @@ def main():
                     # 3. 创建环境和全新SAC，SB3自动调用reset开始每个回合。
                     env = RandomizedSpeedEnv(config, group, plan)
                     model = SAC(policy=original["policy"], env=env, seed=seed, verbose=1, **training)
-                    print(f"开始训练：{group}，seed={seed}，{budget}步。", flush=True)
+                    print(f"开始训练：{group}，seed={seed}，目标{config['environment']['target_speed_m_s']:g} m/s，{budget}步。", flush=True)
                     model.learn(total_timesteps=budget)
 
                     # 4. 保存模型及其配置，供后续独立测试使用。

@@ -141,3 +141,23 @@
 - 范围外牵引条件绘图：`bash scripts/randomization/plot_out_friction.sh`。
 - 范围外组合C4/C7测试：`bash scripts/randomization/test_out_full.sh`。
 - 范围外组合C4/C7绘图：`bash scripts/randomization/plot_out_full.sh`。
+- 固定10 m/s的Original SAC训练（seed 12、13、14）：`bash scripts/randomization/train_original_10m.sh`。
+- 固定10 m/s的四种随机化SAC训练（各seed 12、13、14）：`bash scripts/randomization/train_sac_10m.sh`。
+- 10 m/s范围内质量测试：`bash scripts/randomization/test_mass_10m.sh`。
+- 10 m/s范围内质量绘图：`bash scripts/randomization/plot_mass_10m.sh`。
+- 10 m/s范围内坡度测试：`bash scripts/randomization/test_slope_10m.sh`。
+- 10 m/s范围内坡度绘图：`bash scripts/randomization/plot_slope_10m.sh`。
+- 10 m/s范围内牵引条件测试：`bash scripts/randomization/test_friction_10m.sh`。
+- 10 m/s范围内牵引条件绘图：`bash scripts/randomization/plot_friction_10m.sh`。
+- 10 m/s范围内组合测试：`bash scripts/randomization/test_full_10m.sh`。
+- 10 m/s范围内组合绘图：`bash scripts/randomization/plot_full_10m.sh`。
+- 10 m/s标准测试（先完成范围内质量测试）：`bash scripts/randomization/test_standard_10m.sh`。
+- 10 m/s标准绘图：`bash scripts/randomization/plot_standard_10m.sh`。
+- 10 m/s范围外十组质量测试：`bash scripts/randomization/test_out_mass_10m.sh`。
+- 10 m/s范围外十组质量绘图：`bash scripts/randomization/plot_out_mass_10m.sh`。
+- 10 m/s范围外坡度测试：`bash scripts/randomization/test_out_slope_10m.sh`。
+- 10 m/s范围外坡度绘图：`bash scripts/randomization/plot_out_slope_10m.sh`。
+- 10 m/s范围外牵引条件测试：`bash scripts/randomization/test_out_friction_10m.sh`。
+- 10 m/s范围外牵引条件绘图：`bash scripts/randomization/plot_out_friction_10m.sh`。
+- 10 m/s范围外C4/C7测试：`bash scripts/randomization/test_out_full_10m.sh`。
+- 10 m/s范围外C4/C7绘图：`bash scripts/randomization/plot_out_full_10m.sh`。

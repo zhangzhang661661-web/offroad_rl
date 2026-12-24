@@ -20,9 +20,9 @@ def read_csv(path):
         return list(csv.DictReader(file))
 
 
-def main():
-    records = read_csv(OUTPUT / "seed_metrics.csv")
-    summary = read_csv(OUTPUT / "summary.csv")
+def main(output=OUTPUT):
+    records = read_csv(output / "seed_metrics.csv")
+    summary = read_csv(output / "summary.csv")
     seeds = sorted({int(r["training_seed"]) for r in records})
     final_errors = {}
     with tempfile.TemporaryDirectory(prefix="offroad-standard-plot-") as cache:
@@ -50,7 +50,7 @@ def main():
             plt.close(fig)
 
         for seed in seeds:
-            destination = OUTPUT / f"SAC_seed{seed}_test"
+            destination = output / f"SAC_seed{seed}_test"
             fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
             for name, label, color in CONTROLLERS:
                 rows = read_csv(destination / name / "timeseries.csv")
@@ -108,14 +108,14 @@ def main():
                 axes[1].set_xlabel("Controller")
                 finish(fig, axes, destination, filename, indicators=True)
 
-        plot_indicators(summary, OUTPUT, "Standard | SAC: mean; PID: one run")
+        plot_indicators(summary, output, "Standard | SAC: mean; PID: one run")
         for seed in seeds:
             table = [{"controller": r["controller"], **{"mean_"+key: r[key] for key in
                       ("speed_rmse_m_s", "settling_time_s", "mean_abs_action", "saturation_fraction")},
                       "mean_final_abs_speed_error_m_s": final_errors[(seed, r["controller"])]}
                      for r in records if int(r["training_seed"]) == seed]
-            plot_indicators(table, OUTPUT / f"SAC_seed{seed}_test", f"Standard | SAC training seed {seed}")
-    print(f"图片：{OUTPUT}及各seed目录下的curves.png、summary.png、commands.png（总体不额外画曲线）")
+            plot_indicators(table, output / f"SAC_seed{seed}_test", f"Standard | SAC training seed {seed}")
+    print(f"图片：{output}及各seed目录下的curves.png、summary.png、commands.png（总体不额外画曲线）")
 
 
 if __name__ == "__main__":

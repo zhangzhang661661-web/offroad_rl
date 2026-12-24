@@ -30,8 +30,8 @@ def read_rows(path):
     return rows
 
 
-def prepare_test():
-    settings = yaml.safe_load(CONFIG_PATH.read_text())
+def prepare_test(config_path=CONFIG_PATH):
+    settings = yaml.safe_load(config_path.read_text())
     reference_dir = ROOT / settings["reference_results"]
     reference_log = reference_dir / "run.log"
     reference = json.JSONDecoder().raw_decode(reference_log.read_text())[0]
@@ -91,18 +91,18 @@ def prepare_test():
     return settings, config, jobs, reference_log
 
 
-def main():
-    settings, config, jobs, reference_log = prepare_test()
-    if OUTPUT.exists():
-        raise FileExistsError(f"已有结果，不会覆盖：{OUTPUT}")
+def main(config_path=CONFIG_PATH, output=OUTPUT):
+    settings, config, jobs, reference_log = prepare_test(config_path)
+    if output.exists():
+        raise FileExistsError(f"已有结果，不会覆盖：{output}")
     torch.set_num_threads(settings["cpu_threads"])
-    OUTPUT.mkdir(parents=True)
+    output.mkdir(parents=True)
     records = []
-    sources = [CONFIG_PATH, reference_log, ROOT / "src/randomization/test_standard.py",
+    sources = [config_path, reference_log, ROOT / "src/randomization/test_standard.py",
                ROOT / "src/randomization/test_common.py", ROOT / "src/mismatch/metrics.py",
                ROOT / "src/simple_vehicle/model.py", ROOT / "src/simple_vehicle/env.py",
                ROOT / "src/simple_vehicle/common_tools.py", ROOT / "src/simple_vehicle/comparison_tools.py"]
-    with (OUTPUT / "run.log").open("w") as log:
+    with (output / "run.log").open("w") as log:
         write_log(log, {
             "settings": settings, "experiment_config": config,
             "policy": "冻结、确定性预测；仅补测Slope/Friction/Full，每组各3个模型；各轨迹独立重置",
@@ -123,7 +123,7 @@ def main():
                     policy = SAC.load(job["models"][name], device="cpu")
                     rows, _ = run_trial("sac", config, policy)
                 metrics = calculate_metrics(rows, settings)
-                folder = OUTPUT / f"SAC_seed{seed}_test" / name
+                folder = output / f"SAC_seed{seed}_test" / name
                 folder.mkdir(parents=True)
                 if name in job["reused"]:
                     shutil.copyfile(job["reused"][name], folder / "timeseries.csv")
@@ -137,7 +137,7 @@ def main():
                 print(message, flush=True)
                 log.write(message+"\n")
                 log.flush()
-        write_metrics_csv(OUTPUT / "seed_metrics.csv", records)
+        write_metrics_csv(output / "seed_metrics.csv", records)
         summary = []
         for name in dict.fromkeys(r["controller"] for r in records):
             selected = [r for r in records if r["controller"] == name]
@@ -151,8 +151,8 @@ def main():
                 row["mean_"+key] = statistics.mean(values) if valid else None
                 row["std_"+key] = statistics.stdev(values) if valid and len(values) > 1 else None
             summary.append(row)
-        write_metrics_csv(OUTPUT / "summary.csv", summary)
-    print(f"结果：{OUTPUT}", flush=True)
+        write_metrics_csv(output / "summary.csv", summary)
+    print(f"结果：{output}", flush=True)
 
 
 if __name__ == "__main__":

@@ -15,8 +15,8 @@ def read_csv(path):
         return list(csv.DictReader(file))
 
 
-def plot_test(group):
-    output = RESULT_DIR / group
+def plot_test(group, result_dir=RESULT_DIR):
+    output = result_dir / group
     summary = read_csv(output / "summary.csv")
     records = read_csv(output / "seed_metrics.csv")
     seeds = sorted({int(r["training_seed"]) for r in records})

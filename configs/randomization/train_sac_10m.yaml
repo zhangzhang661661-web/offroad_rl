@@ -1,0 +1,10 @@
+# 四种随机化SAC各训练三个seed；目标全程10 m/s。
+# 车辆、奖励、网络及50000步预算复用原Original SAC配置。
+groups: [mass, slope, friction, full]
+seeds: [12, 13, 14]
+target_speed_m_s: 10.0
+
+# 与原3 m/s随机化训练使用相同范围，每回合开始时抽样一次。
+mass_ratio_range: [0.8, 1.2]
+slope_deg_range: [0.0, 8.0]
+traction_coefficient_range: [0.2, 0.8]

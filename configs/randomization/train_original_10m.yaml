@@ -1,0 +1,7 @@
+# 三个独立seed，各自从头训练固定10 m/s的Original SAC，不启用参数随机化。
+seeds: [12, 13, 14]
+target_speed_m_s: 10.0
+
+# 其余车辆、奖励与训练设置复用原Original SAC：
+# configs/mismatch/original_sac.yaml及其参考ZIP中的配置。
+# 初速度0 m/s，每回合20 s，每个模型50000步。

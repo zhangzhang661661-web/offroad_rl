@@ -1,0 +1,38 @@
+original_model_dir: models/sac/randomization/10m/original
+randomized_model_dir: models/sac/randomization/10m
+training_seeds: [12, 13, 14]
+training_steps: 50000
+test_seed: 100
+initial_speed_m_s: 0.0
+target_speed_m_s: 10.0
+duration_s: 20.0
+settling_tolerance_percent: 5.0
+cpu_threads: 1
+
+# 与标准、范围内测试使用相同的PID和控制约束。
+pid: {kp: 1.3, ki: 0.1, kd: 0.1}
+
+# 前三组每次只改变一个因素；Full组比较已有的C4、C7组合。
+conditions:
+  mass:
+    - {case: mass_0.70, mass_ratio: 0.70, slope_deg: 0.0, traction_coefficient: 0.8}
+    - {case: mass_0.60, mass_ratio: 0.60, slope_deg: 0.0, traction_coefficient: 0.8}
+    - {case: mass_0.50, mass_ratio: 0.50, slope_deg: 0.0, traction_coefficient: 0.8}
+    - {case: mass_0.40, mass_ratio: 0.40, slope_deg: 0.0, traction_coefficient: 0.8}
+    - {case: mass_0.30, mass_ratio: 0.30, slope_deg: 0.0, traction_coefficient: 0.8}
+    - {case: mass_1.30, mass_ratio: 1.30, slope_deg: 0.0, traction_coefficient: 0.8}
+    - {case: mass_1.40, mass_ratio: 1.40, slope_deg: 0.0, traction_coefficient: 0.8}
+    - {case: mass_1.50, mass_ratio: 1.50, slope_deg: 0.0, traction_coefficient: 0.8}
+    - {case: mass_1.60, mass_ratio: 1.60, slope_deg: 0.0, traction_coefficient: 0.8}
+    - {case: mass_1.70, mass_ratio: 1.70, slope_deg: 0.0, traction_coefficient: 0.8}
+  slope:
+    - {case: slope_9deg, mass_ratio: 1.0, slope_deg: 9.0, traction_coefficient: 0.8}
+    - {case: slope_10deg, mass_ratio: 1.0, slope_deg: 10.0, traction_coefficient: 0.8}
+  friction:
+    - {case: traction_0.1, mass_ratio: 1.0, slope_deg: 0.0, traction_coefficient: 0.1}
+    - {case: traction_0.9, mass_ratio: 1.0, slope_deg: 0.0, traction_coefficient: 0.9}
+  full:
+    # C4受牵引上限限制：由静止出发20 s内理论最高约4.57 m/s，无法达到10 m/s。
+    # 保留同一工况用于能力边界对照，不能将其未稳定直接归因于策略。
+    - {case: C4, mass_ratio: 1.3, slope_deg: 10.0, traction_coefficient: 0.2}
+    - {case: C7, mass_ratio: 1.3, slope_deg: 10.0, traction_coefficient: 0.8}
