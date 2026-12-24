@@ -24,6 +24,7 @@ def main():
     records = read_csv(OUTPUT / "seed_metrics.csv")
     summary = read_csv(OUTPUT / "summary.csv")
     seeds = sorted({int(r["training_seed"]) for r in records})
+    final_errors = {}
     with tempfile.TemporaryDirectory(prefix="offroad-standard-plot-") as cache:
         os.environ["MPLCONFIGDIR"] = cache
         import matplotlib
@@ -41,6 +42,8 @@ def main():
                         upper = max(.01, math.ceil(upper*100)/100)
                     else:
                         upper = max(upper, .1)
+                    if filename == "summary.png" and index == 1:
+                        upper *= 1.2
                     ax.set_ylim(min(lower, -.08*upper), upper)
             fig.tight_layout()
             fig.savefig(destination / filename, dpi=150)
@@ -51,6 +54,8 @@ def main():
             fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
             for name, label, color in CONTROLLERS:
                 rows = read_csv(destination / name / "timeseries.csv")
+                final_errors[(seed, name)] = abs(
+                    float(rows[-1]["speed_m_s"])-float(rows[-1]["target_speed_m_s"]))
                 times = [float(r["time_s"]) for r in rows]
                 commands = [float(r["command_time_s"]) for r in rows]+[times[-1]]
                 if name == "original_sac":
@@ -67,13 +72,20 @@ def main():
             axes[1].set_xlabel("Time (s)")
             finish(fig, axes, destination, "curves.png")
 
+        for record in summary:
+            name = record["controller"]
+            selected = seeds[:1] if name == "pid" else seeds
+            # 每个模型先取终点误差绝对值，再跨训练seed求均值。
+            record["mean_final_abs_speed_error_m_s"] = sum(
+                final_errors[(seed, name)] for seed in selected)/len(selected)
+
         labels = [label.replace("-Random SAC", "-Random\nSAC").replace("Original SAC", "Original\nSAC")
                   for _, label, _ in CONTROLLERS]
         x = list(range(len(labels)))
 
         def plot_indicators(table, destination, title):
             indexed = {r["controller"]: r for r in table}
-            fields = [("speed_rmse_m_s", "Speed RMSE (m/s)", "Speed RMSE", 1),
+            fields = [("speed_rmse_m_s", "Speed error (m/s)", "Speed RMSE", 1),
                       ("settling_time_s", "Settling time within +/-5% (s)", "Settling time", 1),
                       ("mean_abs_action", "Mean absolute action", "Mean absolute action", 1),
                       ("saturation_fraction", "Actuator saturation (%)", "Actuator saturation", 100)]
@@ -83,6 +95,11 @@ def main():
                     values = [indexed[name]["mean_"+key] for name, _, _ in CONTROLLERS]
                     means = [float(v)*scale if v not in (None, "") else math.nan for v in values]
                     ax.plot(x, means, marker="o", color="tab:blue", label=label)
+                    if key == "speed_rmse_m_s":
+                        errors = [float(indexed[name]["mean_final_abs_speed_error_m_s"])
+                                  for name, _, _ in CONTROLLERS]
+                        ax.plot(x, errors, marker="o", linestyle="--", color="tab:orange",
+                                label="Final absolute speed error")
                     ax.set_ylabel(ylabel)
                     if key == "settling_time_s" and any(v in (None, "") for v in values):
                         ax.text(.02, .97, "Gaps: not all runs settled", transform=ax.transAxes, va="top", fontsize=9)
@@ -94,7 +111,8 @@ def main():
         plot_indicators(summary, OUTPUT, "Standard | SAC: mean; PID: one run")
         for seed in seeds:
             table = [{"controller": r["controller"], **{"mean_"+key: r[key] for key in
-                      ("speed_rmse_m_s", "settling_time_s", "mean_abs_action", "saturation_fraction")}}
+                      ("speed_rmse_m_s", "settling_time_s", "mean_abs_action", "saturation_fraction")},
+                      "mean_final_abs_speed_error_m_s": final_errors[(seed, r["controller"])]}
                      for r in records if int(r["training_seed"]) == seed]
             plot_indicators(table, OUTPUT / f"SAC_seed{seed}_test", f"Standard | SAC training seed {seed}")
     print(f"图片：{OUTPUT}及各seed目录下的curves.png、summary.png、commands.png（总体不额外画曲线）")

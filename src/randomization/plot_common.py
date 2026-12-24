@@ -24,6 +24,8 @@ def plot_test(group):
     controllers = [("original_sac", "Original SAC", "tab:blue"),
                    ("randomized_sac", GROUP_NAMES[group]+"-Random SAC", "tab:orange"),
                    ("pid", "PID", "tab:green")]
+    final_errors = {}
+    traction_fractions = {}
     with tempfile.TemporaryDirectory(prefix="offroad-inrange-plot-") as cache:
         os.environ["MPLCONFIGDIR"] = cache
         import matplotlib
@@ -37,6 +39,11 @@ def plot_test(group):
                 fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
                 for name, label, color in controllers:
                     rows = read_csv(folder / name / "timeseries.csv")
+                    final_errors[(seed, case["case"], name)] = abs(
+                        float(rows[-1]["speed_m_s"])-float(rows[-1]["target_speed_m_s"]))
+                    if group == "friction":
+                        traction_fractions[(seed, case["case"], name)] = sum(
+                            float(r["traction_limited_fraction"]) for r in rows)/len(rows)
                     times = [float(r["time_s"]) for r in rows]
                     commands = [float(r["command_time_s"]) for r in rows]+[times[-1]]
                     if name == "original_sac":
@@ -59,7 +66,15 @@ def plot_test(group):
                 plt.close(fig)
 
         # 汇总图采用SAC三个训练seed的均值；PID为单次结果。
-        lookup = {(r["case"], r["controller"]): r for r in summary}
+        lookup = {(r["case"], r["controller"]): dict(r) for r in summary}
+        for (case, name), record in lookup.items():
+            selected = seeds[:1] if name == "pid" else seeds
+            # 先对每个模型的终点误差取绝对值，再求均值，避免正负误差抵消。
+            record["mean_final_abs_speed_error_m_s"] = sum(
+                final_errors[(seed, case, name)] for seed in selected)/len(selected)
+            if group == "friction":
+                record["mean_traction_limited_fraction"] = sum(
+                    traction_fractions[(seed, case, name)] for seed in selected)/len(selected)
         x = list(range(len(cases)))
         key, xlabel = {"mass": ("mass_ratio", "Total mass ratio m/m0"),
                        "slope": ("slope_deg", "Slope (deg)"),
@@ -69,19 +84,26 @@ def plot_test(group):
                   f"m/m0={float(c['mass_ratio']):g}\n{float(c['slope_deg']):g} deg, traction={float(c['traction_coefficient']):g}"
                   for c in cases]
 
-        def draw(ax, metric, table, scale=1):
+        def draw(ax, metric, table, scale=1, linestyle="-", suffix=""):
             for name, label, color in controllers:
                 rows = [table[(c["case"], name)] for c in cases]
-                means = [float(r["mean_"+metric])*scale if r["mean_"+metric] else math.nan for r in rows]
-                ax.plot(x, means, marker="o", linestyle="-", color=color, label=label)
+                means = [float(r["mean_"+metric])*scale if r["mean_"+metric] not in (None, "") else math.nan
+                         for r in rows]
+                ax.plot(x, means, marker="o", linestyle=linestyle, color=color, label=label+suffix)
 
         def finish(fig, axes, filename, destination):
-            for ax in axes:
+            for index, ax in enumerate(axes):
                 ax.grid(True, alpha=.3)
-                ax.legend(loc="best", fontsize=10)
+                two_columns = ((filename == "summary.png" and index == 0) or
+                               (filename == "commands.png" and group == "friction" and index == 1))
+                ax.legend(loc="best", fontsize=9, ncol=2 if two_columns else 1)
                 lower, upper = ax.get_ylim()
                 # 零值曲线不贴住横轴。
                 upper = max(upper, 0.1)
+                if filename == "summary.png" and index == 1:
+                    upper *= 1.2  # 稳定时间曲线上方留白，避免贴住上边框。
+                if filename == "commands.png" and group == "friction" and index == 1:
+                    upper *= 1.2
                 ax.set_ylim(min(lower, -0.08*upper), upper)
             axes[1].set_xticks(x, labels)
             axes[1].set_xlabel(xlabel)
@@ -92,23 +114,28 @@ def plot_test(group):
         def plot_summaries(table, destination, seed=None):
             caption = GROUP_NAMES[group]+f" | SAC training seed {seed}"
             fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
-            draw(axes[0], "speed_rmse_m_s", table)
+            draw(axes[0], "speed_rmse_m_s", table, suffix=" RMSE")
+            draw(axes[0], "final_abs_speed_error_m_s", table, linestyle="--", suffix=" final error")
             draw(axes[1], "settling_time_s", table)
             axes[0].set_title(caption if seed is not None else
                               GROUP_NAMES[group]+" | SAC: mean; PID: one run")
-            axes[0].set_ylabel("Speed RMSE (m/s)")
+            axes[0].set_ylabel("Speed error (m/s)")
             axes[1].set_ylabel("Settling time within +/-5% (s)")
             if any(not r["mean_settling_time_s"] for r in table.values()):
-                axes[1].text(.02, .97, "Gaps: not all runs settled", transform=axes[1].transAxes,
-                             va="top", fontsize=9)
+                axes[1].text(.5, .02, "Gaps: not all runs settled", transform=axes[1].transAxes,
+                             ha="center", va="bottom", fontsize=9)
             finish(fig, axes, "summary.png", destination)
 
             fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
             draw(axes[0], "mean_abs_action", table)
-            draw(axes[1], "saturation_fraction", table, scale=100)
+            draw(axes[1], "saturation_fraction", table, scale=100,
+                 suffix=" saturation" if group == "friction" else "")
+            if group == "friction":
+                draw(axes[1], "traction_limited_fraction", table, scale=100,
+                     linestyle="--", suffix=" traction limited")
             axes[0].set_title(caption if seed is not None else GROUP_NAMES[group]+" | Command comparison")
             axes[0].set_ylabel("Mean absolute action (dimensionless)")
-            axes[1].set_ylabel("Actuator saturation (%)")
+            axes[1].set_ylabel("Time fraction (%)" if group == "friction" else "Actuator saturation (%)")
             finish(fig, axes, "commands.png", destination)
 
         plot_summaries(lookup, output)
@@ -119,5 +146,9 @@ def plot_test(group):
                   ("speed_rmse_m_s", "settling_time_s", "mean_abs_action", "saturation_fraction")}
                 for r in records if int(r["training_seed"]) == seed
             }
+            for (case, name), record in seed_lookup.items():
+                record["mean_final_abs_speed_error_m_s"] = final_errors[(seed, case, name)]
+                if group == "friction":
+                    record["mean_traction_limited_fraction"] = traction_fractions[(seed, case, name)]
             plot_summaries(seed_lookup, output / f"SAC_seed{seed}_test", seed)
     print(f"图片：{output}及各SAC_seed编号_test下的summary.png、commands.png；各工况curves.png")
