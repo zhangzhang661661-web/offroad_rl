@@ -1,0 +1,9 @@
+# 四组各训练三个seed；Original SAC沿用上一阶段的固定参数模型。
+# 网络、奖励和50000步预算复用原训练设置。
+groups: [mass, slope, friction, full]
+seeds: [12, 13, 14]
+
+# 每回合均匀抽样一次，回合内固定；未随机化的项保持标准值。
+mass_ratio_range: [0.8, 1.2]
+slope_deg_range: [0.0, 8.0]
+traction_coefficient_range: [0.2, 0.8]

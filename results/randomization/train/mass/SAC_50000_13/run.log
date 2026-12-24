@@ -1,0 +1,225 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "git_commit": "ea4d53c9daf0977b6079d7b5ade1b45b81811587",
+  "sha256": {
+    "configs/randomization/train_sac.yaml": "93bf1e2788b97b58786d7a20333e845343bae961ca9aca6621e14569faea5b0f",
+    "configs/mismatch/original_sac.yaml": "21f01fcf867dcea08a48e186229508e862d91375da7c4f67e7c60fadfb452ea7",
+    "models/sac/fixed_3m/SAC_50000_11.zip": "b7b22cca471ea17eac06277ff66ea456971be4e4b5094dbcf603ccf9da66f3ce",
+    "src/randomization/train_sac.py": "9d89b9eba15675b3935114548946abeab882fa34ac05d121e2e275a551cba42f",
+    "src/randomization/env.py": "d595dbcc32de85b576f3ec956c4bd1a4c2f09ce26bf28baac89191c3e8ab48ab",
+    "src/mismatch/train_original_sac.py": "572dec28be734e226c7ff413c421a879e622d6519633dd4a726f50e1e385176c",
+    "configs/mismatch/train_original_sac.yaml": "0164b8d296536fe5bbaa4190c46afc952dc080f11b1ca76c844bfa23994242be",
+    "src/simple_vehicle/env.py": "f254a4c94b9ccf39d6c41d69b0a544b201c88a196c3677a38e208b7b2af4e8af",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/comparison_tools.py": "4fca6a21bfcf28c6819b9f1641a7e03f5dd36d7ad4ddd88ef47cd5ee516e3a3b"
+  },
+  "group": "mass",
+  "seed": 13,
+  "total_timesteps": 50000,
+  "randomization": {
+    "groups": [
+      "mass",
+      "slope",
+      "friction",
+      "full"
+    ],
+    "seeds": [
+      12,
+      13,
+      14
+    ],
+    "mass_ratio_range": [
+      0.8,
+      1.2
+    ],
+    "slope_deg_range": [
+      0.0,
+      8.0
+    ],
+    "traction_coefficient_range": [
+      0.2,
+      0.8
+    ]
+  },
+  "standard_config": {
+    "vehicle": {
+      "chassis_mass_kg": 20.0,
+      "wheel_mass_kg": 1.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.01125,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 0.0,
+      "traction_coefficient": 0.8,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02
+    },
+    "seed": 13,
+    "environment": {
+      "target_speed_m_s": 3.0,
+      "initial_speed_m_s": 0.0,
+      "duration_s": 20.0,
+      "reward_weights": {
+        "speed_error": 0.5,
+        "action": 0.01,
+        "action_change": 0.5
+      },
+      "target_mode": "fixed"
+    },
+    "baselines": {
+      "pi": {
+        "kp": 1.3,
+        "ki": 0.3,
+        "kd": 0.0
+      },
+      "pid": {
+        "kp": 1.3,
+        "ki": 0.3,
+        "kd": 0.1
+      },
+      "steady_window_s": 4.0,
+      "success_window_s": 2.0,
+      "relative_error_bands_percent": [
+        2.0,
+        5.0
+      ]
+    },
+    "interface_check": {
+      "segment_s": 1.0,
+      "actions": [
+        0.2,
+        0.0,
+        -0.2,
+        0.0
+      ]
+    },
+    "validation_cases": [
+      {
+        "name": "rest",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0
+      },
+      {
+        "name": "coast",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0
+      },
+      {
+        "name": "drive",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2
+      },
+      {
+        "name": "brake",
+        "duration_s": 4.0,
+        "initial_speed_m_s": 3.0,
+        "action": -0.2
+      },
+      {
+        "name": "heavy",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2,
+        "changes": {
+          "chassis_mass_kg": 26.0
+        }
+      },
+      {
+        "name": "uphill",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0,
+        "changes": {
+          "slope_deg": 5.0
+        }
+      },
+      {
+        "name": "high_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6
+      },
+      {
+        "name": "low_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6,
+        "changes": {
+          "traction_coefficient": 0.2
+        }
+      },
+      {
+        "name": "rolling_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "rolling_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "air_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      },
+      {
+        "name": "air_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      }
+    ]
+  },
+  "sac_training": {
+    "device": "cpu",
+    "cpu_threads": 1,
+    "learning_rate": 0.0003,
+    "buffer_size": 50000,
+    "learning_starts": 1000,
+    "batch_size": 256,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "train_freq": 1,
+    "gradient_steps": 1,
+    "ent_coef": "auto",
+    "net_arch": [
+      64,
+      64
+    ]
+  },
+  "initialization": "从头训练，仅复用参考模型配置，不加载权重",
+  "parameter_record": "每个完整回合一行，不包含最后一次自动reset的未训练回合"
+}
+完成50000步；模型：/home/allin/Projects/offroad_rl/models/sac/randomization/mass/SAC_50000_13.zip

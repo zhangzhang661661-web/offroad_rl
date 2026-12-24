@@ -119,3 +119,7 @@
 - C4同工况PI/PID测试：`bash scripts/mismatch/test_c4_baselines.sh`。
 - C4同工况PI/PID绘图：`bash scripts/mismatch/plot_c4_baselines.sh`。
 - C4两种SAC与PI/PID汇总绘图：`bash scripts/mismatch/plot_c4_summary.sh`。
+
+## 9. 动力学随机化训练
+
+- 四组随机化SAC训练（每组seed 12、13、14）：`bash scripts/randomization/train_sac.sh`。
