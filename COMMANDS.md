@@ -131,3 +131,5 @@
 - 范围内牵引条件绘图：`bash scripts/randomization/plot_friction.sh`。
 - 范围内组合测试：`bash scripts/randomization/test_full.sh`。
 - 范围内组合绘图：`bash scripts/randomization/plot_full.sh`。
+- 标准工况测试（复用已有数据，补测其余三类SAC）：`bash scripts/randomization/test_standard.sh`。
+- 标准工况绘图：`bash scripts/randomization/plot_standard.sh`。

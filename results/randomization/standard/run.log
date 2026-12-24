@@ -1,0 +1,338 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "git_commit": "6782af73fca7621aac75875484ab65c8241057e5",
+  "sha256": {
+    "configs/randomization/test_standard.yaml": "5693c76f41c344ba8e4da1ae6a3f5481020c0f6c991fcf56234b9b251f99bcb7",
+    "results/randomization/in_range/mass/run.log": "13d9674d8615ee4139adf0c3a4c0617a5325878bf2229b66ffffdf412180b1c0",
+    "src/randomization/test_standard.py": "a8f83c71fcc4a17ecdcd53b889ec1d4f03f2658df7a682f7d6a789d5ce39cd29",
+    "src/randomization/test_common.py": "fdcd64a0c074edac75f6ecfa125b2a6d2f99f109255a37716418f4a958eb61a6",
+    "src/mismatch/metrics.py": "d84e81e1a554c5cb963015d01ddbaab49afbbcf681058be14d44641f2c1ad26d",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/env.py": "f254a4c94b9ccf39d6c41d69b0a544b201c88a196c3677a38e208b7b2af4e8af",
+    "src/simple_vehicle/common_tools.py": "f51a1af501605e52f67d41b4f43153be9f229be986501fcb1ea2d7d1c1e137e0",
+    "src/simple_vehicle/comparison_tools.py": "4fca6a21bfcf28c6819b9f1641a7e03f5dd36d7ad4ddd88ef47cd5ee516e3a3b"
+  },
+  "settings": {
+    "reference_results": "results/randomization/in_range/mass",
+    "reference_case": "mass_1.00",
+    "randomized_model_dir": "models/sac/randomization",
+    "training_seeds": [
+      12,
+      13,
+      14
+    ],
+    "training_steps": 50000,
+    "test_seed": 100,
+    "initial_speed_m_s": 0.0,
+    "target_speed_m_s": 3.0,
+    "duration_s": 20.0,
+    "settling_tolerance_percent": 5.0,
+    "cpu_threads": 1,
+    "pid": {
+      "kp": 1.3,
+      "ki": 0.1,
+      "kd": 0.1
+    }
+  },
+  "experiment_config": {
+    "vehicle": {
+      "chassis_mass_kg": 20.0,
+      "wheel_mass_kg": 1.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.01125,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 0.0,
+      "traction_coefficient": 0.8,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02
+    },
+    "seed": 100,
+    "environment": {
+      "target_speed_m_s": 3.0,
+      "initial_speed_m_s": 0.0,
+      "duration_s": 20.0,
+      "reward_weights": {
+        "speed_error": 0.5,
+        "action": 0.01,
+        "action_change": 0.5
+      },
+      "target_mode": "fixed"
+    },
+    "baselines": {
+      "pi": {
+        "kp": 1.3,
+        "ki": 0.3,
+        "kd": 0.0
+      },
+      "pid": {
+        "kp": 1.3,
+        "ki": 0.1,
+        "kd": 0.1
+      },
+      "steady_window_s": 4.0,
+      "success_window_s": 2.0,
+      "relative_error_bands_percent": [
+        2.0,
+        5.0
+      ]
+    },
+    "interface_check": {
+      "segment_s": 1.0,
+      "actions": [
+        0.2,
+        0.0,
+        -0.2,
+        0.0
+      ]
+    },
+    "validation_cases": [
+      {
+        "name": "rest",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0
+      },
+      {
+        "name": "coast",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0
+      },
+      {
+        "name": "drive",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2
+      },
+      {
+        "name": "brake",
+        "duration_s": 4.0,
+        "initial_speed_m_s": 3.0,
+        "action": -0.2
+      },
+      {
+        "name": "heavy",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2,
+        "changes": {
+          "chassis_mass_kg": 26.0
+        }
+      },
+      {
+        "name": "uphill",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0,
+        "changes": {
+          "slope_deg": 5.0
+        }
+      },
+      {
+        "name": "high_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6
+      },
+      {
+        "name": "low_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6,
+        "changes": {
+          "traction_coefficient": 0.2
+        }
+      },
+      {
+        "name": "rolling_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "rolling_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "air_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      },
+      {
+        "name": "air_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      }
+    ]
+  },
+  "policy": "冻结、确定性预测；仅补测Slope/Friction/Full，每组各3个模型；各轨迹独立重置",
+  "reused": "Original、Mass-Random及PID复制已有标准条件CSV，不重新运行；PID按一个独立样本汇总",
+  "evaluation": "与范围内测试相同四项指标；未稳定留空，不以0替代",
+  "jobs": [
+    {
+      "training_seed": 12,
+      "models": {
+        "original_sac": {
+          "path": "models/sac/mismatch/original/SAC_50000_12.zip",
+          "sha256": "694980fcaea2388143f422b325c0fa50fa4c17ef7977b55f3cd50177f9efe03f"
+        },
+        "mass_random_sac": {
+          "path": "models/sac/randomization/mass/SAC_50000_12.zip",
+          "sha256": "1f265586be05d62f491d1827db668fb433a8ab4ba7a440d0b5e62607949aed9d"
+        },
+        "slope_random_sac": {
+          "path": "models/sac/randomization/slope/SAC_50000_12.zip",
+          "sha256": "89e845aa89836cdb9919b441fd57375dbf413d84bf015a91de781759454a9abb"
+        },
+        "friction_random_sac": {
+          "path": "models/sac/randomization/friction/SAC_50000_12.zip",
+          "sha256": "8afc027a64817c77bd1c6280481aa16e6057cafc0f5f0bffd34a0ae84b56dbb4"
+        },
+        "full_random_sac": {
+          "path": "models/sac/randomization/full/SAC_50000_12.zip",
+          "sha256": "39b9f76582dab5fe73c2ec88175d17f15f591886e0322069aa459fc4d4197f1c"
+        }
+      },
+      "source_csv": {
+        "original_sac": {
+          "path": "results/randomization/in_range/mass/SAC_seed12_test/mass_1.00/original_sac/timeseries.csv",
+          "sha256": "c79648cdaa3681931720146d41d9e243aa73b7a17407ae1e3404d82256fa2726"
+        },
+        "mass_random_sac": {
+          "path": "results/randomization/in_range/mass/SAC_seed12_test/mass_1.00/randomized_sac/timeseries.csv",
+          "sha256": "dc868774823182e67974084173ed43d5747a366294ab3e36f5e9034ff774b63a"
+        },
+        "pid": {
+          "path": "results/randomization/in_range/mass/SAC_seed12_test/mass_1.00/pid/timeseries.csv",
+          "sha256": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5"
+        }
+      }
+    },
+    {
+      "training_seed": 13,
+      "models": {
+        "original_sac": {
+          "path": "models/sac/mismatch/original/SAC_50000_13.zip",
+          "sha256": "592c74175eda79da464f52f553d8c7c0162bc324d34230d4afd9de622aa448de"
+        },
+        "mass_random_sac": {
+          "path": "models/sac/randomization/mass/SAC_50000_13.zip",
+          "sha256": "589b42d8009b2cfc3a7b721f990263dcd2c4fb091d0dfa0b8d386591c882e571"
+        },
+        "slope_random_sac": {
+          "path": "models/sac/randomization/slope/SAC_50000_13.zip",
+          "sha256": "50cf3c5025650b7d517668cf54cb057d6cce66d49ef5870594ddf94d0d0b2100"
+        },
+        "friction_random_sac": {
+          "path": "models/sac/randomization/friction/SAC_50000_13.zip",
+          "sha256": "bf3b4e552d9aa09d4f7ac91119116206cd197f02a139c4219e3dd1721fa638d7"
+        },
+        "full_random_sac": {
+          "path": "models/sac/randomization/full/SAC_50000_13.zip",
+          "sha256": "45cc6270778cf996bf255df35578ddd4e6cc39da8ac25884a3b93884fd78040c"
+        }
+      },
+      "source_csv": {
+        "original_sac": {
+          "path": "results/randomization/in_range/mass/SAC_seed13_test/mass_1.00/original_sac/timeseries.csv",
+          "sha256": "b12cbfb29cb65932d4be682a69708438dda2e1eb18fec68bb27251ee224f2949"
+        },
+        "mass_random_sac": {
+          "path": "results/randomization/in_range/mass/SAC_seed13_test/mass_1.00/randomized_sac/timeseries.csv",
+          "sha256": "00b9b9dfa39e81df914726dac7f268add8ed5f24908f0d0c846660295f4a26a5"
+        },
+        "pid": {
+          "path": "results/randomization/in_range/mass/SAC_seed13_test/mass_1.00/pid/timeseries.csv",
+          "sha256": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5"
+        }
+      }
+    },
+    {
+      "training_seed": 14,
+      "models": {
+        "original_sac": {
+          "path": "models/sac/mismatch/original/SAC_50000_14.zip",
+          "sha256": "007d45e662a901d580d4ea6d73bef1b9f593b9e4fcc232e375080bb4a4459d81"
+        },
+        "mass_random_sac": {
+          "path": "models/sac/randomization/mass/SAC_50000_14.zip",
+          "sha256": "c902fbd01bf046947957d9f5298442dda3b6307a361671bded42e3daf488ec69"
+        },
+        "slope_random_sac": {
+          "path": "models/sac/randomization/slope/SAC_50000_14.zip",
+          "sha256": "1a96545162341a3f60d9417ca130c2920ee441d2bf8a12edf07ceb76600286ae"
+        },
+        "friction_random_sac": {
+          "path": "models/sac/randomization/friction/SAC_50000_14.zip",
+          "sha256": "d905e7b5eff68c86d26b42a206b12e61df53e2578e6913670ef6db58d9cdc2c6"
+        },
+        "full_random_sac": {
+          "path": "models/sac/randomization/full/SAC_50000_14.zip",
+          "sha256": "71256a103716b16249ba17cdd2bf3aa65595c1b3586b7af821fc3ecc6ce57751"
+        }
+      },
+      "source_csv": {
+        "original_sac": {
+          "path": "results/randomization/in_range/mass/SAC_seed14_test/mass_1.00/original_sac/timeseries.csv",
+          "sha256": "590b6efc2d4edb252737a90a4e220f1ea0b273b33fe7564307e946e0895c22cb"
+        },
+        "mass_random_sac": {
+          "path": "results/randomization/in_range/mass/SAC_seed14_test/mass_1.00/randomized_sac/timeseries.csv",
+          "sha256": "1003a8bb220e3d9a9f24328162afb66f0519e33b521625ac50f30dc32e00a31e"
+        },
+        "pid": {
+          "path": "results/randomization/in_range/mass/SAC_seed14_test/mass_1.00/pid/timeseries.csv",
+          "sha256": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5"
+        }
+      }
+    }
+  ]
+}
+seed=12，original_sac：RMSE=0.2912 m/s，稳定时间=0.60 s
+seed=12，mass_random_sac：RMSE=0.2896 m/s，稳定时间=0.58 s
+seed=12，slope_random_sac：RMSE=0.2949 m/s，稳定时间=0.60 s
+seed=12，friction_random_sac：RMSE=0.2936 m/s，稳定时间=0.62 s
+seed=12，full_random_sac：RMSE=0.2943 m/s，稳定时间=0.62 s
+seed=12，pid：RMSE=0.4222 m/s，稳定时间=1.96 s
+seed=13，original_sac：RMSE=0.2911 m/s，稳定时间=0.58 s
+seed=13，mass_random_sac：RMSE=0.2898 m/s，稳定时间=0.58 s
+seed=13，slope_random_sac：RMSE=0.2955 m/s，稳定时间=0.58 s
+seed=13，friction_random_sac：RMSE=0.3144 m/s，稳定时间=0.58 s
+seed=13，full_random_sac：RMSE=0.2916 m/s，稳定时间=0.58 s
+seed=13，pid：RMSE=0.4222 m/s，稳定时间=1.96 s
+seed=14，original_sac：RMSE=0.2922 m/s，稳定时间=0.58 s
+seed=14，mass_random_sac：RMSE=0.2897 m/s，稳定时间=0.58 s
+seed=14，slope_random_sac：RMSE=0.2960 m/s，稳定时间=0.58 s
+seed=14，friction_random_sac：RMSE=0.2935 m/s，稳定时间=0.58 s
+seed=14，full_random_sac：RMSE=0.3012 m/s，稳定时间=0.58 s
+seed=14，pid：RMSE=0.4222 m/s，稳定时间=1.96 s

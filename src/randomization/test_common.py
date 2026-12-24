@@ -1,5 +1,6 @@
 """四个范围内测试共用的数据读取、固定工况测试和指标汇总。"""
 from copy import deepcopy
+import csv
 import hashlib
 import json
 import math
@@ -85,6 +86,23 @@ def calculate_metrics(rows, settings):
     }
 
 
+def format_times(record, csv_text=False):
+    """只在保存时处理时间的小数位，计算过程保持原精度。"""
+    formatted = dict(record)
+    for key, value in record.items():
+        if key.endswith("settling_time_s") and value not in (None, ""):
+            formatted[key] = f"{float(value):.2f}" if csv_text else round(float(value), 2)
+    return formatted
+
+
+def write_metrics_csv(path, records):
+    rows = [format_times(r, csv_text=True) for r in records]
+    with path.open("w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=rows[0].keys(), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def summarize(records, conditions):
     summary = []
     for condition in conditions:
@@ -140,12 +158,15 @@ def run_test(group):
                     folder = output / f"SAC_seed{seed}_test" / name / controller
                     folder.mkdir(parents=True)
                     write_csv(folder / "timeseries.csv", rows)
-                    (folder / "metrics.json").write_text(json.dumps(metrics, indent=2)+"\n")
+                    (folder / "metrics.json").write_text(json.dumps(format_times(metrics), indent=2)+"\n")
                     records.append({"training_seed": seed, **condition, "controller": controller, **metrics})
-                    message = f"{group}，seed={seed}，{name}，{controller}：RMSE={metrics['speed_rmse_m_s']:.4f} m/s，稳定时间={metrics['settling_time_s']}"
+                    settling = metrics["settling_time_s"]
+                    settling_text = "未稳定" if settling is None else f"{settling:.2f} s"
+                    message = f"{group}，seed={seed}，{name}，{controller}：RMSE={metrics['speed_rmse_m_s']:.4f} m/s，稳定时间={settling_text}"
                     print(message, flush=True)
                     log.write(message+"\n")
                     log.flush()
-        write_csv(output / "seed_metrics.csv", records)
-        write_csv(output / "summary.csv", summarize(records, settings["conditions"][group]))
+        write_metrics_csv(output / "seed_metrics.csv", records)
+        summary = summarize(records, settings["conditions"][group])
+        write_metrics_csv(output / "summary.csv", summary)
     print(f"结果：{output}", flush=True)

@@ -58,7 +58,7 @@ def plot_test(group):
                 fig.savefig(folder / "curves.png", dpi=150)
                 plt.close(fig)
 
-        # 汇总图采用SAC三个训练seed的均值±样本标准差；PID为单次结果。
+        # 汇总图采用SAC三个训练seed的均值；PID为单次结果。
         lookup = {(r["case"], r["controller"]): r for r in summary}
         x = list(range(len(cases)))
         key, xlabel = {"mass": ("mass_ratio", "Total mass ratio m/m0"),
@@ -73,18 +73,14 @@ def plot_test(group):
             for name, label, color in controllers:
                 rows = [table[(c["case"], name)] for c in cases]
                 means = [float(r["mean_"+metric])*scale if r["mean_"+metric] else math.nan for r in rows]
-                stds = [float(r["std_"+metric])*scale if r.get("std_"+metric) else 0 for r in rows]
-                curve = ax.errorbar(x, means, yerr=stds, marker="o", linestyle="-",
-                                    color=color, capsize=3, label="_nolegend_")
-                # 图例只显示圆点和折线，标准差仍画在实际数据点上。
-                curve.lines[0].set_label(label)
+                ax.plot(x, means, marker="o", linestyle="-", color=color, label=label)
 
         def finish(fig, axes, filename, destination):
             for ax in axes:
                 ax.grid(True, alpha=.3)
                 ax.legend(loc="best", fontsize=10)
                 lower, upper = ax.get_ylim()
-                # 零值曲线不贴住横轴，同时保留标准差下界。
+                # 零值曲线不贴住横轴。
                 upper = max(upper, 0.1)
                 ax.set_ylim(min(lower, -0.08*upper), upper)
             axes[1].set_xticks(x, labels)
@@ -99,7 +95,7 @@ def plot_test(group):
             draw(axes[0], "speed_rmse_m_s", table)
             draw(axes[1], "settling_time_s", table)
             axes[0].set_title(caption if seed is not None else
-                              GROUP_NAMES[group]+" | SAC: mean +/- SD; PID: one run")
+                              GROUP_NAMES[group]+" | SAC: mean; PID: one run")
             axes[0].set_ylabel("Speed RMSE (m/s)")
             axes[1].set_ylabel("Settling time within +/-5% (s)")
             if any(not r["mean_settling_time_s"] for r in table.values()):
