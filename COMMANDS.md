@@ -161,3 +161,8 @@
 - 10 m/s范围外牵引条件绘图：`bash scripts/randomization/plot_out_friction_10m.sh`。
 - 10 m/s范围外C4/C7测试：`bash scripts/randomization/test_out_full_10m.sh`。
 - 10 m/s范围外C4/C7绘图：`bash scripts/randomization/plot_out_full_10m.sh`。
+
+## 10. 跨仿真迁移
+
+- 3 m/s平地迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_flat.sh --gui`。
+- 3 m/s平地迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_flat.sh`。
