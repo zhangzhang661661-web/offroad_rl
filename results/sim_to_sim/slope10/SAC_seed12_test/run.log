@@ -1,0 +1,222 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "git_commit": "f8528de06c8af6622f359eff2b1809301fae8c66",
+  "sha256": {
+    "configs/sim_to_sim/slope.yaml": "f02a7ea0e87b3e4778f8fcd0e53cbd13f5beff1264045b7125f0f728bbc0c7bd",
+    "src/sim_to_sim/test_slope.py": "7475cf11a7a598a26c3728bf90d0cb55811f45ccd4f23a08ec96d0e37446fc47",
+    "src/sim_to_sim/test_flat.py": "817c303eb4f66d5333b0be3470c3f6ba9d3ab70eec325c055bf9b511d8541b15",
+    "src/sim_to_sim/gazebo.py": "2307fd30400f431c471edcd2deb256d1d81abd47f3a4ea7f88c5a833f2319075",
+    "src/sim_to_sim/control_service.py": "deb8f6ecd427d414eb55d865d5c6e12f94437025bb8ee62989df5c1a72f560dc",
+    "scenes/slope/slope10.sdf": "81d8a51517a242dcac3ec815ae8c7f0d1b0ed7692562f0b92f59c0b725445b78",
+    "models/four_wheel/model.sdf": "4826f6756ff7e592dcda839591774ee3d17bb58f4b404c026b51fe1a5e7c865f",
+    "models/four_wheel/FourWheelSystem.cc": "ec5289c5c3154038a664a324c6d786da269238a5bdd9c56bc9b1914734d891d2",
+    "build/libFourWheelSystem.so": "a9596e5f7586ba4e9602c16df348c8eacf139c3b4ce8cf92f0e0afc94b3d7984",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/env.py": "f254a4c94b9ccf39d6c41d69b0a544b201c88a196c3677a38e208b7b2af4e8af",
+    "src/simple_vehicle/common_tools.py": "f51a1af501605e52f67d41b4f43153be9f229be986501fcb1ea2d7d1c1e137e0",
+    "src/simple_vehicle/comparison_tools.py": "4fca6a21bfcf28c6819b9f1641a7e03f5dd36d7ad4ddd88ef47cd5ee516e3a3b",
+    "src/randomization/test_common.py": "3459bf1b83356f775517b64e7df114997b3e35c3eb5287cc79600c883d7cddf2",
+    "src/mismatch/metrics.py": "d84e81e1a554c5cb963015d01ddbaab49afbbcf681058be14d44641f2c1ad26d"
+  },
+  "settings": {
+    "original_model_dir": "models/sac/mismatch/original",
+    "randomized_model_dir": "models/sac/randomization/full",
+    "training_seeds": [
+      12
+    ],
+    "training_steps": 50000,
+    "simulator_seed": 42,
+    "test_seed": 100,
+    "target_speed_m_s": 3.0,
+    "initial_speed_m_s": 0.0,
+    "duration_s": 20.0,
+    "control_dt_s": 0.02,
+    "settling_tolerance_percent": 5.0,
+    "cpu_threads": 1,
+    "pi": {
+      "kp": 1.3,
+      "ki": 0.1
+    },
+    "pid": {
+      "kp": 1.3,
+      "ki": 0.1,
+      "kd": 0.1
+    },
+    "gui": false,
+    "slope_deg": 10.0,
+    "scene": "scenes/slope/slope10.sdf"
+  },
+  "experiment_config": {
+    "vehicle": {
+      "chassis_mass_kg": 20.0,
+      "wheel_mass_kg": 1.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.01125,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 10.0,
+      "traction_coefficient": 0.8,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02
+    },
+    "seed": 100,
+    "environment": {
+      "target_speed_m_s": 3.0,
+      "initial_speed_m_s": 0.0,
+      "duration_s": 20.0,
+      "reward_weights": {
+        "speed_error": 0.5,
+        "action": 0.01,
+        "action_change": 0.5
+      },
+      "target_mode": "fixed"
+    },
+    "baselines": {
+      "pi": {
+        "kp": 1.3,
+        "ki": 0.1
+      },
+      "pid": {
+        "kp": 1.3,
+        "ki": 0.1,
+        "kd": 0.1
+      },
+      "steady_window_s": 4.0,
+      "success_window_s": 2.0,
+      "relative_error_bands_percent": [
+        2.0,
+        5.0
+      ]
+    },
+    "interface_check": {
+      "segment_s": 1.0,
+      "actions": [
+        0.2,
+        0.0,
+        -0.2,
+        0.0
+      ]
+    },
+    "validation_cases": [
+      {
+        "name": "rest",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0
+      },
+      {
+        "name": "coast",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0
+      },
+      {
+        "name": "drive",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2
+      },
+      {
+        "name": "brake",
+        "duration_s": 4.0,
+        "initial_speed_m_s": 3.0,
+        "action": -0.2
+      },
+      {
+        "name": "heavy",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2,
+        "changes": {
+          "chassis_mass_kg": 26.0
+        }
+      },
+      {
+        "name": "uphill",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0,
+        "changes": {
+          "slope_deg": 5.0
+        }
+      },
+      {
+        "name": "high_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6
+      },
+      {
+        "name": "low_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6,
+        "changes": {
+          "traction_coefficient": 0.2
+        }
+      },
+      {
+        "name": "rolling_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "rolling_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "air_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      },
+      {
+        "name": "air_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      }
+    ]
+  },
+  "gazebo": "8.15.0",
+  "slope": "slope_deg来自碰撞平面法向量；正值上坡；body pitch抬头为负，CSV单位rad",
+  "policy": "冻结、确定性预测；观测为[v, v_ref, v_ref-v, previous_action]，不调用learn",
+  "mapping": "每轮drive=max(a,0)*5，brake=max(-a,0)*5；控制周期0.02 s",
+  "contact": "原始1=报告轮地接触，0=未报告，-1=未知；不滤波或人为改值",
+  "models": {
+    "models/sac/mismatch/original/SAC_50000_12.zip": "694980fcaea2388143f422b325c0fa50fa4c17ef7977b55f3cd50177f9efe03f",
+    "models/sac/randomization/full/SAC_50000_12.zip": "39b9f76582dab5fe73c2ec88175d17f15f591886e0322069aa459fc4d4197f1c"
+  }
+}
+完成10°，seed 12，pi，Gazebo RMSE=0.7730 m/s
+完成10°，seed 12，pid，Gazebo RMSE=0.7844 m/s
+完成10°，seed 12，original_sac，Gazebo RMSE=0.3746 m/s
+完成10°，seed 12，full_random_sac，Gazebo RMSE=0.3612 m/s

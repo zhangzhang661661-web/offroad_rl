@@ -57,17 +57,17 @@ def plot_case(folder, label):
     finish(fig, axes, folder / "curves.png")
 
 
-def plot_seed(seed, settings):
-    output = OUTPUT / f"SAC_seed{seed}_test"
+def plot_seed(seed, settings, output=None, scene_label="Flat"):
+    output = OUTPUT / f"SAC_seed{seed}_test" if output is None else output
     fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
-    fig.suptitle(f"Flat | Gazebo | training seed {seed}")
+    fig.suptitle(f"{scene_label} | Gazebo | training seed {seed}")
     for name in NAMES:
         folder = output / name
         rows = read_csv(folder / "timeseries.csv")
         axes[0].plot(np.r_[0, values(rows, "time_s")],
                      np.r_[float(rows[0]["speed_before_m_s"]), values(rows, "speed_m_s")], label=NAMES[name])
         axes[1].plot(values(rows, "command_time_s"), values(rows, "action"), label=NAMES[name])
-        plot_case(folder, f"{NAMES[name]} | training seed {seed}")
+        plot_case(folder, f"{scene_label} | {NAMES[name]} | training seed {seed}")
     axes[0].axhline(settings["target_speed_m_s"], ls="--", color="black", label="Target speed")
     axes[0].set_ylabel("Speed (m/s)")
     axes[1].set_ylabel("Action (+ drive, - brake)")
@@ -85,7 +85,7 @@ def plot_seed(seed, settings):
         ax.grid(alpha=.3)
         ax.legend()
     axes[1].set_xlabel("Controller")
-    fig.suptitle(f"Flat | training seed {seed}")
+    fig.suptitle(f"{scene_label} | training seed {seed}")
     fig.tight_layout()
     fig.savefig(output / "summary.png", dpi=180)
     plt.close(fig)

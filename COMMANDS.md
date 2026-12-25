@@ -166,3 +166,7 @@
 
 - 3 m/s平地迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_flat.sh --gui`。
 - 3 m/s平地迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_flat.sh`。
+- 3 m/s恒定5°坡道迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_slope5.sh --gui`。
+- 3 m/s恒定5°坡道迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_slope5.sh`。
+- 3 m/s恒定10°坡道迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_slope10.sh --gui`。
+- 3 m/s恒定10°坡道迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_slope10.sh`。

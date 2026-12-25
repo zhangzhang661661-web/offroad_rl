@@ -1,4 +1,4 @@
-# 平地跨仿真验证
+# 跨仿真验证
 
 ## 实验设置
 
@@ -37,3 +37,14 @@
 - 测试全部seed：`bash scripts/sim_to_sim/test_flat.sh --gui`（已有结果时拒绝覆盖）。窗口加载后在终端按Enter开始，不点击GUI播放；省略`--gui`则无界面运行。
 - 绘制全部seed：`bash scripts/sim_to_sim/plot_flat.sh`。
 - seed列表取自`configs/sim_to_sim/flat.yaml`中的`training_seeds`，无需命令行指定。
+
+## 恒定坡道测试（待运行）
+
+使用现有`scenes/slope/slope.sdf`与`slope10.sdf`，从碰撞平面法向量核对坡角分别为5°、10°。目标仍为3 m/s、初速度0、时长20 s，车辆、模型权重、PI/PID参数、动作映射及控制周期沿用平地设置；Python对照只改变车辆配置中的测试坡度。
+
+5°与10°使用独立启动命令，共用Python程序和配置。每个坡度的一条命令依次测试seed 12、13、14，每个seed对比PI、PID、Original SAC与Full-Random SAC。CSV记录实测纵向速度、控制指令、插件送入关节的净扭矩、车身俯仰、原始四轮接触状态及几何坡角。俯仰角为rad，绘图转为deg；车头抬起时pitch为负。
+
+结果分别保存到`results/sim_to_sim/slope5/SAC_seed12_test/`与`slope10/SAC_seed12_test/`等目录，数据和图的组织方式与平地一致。配置为`configs/sim_to_sim/slope.yaml`，运行命令见`COMMANDS.md`。本次仅编写程序，尚未运行坡道迁移仿真，不能提前判定迁移是否成功。
+
+- 5°测试／绘图：`bash scripts/sim_to_sim/test_slope5.sh --gui`、`bash scripts/sim_to_sim/plot_slope5.sh`。
+- 10°测试／绘图：`bash scripts/sim_to_sim/test_slope10.sh --gui`、`bash scripts/sim_to_sim/plot_slope10.sh`。
