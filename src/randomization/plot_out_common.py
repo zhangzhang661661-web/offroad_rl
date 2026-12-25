@@ -21,6 +21,8 @@ def plot_test(group, result_dir=RESULT_DIR):
     records = read_csv(output / "seed_metrics.csv")
     seeds = sorted({int(r["training_seed"]) for r in records})
     cases = [r for r in summary if r["controller"] == "original_sac"]
+    if group == "mass":
+        cases.sort(key=lambda case: float(case["mass_ratio"]))
     controllers = [("original_sac", "Original SAC", "tab:blue"),
                    ("randomized_sac", GROUP_NAMES[group]+"-Random SAC", "tab:orange"),
                    ("pid", "PID", "tab:green")]
@@ -75,7 +77,7 @@ def plot_test(group, result_dir=RESULT_DIR):
             if group == "friction":
                 record["mean_traction_limited_fraction"] = sum(
                     traction_fractions[(seed, case, name)] for seed in selected)/len(selected)
-        x = list(range(len(cases)))
+        x = [float(c["mass_ratio"]) for c in cases] if group == "mass" else list(range(len(cases)))
         key, xlabel = {"mass": ("mass_ratio", "Total mass ratio m/m0"),
                        "slope": ("slope_deg", "Slope (deg)"),
                        "friction": ("traction_coefficient", "Traction coefficient"),
