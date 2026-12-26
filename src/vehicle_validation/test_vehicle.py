@@ -3,7 +3,6 @@
 import argparse
 import bisect
 import csv
-from datetime import datetime
 import hashlib
 import json
 import math
@@ -464,6 +463,8 @@ def evaluate(run, config):
 
 
 def main():
+    if OUT.exists():
+        raise FileExistsError(f"已有结果，不会覆盖：{OUT}。请先备份并移走该目录后重跑。")
     if not (ROOT / "build/libFourWheelSystem.so").exists():
         raise RuntimeError("Run bash scripts/vehicle_validation/build.sh first.")
     config = json.loads((ROOT / "configs/vehicle.json").read_text())
@@ -584,7 +585,7 @@ if __name__=="__main__":
     parser.add_argument("--gui",action="store_true",help="Show Gazebo; press Enter to start, close the window manually")
     args = parser.parse_args()
     TEST = args.test
-    OUT = ROOT/"results"/"vehicle_validation"/TEST/datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    OUT = ROOT/"results"/"vehicle_validation"/TEST
     try:
         sys.exit(main())
     except Exception as error:

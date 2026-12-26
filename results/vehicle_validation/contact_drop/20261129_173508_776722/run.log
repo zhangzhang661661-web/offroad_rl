@@ -1,2 +1,0 @@
-本次验证在建立 Gazebo 通信时被沙箱阻止：error in getifaddrs: Unknown error -1
-未开始物理仿真，未生成测试数据。成功运行结果位于 20261129_173518_215070。
