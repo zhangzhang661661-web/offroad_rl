@@ -1,0 +1,25 @@
+# 沿用原车参数；新模型显式积分四轮转动，不再叠加“等效质量”。
+chassis_mass_kg: 20.0
+wheel_mass_kg: 1.0
+wheel_count: 4
+wheel_radius_m: 0.15
+wheel_inertia_kg_m2: 0.01125
+# 来自原车SDF：轴距0.70 m，车身质心离路面0.30 m，位于两轴中间。
+# 车轮中心高度取轮半径；整车重心由各部分质量加权计算。
+wheelbase_m: 0.70
+chassis_cg_height_m: 0.30
+chassis_cg_from_rear_axle_m: 0.35
+max_drive_nm: 5.0
+max_brake_nm: 5.0
+brake_regularization_rad_s: 0.5
+gravity_m_s2: 9.81
+slope_deg: 0.0
+traction_coefficient: 0.8
+rolling_resistance_coefficient: 0.0
+rolling_speed_regularization_m_s: 0.01
+air_drag_factor_kg_per_m: 0.0
+physics_dt_s: 0.001
+control_dt_s: 0.02
+# 接触方程的数值求解精度，不是轮胎物理参数，也未用Gazebo曲线拟合。
+contact_velocity_tolerance_m_s: 1.0e-10
+contact_max_iterations: 60

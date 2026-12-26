@@ -1,0 +1,2 @@
+Command: /usr/bin/gz sim -s --seed 42 -v 2 /tmp/offroad-transfer-friction-_8dt2e98/mixed_friction.sdf
+Server return code: 0

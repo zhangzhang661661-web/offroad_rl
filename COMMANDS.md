@@ -180,3 +180,12 @@
 - 3 m/s双端6段10°路线迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_box6_slope10.sh`。
 - 3 m/s双端100段10°路线迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_box100_slope10.sh --gui`。
 - 3 m/s双端100段10°路线迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_box100_slope10.sh`。
+- 3 m/s低摩擦起步→高摩擦迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_mixed_friction.sh --gui`。
+- 3 m/s低摩擦起步→高摩擦迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_mixed_friction.sh`。
+
+## 11. 独立轮速模型：载荷验证
+
+- 四项载荷验证：`bash scripts/wheel_vehicle/check_loads.sh`。
+- 四项载荷验证绘图（读取最新结果）：`bash scripts/wheel_vehicle/plot_loads.sh`。
+- 新轮速模型低→高摩擦测试（三个seed、GUI）：`bash scripts/wheel_vehicle/test_mixed_friction.sh --gui`。
+- 新轮速模型低→高摩擦绘图：`bash scripts/wheel_vehicle/plot_mixed_friction.sh`。

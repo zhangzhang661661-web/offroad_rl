@@ -1,0 +1,25 @@
+{
+  "reset": "每次新建Gazebo服务器，重新加载原场景；不设置车速或位姿",
+  "initial_speed_m_s": 0.0,
+  "control_dt_s": 0.02,
+  "physics_steps_per_action": 20,
+  "sample_count": 1000,
+  "commands_confirmed": true,
+  "max_mapping_error_nm": 2.384185791015625e-07,
+  "max_abs_pitch_rad": 0.0010405380744487047,
+  "contact_zero_samples": {
+    "fl": 1,
+    "fr": 1,
+    "rl": 0,
+    "rr": 0
+  },
+  "contact_unknown_samples": {
+    "fl": 0,
+    "fr": 0,
+    "rl": 0,
+    "rr": 0
+  },
+  "contact_detail_dt_s": 0.001,
+  "contact_detail_rows": 20000,
+  "contact_detail_missing_rows": 0
+}
