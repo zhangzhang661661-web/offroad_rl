@@ -77,3 +77,9 @@ S3固定驱动测试：先静置1秒，再于1–3秒每轮驱动3 N·m，最后
 S3基础实验已收尾：固定驱动与制动对照验证了高低摩擦区的运动响应差异；补充PID实验观察到低摩擦起步时四轮明显空转、速度超调增大，随后恢复跟踪。已有结果的时间覆盖、数据同步和通信检查通过。匀速过界时驱动力需求很小，没有明显变化，不能据此评价鲁棒性。数据位置、定量对照与限制见 [S3实验小结](docs/mixed_friction_report.md)。
 
 低摩擦到高摩擦PID实验：`bash scripts/longitudinal_control/mixed_friction/pid_step.sh`，配置为 `configs/longitudinal_control/mixed_friction/pid_step.json`。只运行一组，与原PID一样从x=2 m、零初速出发，朝正X方向行驶，目标全程3 m/s，运行30 s，PID参数不变。此工况在临时加载副本中互换两块路面的mu、mu2及显示颜色：0–50 m为低摩擦0.2，50–100 m为高摩擦0.8；源SDF与其他实验保持不变。实际加载参数同时记录在结果配置和日志中。结果位于 `results/longitudinal_control/mixed_friction/pid_step/时间戳/mixed/`，包含CSV、曲线、参数和日志，竖线标出前后轴进入高摩擦区的时刻。已核对 `20261217_221700_188849` 结果：前轮轮速差峰值约15.10 m/s、后轮约8.95 m/s，车速峰值约3.56 m/s，之后恢复跟踪。文件名沿用旧名，当前目标恒定，不含目标阶跃；更早的不同工况结果以各自保存的配置为准。
+
+## 演示视频
+[demonstration_github.webm](https://github.com/user-attachments/assets/812b8648-02c4-4433-90a7-bb5e0dc84b52)
+
+
+
