@@ -1,0 +1,12 @@
+{
+  "samples": 30001,
+  "end_time_s": 30.0,
+  "zero_fraction": 0.0016889632107023411,
+  "longest_zero_ms": 11.0,
+  "max_delta_speed_20ms_m_s": 0.009515405341322225,
+  "max_delta_command_nm": 0.06767217620780819,
+  "peak_speed_m_s": 3.4126027773261467,
+  "final_speed_m_s": 3.005493150853369,
+  "end_x_m": 91.86506652832031,
+  "unknown_contact_values_after_0_1s": 0
+}

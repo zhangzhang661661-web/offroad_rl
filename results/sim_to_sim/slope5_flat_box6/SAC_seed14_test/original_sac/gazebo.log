@@ -1,0 +1,2 @@
+Command: /usr/bin/gz sim -s --seed 42 -v 2 /home/allin/Projects/offroad_rl/results/longitudinal_control/slope_comparison/scenes/flat_slope5_flat_box_segments_06.sdf
+Server return code: 0

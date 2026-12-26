@@ -1,0 +1,4508 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.10">
+  <!-- Original vehicle; both transitions: 5 m horizontal length, 100 box segments each, dx=0.05 m. Same circular profile and endpoints as the 6-segment reference. Radius=5/sin(5 deg). Other physics, friction and spawn settings unchanged. -->
+  <world name="stage2">
+    <gravity>0 0 -9.81</gravity>
+    <physics name="dart" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
+      <engine>gz-physics-dartsim-plugin</engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.5 0.2 -1</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <link name="ground_link">
+        <visual name="ground_visual">
+          <geometry>
+            <polyline>
+              <height>20</height>
+              <point>0 -0.5</point>
+              <point>100 -0.5</point>
+              <point>100 2.1863826996036</point>
+              <point>40 2.1863826996036</point>
+              <point>39.95 2.18636091066378</point>
+              <point>39.9 2.18629554379465</point>
+              <point>39.85 2.18618659884726</point>
+              <point>39.8 2.18603407557333</point>
+              <point>39.75 2.18583797362529</point>
+              <point>39.7 2.18559829255623</point>
+              <point>39.65 2.18531503181993</point>
+              <point>39.6 2.18498819077085</point>
+              <point>39.55 2.18461776866411</point>
+              <point>39.5 2.18420376465548</point>
+              <point>39.45 2.18374617780137</point>
+              <point>39.4 2.18324500705886</point>
+              <point>39.35 2.18270025128561</point>
+              <point>39.3 2.18211190923994</point>
+              <point>39.25 2.18147997958072</point>
+              <point>39.2 2.18080446086743</point>
+              <point>39.15 2.18008535156011</point>
+              <point>39.1 2.17932265001934</point>
+              <point>39.05 2.17851635450625</point>
+              <point>39 2.17766646318245</point>
+              <point>38.95 2.17677297411007</point>
+              <point>38.9 2.17583588525168</point>
+              <point>38.85 2.1748551944703</point>
+              <point>38.8 2.17383089952939</point>
+              <point>38.75 2.17276299809277</point>
+              <point>38.7 2.17165148772464</point>
+              <point>38.65 2.17049636588956</point>
+              <point>38.6 2.16929762995237</point>
+              <point>38.55 2.1680552771782</point>
+              <point>38.5 2.16676930473244</point>
+              <point>38.45 2.16543970968067</point>
+              <point>38.4 2.16406648898868</point>
+              <point>38.35 2.16264963952239</point>
+              <point>38.3 2.16118915804784</point>
+              <point>38.25 2.15968504123116</point>
+              <point>38.2 2.15813728563848</point>
+              <point>38.15 2.15654588773597</point>
+              <point>38.1 2.15491084388972</point>
+              <point>38.05 2.15323215036576</point>
+              <point>38 2.15150980332998</point>
+              <point>37.95 2.14974379884813</point>
+              <point>37.9 2.14793413288569</point>
+              <point>37.85 2.14608080130793</point>
+              <point>37.8 2.14418379987979</point>
+              <point>37.75 2.14224312426584</point>
+              <point>37.7 2.14025877003026</point>
+              <point>37.65 2.13823073263678</point>
+              <point>37.6 2.13615900744859</point>
+              <point>37.55 2.13404358972835</point>
+              <point>37.5 2.13188447463807</point>
+              <point>37.45 2.12968165723913</point>
+              <point>37.4 2.12743513249213</point>
+              <point>37.35 2.12514489525693</point>
+              <point>37.3 2.12281094029251</point>
+              <point>37.25 2.12043326225696</point>
+              <point>37.2 2.1180118557074</point>
+              <point>37.15 2.11554671509991</point>
+              <point>37.1 2.1130378347895</point>
+              <point>37.05 2.11048520902999</point>
+              <point>37 2.107888831974</point>
+              <point>36.95 2.10524869767286</point>
+              <point>36.9 2.10256480007652</point>
+              <point>36.85 2.09983713303351</point>
+              <point>36.8 2.09706569029086</point>
+              <point>36.75 2.09425046549402</point>
+              <point>36.7 2.09139145218682</point>
+              <point>36.65 2.08848864381134</point>
+              <point>36.6 2.08554203370789</point>
+              <point>36.55 2.08255161511487</point>
+              <point>36.5 2.07951738116877</point>
+              <point>36.45 2.07643932490404</point>
+              <point>36.4 2.073317439253</point>
+              <point>36.35 2.0701517170458</point>
+              <point>36.3 2.06694215101032</point>
+              <point>36.25 2.06368873377206</point>
+              <point>36.2 2.06039145785409</point>
+              <point>36.15 2.05705031567695</point>
+              <point>36.1 2.05366529955857</point>
+              <point>36.05 2.05023640171417</point>
+              <point>36 2.04676361425615</point>
+              <point>35.95 2.04324692919406</point>
+              <point>35.9 2.03968633843445</point>
+              <point>35.85 2.0360818337808</point>
+              <point>35.8 2.03243340693342</point>
+              <point>35.75 2.02874104948935</point>
+              <point>35.7 2.02500475294229</point>
+              <point>35.65 2.02122450868245</point>
+              <point>35.6 2.0174003079965</point>
+              <point>35.55 2.01353214206744</point>
+              <point>35.5 2.0096200019745</point>
+              <point>35.45 2.00566387869306</point>
+              <point>35.4 2.0016637630945</point>
+              <point>35.35 1.99761964594615</point>
+              <point>35.3 1.99353151791113</point>
+              <point>35.25 1.98939936954827</point>
+              <point>35.2 1.98522319131201</point>
+              <point>35.15 1.98100297355226</point>
+              <point>35.1 1.9767387065143</point>
+              <point>35.05 1.97243038033866</point>
+              <point>35 1.96807798506104</point>
+              <point>15 0.21830471454256</point>
+              <point>14.95 0.213952319264936</point>
+              <point>14.9 0.209643993089302</point>
+              <point>14.85 0.205379726051339</point>
+              <point>14.8 0.201159508291587</point>
+              <point>14.75 0.196983330055328</point>
+              <point>14.7 0.192851181692474</point>
+              <point>14.65 0.188763053657453</point>
+              <point>14.6 0.1847189365091</point>
+              <point>14.55 0.180718820910542</point>
+              <point>14.5 0.176762697629097</point>
+              <point>14.45 0.17285055753616</point>
+              <point>14.4 0.168982391607098</point>
+              <point>14.35 0.165158190921147</point>
+              <point>14.3 0.161377946661309</point>
+              <point>14.25 0.157641650114246</point>
+              <point>14.2 0.153949292670181</point>
+              <point>14.15 0.1503008658228</point>
+              <point>14.1 0.146696361169148</point>
+              <point>14.05 0.143135770409538</point>
+              <point>14 0.139619085347448</point>
+              <point>13.95 0.136146297889433</point>
+              <point>13.9 0.132717400045025</point>
+              <point>13.85 0.129332383926646</point>
+              <point>13.8 0.125991241749511</point>
+              <point>13.75 0.122693965831544</point>
+              <point>13.7 0.119440548593283</point>
+              <point>13.65 0.116230982557799</point>
+              <point>13.6 0.113065260350602</point>
+              <point>13.55 0.109943374699564</point>
+              <point>13.5 0.106865318434828</point>
+              <point>13.45 0.10383108448873</point>
+              <point>13.4 0.100840665895715</point>
+              <point>13.35 0.0978940557922555</point>
+              <point>13.3 0.0949912474167772</point>
+              <point>13.25 0.0921322341095763</point>
+              <point>13.2 0.0893170093127448</point>
+              <point>13.15 0.0865455665700944</point>
+              <point>13.1 0.0838178995270826</point>
+              <point>13.05 0.0811340019307395</point>
+              <point>13 0.0784938676295954</point>
+              <point>12.95 0.0758974905736104</point>
+              <point>12.9 0.0733448648141049</point>
+              <point>12.85 0.0708359845036907</point>
+              <point>12.8 0.0683708438962045</point>
+              <point>12.75 0.0659494373466414</point>
+              <point>12.7 0.0635717593110901</point>
+              <point>12.65 0.0612378043466694</point>
+              <point>12.6 0.0589475671114656</point>
+              <point>12.55 0.0567010423644713</point>
+              <point>12.5 0.054498224965525</point>
+              <point>12.45 0.0523391098752524</point>
+              <point>12.4 0.0502236921550087</point>
+              <point>12.35 0.0481519669668215</point>
+              <point>12.3 0.046123929573336</point>
+              <point>12.25 0.04413957533776</point>
+              <point>12.2 0.0421988997238115</point>
+              <point>12.15 0.0403018982956661</point>
+              <point>12.1 0.0384485667179066</point>
+              <point>12.05 0.0366389007554733</point>
+              <point>12 0.0348728962736153</point>
+              <point>11.95 0.0331505492378436</point>
+              <point>11.9 0.0314718557138845</point>
+              <point>11.85 0.0298368118676349</point>
+              <point>11.8 0.0282454139651183</point>
+              <point>11.75 0.0266976583724421</point>
+              <point>11.7 0.025193541555756</point>
+              <point>11.65 0.0237330600812121</point>
+              <point>11.6 0.0223162106149248</point>
+              <point>11.55 0.0209429899229334</point>
+              <point>11.5 0.0196133948711648</point>
+              <point>11.45 0.018327422425398</point>
+              <point>11.4 0.017085069651229</point>
+              <point>11.35 0.0158863337140378</point>
+              <point>11.3 0.0147312118789556</point>
+              <point>11.25 0.0136197015108339</point>
+              <point>11.2 0.0125518000742141</point>
+              <point>11.15 0.011527505133299</point>
+              <point>11.1 0.0105468143519245</point>
+              <point>11.05 0.00960972549353346</point>
+              <point>11 0.00871623642114967</point>
+              <point>10.95 0.00786634509735386</point>
+              <point>10.9 0.00706004958426029</point>
+              <point>10.85 0.00629734804349468</point>
+              <point>10.8 0.00557823873617326</point>
+              <point>10.75 0.00490272002288289</point>
+              <point>10.7 0.00427079036366245</point>
+              <point>10.65 0.0036824483179852</point>
+              <point>10.6 0.00313769254474241</point>
+              <point>10.55 0.00263652180222805</point>
+              <point>10.5 0.00217893494812466</point>
+              <point>10.45 0.00176493093949028</point>
+              <point>10.4 0.00139450883274662</point>
+              <point>10.35 0.00106766778366827</point>
+              <point>10.3 0.000784407047373107</point>
+              <point>10.25 0.000544725978313767</point>
+              <point>10.2 0.000348624030270326</point>
+              <point>10.15 0.000196100756344055</point>
+              <point>10.1 8.71558089523373e-05</point>
+              <point>10.05 2.17889398247023e-05</point>
+              <point>10 0</point>
+              <point>0 0</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 10 0 1.570796326794897 0 0</pose>
+        <collision name="road_box_000">
+          <pose>5 -0.25 10 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_001">
+          <pose>10.02510894468878 -0.24998908179219612 10 0 0 0.00043577876890878566</pose>
+          <geometry>
+            <box>
+              <size>0.050000004747579471 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_002">
+          <pose>10.075326834066336 -0.24994531398450637 10 0 0 0.0013073366377498617</pose>
+          <geometry>
+            <box>
+              <size>0.050000042728256471 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_003">
+          <pose>10.125544723443895 -0.24985777826938679 10 0 0 0.0021788954996634822</pose>
+          <geometry>
+            <box>
+              <size>0.050000118689875458 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_004">
+          <pose>10.175762612821455 -0.24972647444735604 10 0 0 0.0030504560167058663</pose>
+          <geometry>
+            <box>
+              <size>0.050000232632948644 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_005">
+          <pose>10.225980502199013 -0.24955140221918928 10 0 0 0.0039220188509439214</pose>
+          <geometry>
+            <box>
+              <size>0.050000384558262126 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_006">
+          <pose>10.276198391576573 -0.24933256118591474 10 0 0 0.0047935846644611068</pose>
+          <geometry>
+            <box>
+              <size>0.050000574466849246 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_007">
+          <pose>10.326416280954131 -0.2490699508488092 10 0 0 0.0056651541193610041</pose>
+          <geometry>
+            <box>
+              <size>0.050000802360008381 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_008">
+          <pose>10.376634170331693 -0.24876357060939225 10 0 0 0.0065367278777714076</pose>
+          <geometry>
+            <box>
+              <size>0.050001068239302983 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_009">
+          <pose>10.426852059709255 -0.24841341976941964 10 0 0 0.0074083066018509822</pose>
+          <geometry>
+            <box>
+              <size>0.050001372106543818 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_010">
+          <pose>10.477069949086815 -0.24801949753087499 10 0 0 0.0082798909537905273</pose>
+          <geometry>
+            <box>
+              <size>0.050001713963815642 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_011">
+          <pose>10.527287838464378 -0.24758180299596108 10 0 0 0.0091514815958210691</pose>
+          <geometry>
+            <box>
+              <size>0.050002093813450645 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_012">
+          <pose>10.577505727841942 -0.24710033516708937 10 0 0 0.010023079190215944</pose>
+          <geometry>
+            <box>
+              <size>0.050002511658046193 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_013">
+          <pose>10.627723617219507 -0.24657509294686872 10 0 0 0.010894684399294922</pose>
+          <geometry>
+            <box>
+              <size>0.050002967500464936 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_014">
+          <pose>10.677941506597074 -0.24600607513809281 10 0 0 0.011766297885432275</pose>
+          <geometry>
+            <box>
+              <size>0.050003461343817043 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_015">
+          <pose>10.72815939597464 -0.2453932804437266 10 0 0 0.012637920311056016</pose>
+          <geometry>
+            <box>
+              <size>0.050003993191486955 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_016">
+          <pose>10.778377285352208 -0.2447367074668915 10 0 0 0.013509552338657879</pose>
+          <geometry>
+            <box>
+              <size>0.050004563047106779 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_017">
+          <pose>10.828595174729779 -0.24403635471084936 10 0 0 0.014381194630794212</pose>
+          <geometry>
+            <box>
+              <size>0.050005170914574119 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_018">
+          <pose>10.87881306410735 -0.24329222057898556 10 0 0 0.01525284785009018</pose>
+          <geometry>
+            <box>
+              <size>0.050005816798052174 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_019">
+          <pose>10.929030953484924 -0.2425043033747907 10 0 0 0.016124512659248923</pose>
+          <geometry>
+            <box>
+              <size>0.050006500701952027 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_020">
+          <pose>10.979248842862498 -0.24167260130184132 10 0 0 0.016996189721048799</pose>
+          <geometry>
+            <box>
+              <size>0.050007222630959365 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_021">
+          <pose>11.029466732240076 -0.2407971124637793 10 0 0 0.017867879698355894</pose>
+          <geometry>
+            <box>
+              <size>0.050007982590007972 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_022">
+          <pose>11.079684621617654 -0.23987783486429035 10 0 0 0.018739583254122991</pose>
+          <geometry>
+            <box>
+              <size>0.050008780584297537 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_023">
+          <pose>11.129902510995235 -0.23891476640708126 10 0 0 0.019611301051393654</pose>
+          <geometry>
+            <box>
+              <size>0.050009616619293776 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_024">
+          <pose>11.18012040037282 -0.23790790489585581 10 0 0 0.020483033753313895</pose>
+          <geometry>
+            <box>
+              <size>0.050010490700710765 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_025">
+          <pose>11.230338289750403 -0.23685724803428998 10 0 0 0.021354782023125667</pose>
+          <geometry>
+            <box>
+              <size>0.050011402834537699 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_026">
+          <pose>11.280556179127991 -0.23576279342600545 10 0 0 0.022226546524182985</pose>
+          <geometry>
+            <box>
+              <size>0.050012353027012367 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_027">
+          <pose>11.330774068505582 -0.23462453857454249 10 0 0 0.023098327919948439</pose>
+          <geometry>
+            <box>
+              <size>0.05001334128463901 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_028">
+          <pose>11.380991957883174 -0.23344248088333144 10 0 0 0.02397012687399816</pose>
+          <geometry>
+            <box>
+              <size>0.050014367614188475 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_029">
+          <pose>11.431209847260771 -0.2322166176556629 10 0 0 0.024841944050034152</pose>
+          <geometry>
+            <box>
+              <size>0.05001543202268055 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_030">
+          <pose>11.481427736638366 -0.23094694609465713 10 0 0 0.025713780111875882</pose>
+          <geometry>
+            <box>
+              <size>0.050016534517410768 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_031">
+          <pose>11.531645626015967 -0.22963346330323209 10 0 0 0.026585635723479165</pose>
+          <geometry>
+            <box>
+              <size>0.050017675105923892 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_032">
+          <pose>11.58186351539357 -0.22827616628407024 10 0 0 0.027457511548930429</pose>
+          <geometry>
+            <box>
+              <size>0.050018853796031819 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_033">
+          <pose>11.632081404771178 -0.22687505193958452 10 0 0 0.028329408252451515</pose>
+          <geometry>
+            <box>
+              <size>0.050020070595813731 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_034">
+          <pose>11.682299294148788 -0.22543011707188271 10 0 0 0.029201326498415017</pose>
+          <geometry>
+            <box>
+              <size>0.050021325513598495 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_035">
+          <pose>11.732517183526399 -0.2239413583827311 10 0 0 0.030073266951332098</pose>
+          <geometry>
+            <box>
+              <size>0.050022618557991429 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_036">
+          <pose>11.782735072904016 -0.22240877247351673 10 0 0 0.030945230275873734</pose>
+          <geometry>
+            <box>
+              <size>0.050023949737847885 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_037">
+          <pose>11.832952962281635 -0.22083235584520858 10 0 0 0.031817217136864473</pose>
+          <geometry>
+            <box>
+              <size>0.050025319062291122 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_038">
+          <pose>11.883170851659257 -0.21921210489831752 10 0 0 0.032689228199286775</pose>
+          <geometry>
+            <box>
+              <size>0.05002672654071251 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_039">
+          <pose>11.933388741036884 -0.21754801593285522 10 0 0 0.033561264128297276</pose>
+          <geometry>
+            <box>
+              <size>0.050028172182753947 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_040">
+          <pose>11.983606630414513 -0.21584008514829184 10 0 0 0.034433325589213352</pose>
+          <geometry>
+            <box>
+              <size>0.050029655998334657 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_041">
+          <pose>12.033824519792148 -0.21408830864351253 10 0 0 0.035305413247535507</pose>
+          <geometry>
+            <box>
+              <size>0.050031177997624778 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_042">
+          <pose>12.084042409169784 -0.21229268241677274 10 0 0 0.036177527768941675</pose>
+          <geometry>
+            <box>
+              <size>0.05003273819106329 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_043">
+          <pose>12.134260298547426 -0.21045320236565274 10 0 0 0.037049669819288242</pose>
+          <geometry>
+            <box>
+              <size>0.050034336589358228 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_044">
+          <pose>12.184478187925073 -0.20856986428701024 10 0 0 0.037921840064631687</pose>
+          <geometry>
+            <box>
+              <size>0.050035973203469114 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_045">
+          <pose>12.23469607730272 -0.2066426638769327 10 0 0 0.038794039171208758</pose>
+          <geometry>
+            <box>
+              <size>0.050037648044633808 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_046">
+          <pose>12.284913966680376 -0.20467159673068774 10 0 0 0.039666267805466233</pose>
+          <geometry>
+            <box>
+              <size>0.050039361124342097 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_047">
+          <pose>12.335131856058034 -0.20265665834267277 10 0 0 0.040538526634048978</pose>
+          <geometry>
+            <box>
+              <size>0.050041112454353665 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_048">
+          <pose>12.385349745435695 -0.20059784410636372 10 0 0 0.041410816323802523</pose>
+          <geometry>
+            <box>
+              <size>0.050042902046698291 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_049">
+          <pose>12.435567634813363 -0.19849514931426165 10 0 0 0.042283137541798209</pose>
+          <geometry>
+            <box>
+              <size>0.050044729913658388 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_050">
+          <pose>12.485785524191034 -0.19634856915783949 10 0 0 0.043155490955308295</pose>
+          <geometry>
+            <box>
+              <size>0.050046596067795796 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_051">
+          <pose>12.536003413568711 -0.19415809872748641 10 0 0 0.044027877231839888</pose>
+          <geometry>
+            <box>
+              <size>0.050048500521925443 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_052">
+          <pose>12.586221302946392 -0.19192373301245169 10 0 0 0.044900297039119894</pose>
+          <geometry>
+            <box>
+              <size>0.050050443289133328 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_053">
+          <pose>12.636439192324078 -0.18964546690078748 10 0 0 0.045772751045100007</pose>
+          <geometry>
+            <box>
+              <size>0.050052424382776753 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_054">
+          <pose>12.686657081701769 -0.18732329517928981 10 0 0 0.04664523991798062</pose>
+          <geometry>
+            <box>
+              <size>0.050054443816466863 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_055">
+          <pose>12.736874971079464 -0.18495721253343911 10 0 0 0.047517764326185458</pose>
+          <geometry>
+            <box>
+              <size>0.050056501604095485 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_056">
+          <pose>12.787092860457166 -0.18254721354733899 10 0 0 0.048390324938397754</pose>
+          <geometry>
+            <box>
+              <size>0.050058597759808837 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_057">
+          <pose>12.837310749834872 -0.18009329270365407 10 0 0 0.049262922423542937</pose>
+          <geometry>
+            <box>
+              <size>0.050060732298025476 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_058">
+          <pose>12.887528639212585 -0.17759544438354699 10 0 0 0.050135557450793795</pose>
+          <geometry>
+            <box>
+              <size>0.050062905233436615 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_059">
+          <pose>12.937746528590303 -0.17505366286661334 10 0 0 0.051008230689596132</pose>
+          <geometry>
+            <box>
+              <size>0.050065116580988653 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_060">
+          <pose>12.987964417968024 -0.17246794233081633 10 0 0 0.051880942809642151</pose>
+          <geometry>
+            <box>
+              <size>0.050067366355910074 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_061">
+          <pose>13.038182307345753 -0.16983827685241973 10 0 0 0.052753694480906624</pose>
+          <geometry>
+            <box>
+              <size>0.050069654573685132 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_062">
+          <pose>13.088400196723487 -0.16716466040591971 10 0 0 0.053626486373630176</pose>
+          <geometry>
+            <box>
+              <size>0.050071981250071881 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_063">
+          <pose>13.138618086101228 -0.16444708686397597 10 0 0 0.054499319158323137</pose>
+          <geometry>
+            <box>
+              <size>0.050074346401102462 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_064">
+          <pose>13.188835975478975 -0.16168554999734053 10 0 0 0.055372193505794441</pose>
+          <geometry>
+            <box>
+              <size>0.050076750043065728 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_065">
+          <pose>13.239053864856725 -0.15888004347478679 10 0 0 0.056245110087119833</pose>
+          <geometry>
+            <box>
+              <size>0.05007919219253408 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_066">
+          <pose>13.289271754234486 -0.15603056086303618 10 0 0 0.057118069573683733</pose>
+          <geometry>
+            <box>
+              <size>0.050081672866337273 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_067">
+          <pose>13.339489643612248 -0.15313709562668426 10 0 0 0.057991072637158948</pose>
+          <geometry>
+            <box>
+              <size>0.050084192081580395 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_068">
+          <pose>13.38970753299002 -0.15019964112812559 10 0 0 0.058864119949510567</pose>
+          <geometry>
+            <box>
+              <size>0.050086749855644243 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_069">
+          <pose>13.439925422367798 -0.14721819062747687 10 0 0 0.059737212183027091</pose>
+          <geometry>
+            <box>
+              <size>0.050089346206167909 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_070">
+          <pose>13.49014331174558 -0.14419273728249993 10 0 0 0.06061035001028673</pose>
+          <geometry>
+            <box>
+              <size>0.050091981151075722 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_071">
+          <pose>13.540361201123373 -0.14112327414852194 10 0 0 0.061483534104199981</pose>
+          <geometry>
+            <box>
+              <size>0.050094654708550991 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_072">
+          <pose>13.590579090501169 -0.1380097941783561 10 0 0 0.062356765137989878</pose>
+          <geometry>
+            <box>
+              <size>0.050097366897054088 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_073">
+          <pose>13.640796979878973 -0.13485229022222014 10 0 0 0.063230043785194548</pose>
+          <geometry>
+            <box>
+              <size>0.050100117735322809 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_074">
+          <pose>13.691014869256787 -0.13165075502765347 10 0 0 0.064103370719699751</pose>
+          <geometry>
+            <box>
+              <size>0.050102907242355006 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_075">
+          <pose>13.741232758634602 -0.12840518123943392 10 0 0 0.064976746615704586</pose>
+          <geometry>
+            <box>
+              <size>0.050105735437435524 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_076">
+          <pose>13.791450648012429 -0.12511556139949243 10 0 0 0.065850172147764549</pose>
+          <geometry>
+            <box>
+              <size>0.050108602340110019 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_077">
+          <pose>13.841668537390261 -0.12178188794682707 10 0 0 0.066723647990769741</pose>
+          <geometry>
+            <box>
+              <size>0.050111507970203029 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_078">
+          <pose>13.891886426768099 -0.11840415321741585 10 0 0 0.067597174819950326</pose>
+          <geometry>
+            <box>
+              <size>0.050114452347818382 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_079">
+          <pose>13.942104316145949 -0.11498234944412739 10 0 0 0.068470753310911195</pose>
+          <geometry>
+            <box>
+              <size>0.05011743549332185 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_080">
+          <pose>13.9923222055238 -0.11151646875663207 10 0 0 0.069344384139586338</pose>
+          <geometry>
+            <box>
+              <size>0.050120457427368106 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_081">
+          <pose>14.042540094901664 -0.10800650318131017 10 0 0 0.070218067982298946</pose>
+          <geometry>
+            <box>
+              <size>0.050123518170874591 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_082">
+          <pose>14.092757984279533 -0.10445244464115977 10 0 0 0.071091805515724263</pose>
+          <geometry>
+            <box>
+              <size>0.050126617745039584 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_083">
+          <pose>14.142975873657411 -0.10085428495570364 10 0 0 0.071965597416908222</pose>
+          <geometry>
+            <box>
+              <size>0.05012975617134266 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_084">
+          <pose>14.193193763035298 -0.097212015840893812 10 0 0 0.07283944436328231</pose>
+          <geometry>
+            <box>
+              <size>0.050132933471527336 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_085">
+          <pose>14.24341165241319 -0.093525628909016167 10 0 0 0.073713347032650603</pose>
+          <geometry>
+            <box>
+              <size>0.050136149667628131 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_086">
+          <pose>14.293629541791093 -0.089795115668592551 10 0 0 0.07458730610321318</pose>
+          <geometry>
+            <box>
+              <size>0.050139404781944376 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_087">
+          <pose>14.343847431169003 -0.086020467524282829 10 0 0 0.07546132225355609</pose>
+          <geometry>
+            <box>
+              <size>0.050142698837058346 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_088">
+          <pose>14.394065320546922 -0.082201675776784972 10 0 0 0.076335396162656347</pose>
+          <geometry>
+            <box>
+              <size>0.050146031855835778 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_089">
+          <pose>14.444283209924849 -0.078338731622733915 10 0 0 0.077209528509900996</pose>
+          <geometry>
+            <box>
+              <size>0.050149403861408474 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_090">
+          <pose>14.494501099302783 -0.074431626154599612 10 0 0 0.078083719975074808</pose>
+          <geometry>
+            <box>
+              <size>0.050152814877201475 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_091">
+          <pose>14.544718988680728 -0.070480350360583005 10 0 0 0.078957971238382579</pose>
+          <geometry>
+            <box>
+              <size>0.050156264926906807 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_092">
+          <pose>14.594936878058681 -0.066484895124511806 10 0 0 0.079832282980439997</pose>
+          <geometry>
+            <box>
+              <size>0.050159754034501736 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_093">
+          <pose>14.645154767436642 -0.062445251225734272 10 0 0 0.080706655882275102</pose>
+          <geometry>
+            <box>
+              <size>0.05016328222424922 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_094">
+          <pose>14.695372656814614 -0.058361409339011711 10 0 0 0.081581090625356387</pose>
+          <geometry>
+            <box>
+              <size>0.05016684952068063 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_095">
+          <pose>14.745590546192592 -0.054233360034410538 10 0 0 0.082455587891565818</pose>
+          <geometry>
+            <box>
+              <size>0.050170455948622864 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_096">
+          <pose>14.79580843557058 -0.050061093777191451 10 0 0 0.083330148363239168</pose>
+          <geometry>
+            <box>
+              <size>0.050174101533172213 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_097">
+          <pose>14.846026324948577 -0.045844600927699264 10 0 0 0.084204772723139074</pose>
+          <geometry>
+            <box>
+              <size>0.050177786299712562 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_098">
+          <pose>14.896244214326584 -0.041583871741250139 10 0 0 0.085079461654472277</pose>
+          <geometry>
+            <box>
+              <size>0.05018151027391593 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_099">
+          <pose>14.946462103704603 -0.037278896368017927 10 0 0 0.085954215840904694</pose>
+          <geometry>
+            <box>
+              <size>0.050185273481725183 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_100">
+          <pose>14.996679993082624 -0.032929664852919538 10 0 0 0.086829035966541165</pose>
+          <geometry>
+            <box>
+              <size>0.050189075949381184 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_101">
+          <pose>25.021788935686914 0.84414267527886366 10 0 0 0.08726646259971646</pose>
+          <geometry>
+            <box>
+              <size>20.076396750866948 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_102">
+          <pose>35.046679993082627 1.7211960009431844 10 0 0 0.086829035966548951</pose>
+          <geometry>
+            <box>
+              <size>0.050189075949377653 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_103">
+          <pose>35.096462103704603 1.7255074908813437 10 0 0 0.085954215840895021</pose>
+          <geometry>
+            <box>
+              <size>0.050185273481730491 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_104">
+          <pose>35.146244214326586 1.729775108721709 10 0 0 0.085079461654477745</pose>
+          <geometry>
+            <box>
+              <size>0.050181510273912391 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_105">
+          <pose>35.196026324948576 1.7339988643329753 10 0 0 0.084204772723131788</pose>
+          <geometry>
+            <box>
+              <size>0.050177786299717878 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_106">
+          <pose>35.245808435570581 1.7381787674794948 10 0 0 0.083330148363246162</pose>
+          <geometry>
+            <box>
+              <size>0.050174101533168675 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_107">
+          <pose>35.295590546192592 1.7423148278213885 10 0 0 0.082455587891569454</pose>
+          <geometry>
+            <box>
+              <size>0.050170455948619318 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_108">
+          <pose>35.345372656814611 1.7464070549146615 10 0 0 0.081581090625349933</pose>
+          <geometry>
+            <box>
+              <size>0.050166849520685952 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_109">
+          <pose>35.395154767436644 1.750455458211313 10 0 0 0.080706655882274742</pose>
+          <geometry>
+            <box>
+              <size>0.050163282224245653 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_110">
+          <pose>35.444936878058677 1.7544600470594462 10 0 0 0.079832282980437042</pose>
+          <geometry>
+            <box>
+              <size>0.050159754034507072 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_111">
+          <pose>35.494718988680731 1.7584208307033773 10 0 0 0.078957971238382663</pose>
+          <geometry>
+            <box>
+              <size>0.050156264926903241 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_112">
+          <pose>35.544501099302785 1.762337818283743 10 0 0 0.078083719975083093</pose>
+          <geometry>
+            <box>
+              <size>0.050152814877197943 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_113">
+          <pose>35.594283209924846 1.7662110188376086 10 0 0 0.077209528509892794</pose>
+          <geometry>
+            <box>
+              <size>0.05014940386141379 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_114">
+          <pose>35.644065320546922 1.7700404412985709 10 0 0 0.076335396162664507</pose>
+          <geometry>
+            <box>
+              <size>0.050146031855832246 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_115">
+          <pose>35.693847431168997 1.7738260944968613 10 0 0 0.075461322253545876</pose>
+          <geometry>
+            <box>
+              <size>0.050142698837063654 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_116">
+          <pose>35.743629541791094 1.7775679871594532 10 0 0 0.074587306103215151</pose>
+          <geometry>
+            <box>
+              <size>0.050139404781940816 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_117">
+          <pose>35.793411652413191 1.7812661279101569 10 0 0 0.073713347032660234</pose>
+          <geometry>
+            <box>
+              <size>0.050136149667624606 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_118">
+          <pose>35.843193763035295 1.7849205252697242 10 0 0 0.072839444363270708</pose>
+          <geometry>
+            <box>
+              <size>0.050132933471532637 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_119">
+          <pose>35.892975873657413 1.7885311876559482 10 0 0 0.071965597416917729</pose>
+          <geometry>
+            <box>
+              <size>0.050129756171339135 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_120">
+          <pose>35.942757984279531 1.7920981233837538 10 0 0 0.0710918055157123</pose>
+          <geometry>
+            <box>
+              <size>0.050126617745044885 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_121">
+          <pose>35.99254009490167 1.7956213406653041 10 0 0 0.070218067982311089</pose>
+          <geometry>
+            <box>
+              <size>0.050123518170871073 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_122">
+          <pose>36.042322205523803 1.7991008476100874 10 0 0 0.069344384139589599</pose>
+          <geometry>
+            <box>
+              <size>0.050120457427364561 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_123">
+          <pose>36.092104316145949 1.8025366522250144 10 0 0 0.068470753310904478</pose>
+          <geometry>
+            <box>
+              <size>0.050117435493327173 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_124">
+          <pose>36.141886426768103 1.8059287624145133 10 0 0 0.067597174819952352</pose>
+          <geometry>
+            <box>
+              <size>0.050114452347814829 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_125">
+          <pose>36.191668537390257 1.809277185980616 10 0 0 0.06672364799076376</pose>
+          <geometry>
+            <box>
+              <size>0.050111507970208351 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_126">
+          <pose>36.241450648012432 1.8125819306230531 10 0 0 0.065850172147769767</pose>
+          <geometry>
+            <box>
+              <size>0.050108602340106473 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_127">
+          <pose>36.2912327586346 1.8158430039393396 10 0 0 0.064976746615705044</pose>
+          <geometry>
+            <box>
+              <size>0.050105735437431964 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_128">
+          <pose>36.341014869256789 1.8190604134248645 10 0 0 0.064103370719695976</pose>
+          <geometry>
+            <box>
+              <size>0.050102907242360335 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_129">
+          <pose>36.390796979878978 1.8222341664729793 10 0 0 0.063230043785198753</pose>
+          <geometry>
+            <box>
+              <size>0.050100117735319263 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_130">
+          <pose>36.440579090501167 1.8253642703750774 10 0 0 0.062356765137981586</pose>
+          <geometry>
+            <box>
+              <size>0.050097366897059403 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_131">
+          <pose>36.490361201123378 1.8284507323206856 10 0 0 0.061483534104208488</pose>
+          <geometry>
+            <box>
+              <size>0.050094654708547452 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_132">
+          <pose>36.540143311745581 1.8314935593975417 10 0 0 0.060610350010289367</pose>
+          <geometry>
+            <box>
+              <size>0.050091981151072169 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_133">
+          <pose>36.589925422367799 1.8344927585916784 10 0 0 0.059737212183023781</pose>
+          <geometry>
+            <box>
+              <size>0.050089346206173238 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_134">
+          <pose>36.639707532990023 1.8374483367875045 10 0 0 0.058864119949512246</pose>
+          <geometry>
+            <box>
+              <size>0.050086749855640683 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_135">
+          <pose>36.689489643612248 1.840360300767883 10 0 0 0.057991072637153335</pose>
+          <geometry>
+            <box>
+              <size>0.050084192081585717 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_136">
+          <pose>36.739271754234487 1.8432286572142103 10 0 0 0.057118069573682526</pose>
+          <geometry>
+            <box>
+              <size>0.050081672866333707 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_137">
+          <pose>36.789053864856726 1.8460534127064923 10 0 0 0.056245110087128798</pose>
+          <geometry>
+            <box>
+              <size>0.050079192192530549 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_138">
+          <pose>36.838835975478972 1.8488345737234204 10 0 0 0.055372193505783845</pose>
+          <geometry>
+            <box>
+              <size>0.050076750043071029 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_139">
+          <pose>36.888618086101232 1.8515721466424471 10 0 0 0.054499319158325621</pose>
+          <geometry>
+            <box>
+              <size>0.05007434640109891 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_140">
+          <pose>36.938400196723485 1.8542661377398579 10 0 0 0.053626486373626686</pose>
+          <geometry>
+            <box>
+              <size>0.050071981250077204 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_141">
+          <pose>36.98818230734576 1.8569165531908454 10 0 0 0.052753694480916449</pose>
+          <geometry>
+            <box>
+              <size>0.0500696545736816 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_142">
+          <pose>37.03796441796802 1.8595233990695776 10 0 0 0.051880942809640569</pose>
+          <geometry>
+            <box>
+              <size>0.050067366355906515 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_143">
+          <pose>37.087746528590301 1.8620866813492716 10 0 0 0.051008230689592086</pose>
+          <geometry>
+            <box>
+              <size>0.050065116580993975 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_144">
+          <pose>37.137528639212583 1.8646064059022576 10 0 0 0.05013555745079569</pose>
+          <geometry>
+            <box>
+              <size>0.050062905233433062 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_145">
+          <pose>37.187310749834872 1.8670825785000509 10 0 0 0.049262922423543513</pose>
+          <geometry>
+            <box>
+              <size>0.050060732298030812 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_146">
+          <pose>37.237092860457167 1.8695152048134152 10 0 0 0.048390324938397317</pose>
+          <geometry>
+            <box>
+              <size>0.050058597759805278 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_147">
+          <pose>37.286874971079463 1.8719042904124295 10 0 0 0.047517764326189933</pose>
+          <geometry>
+            <box>
+              <size>0.050056501604091939 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_148">
+          <pose>37.336657081701773 1.8742498407665504 10 0 0 0.04664523991797289</pose>
+          <geometry>
+            <box>
+              <size>0.050054443816472179 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_149">
+          <pose>37.386439192324076 1.8765518612446777 10 0 0 0.045772751045104226</pose>
+          <geometry>
+            <box>
+              <size>0.050052424382773207 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_150">
+          <pose>37.436221302946386 1.8788103571152115 10 0 0 0.044900297039113177</pose>
+          <geometry>
+            <box>
+              <size>0.050050443289138651 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_151">
+          <pose>37.48600341356871 1.8810253335461173 10 0 0 0.044027877231843565</pose>
+          <geometry>
+            <box>
+              <size>0.050048500521921897 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_152">
+          <pose>37.535785524191034 1.8831967956049829 10 0 0 0.043155490955313715</pose>
+          <geometry>
+            <box>
+              <size>0.05004659606779225 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_153">
+          <pose>37.585567634813366 1.8853247482590769 10 0 0 0.042283137541790659</pose>
+          <geometry>
+            <box>
+              <size>0.050044729913663703 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_154">
+          <pose>37.635349745435697 1.8874091963754063 10 0 0 0.041410816323806991</pose>
+          <geometry>
+            <box>
+              <size>0.050042902046694746 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_155">
+          <pose>37.685131856058028 1.8894501447207699 10 0 0 0.040538526634049235</pose>
+          <geometry>
+            <box>
+              <size>0.050041112454358994 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_156">
+          <pose>37.734913966680374 1.8914475979618162 10 0 0 0.039666267805465304</pose>
+          <geometry>
+            <box>
+              <size>0.050039361124338537 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_157">
+          <pose>37.784696077302719 1.8934015606650956 10 0 0 0.03879403917121331</pose>
+          <geometry>
+            <box>
+              <size>0.050037648044630262 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_158">
+          <pose>37.834478187925072 1.8953120372971122 10 0 0 0.037921840064623076</pose>
+          <geometry>
+            <box>
+              <size>0.050035973203474429 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_159">
+          <pose>37.884260298547424 1.8971790322243745 10 0 0 0.037049669819292676</pose>
+          <geometry>
+            <box>
+              <size>0.050034336589354682 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_160">
+          <pose>37.934042409169784 1.8990025497134473 10 0 0 0.036177527768938518</pose>
+          <geometry>
+            <box>
+              <size>0.050032738191068619 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_161">
+          <pose>37.983824519792151 1.9007825939309986 10 0 0 0.035305413247537734</pose>
+          <geometry>
+            <box>
+              <size>0.050031177997621225 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_162">
+          <pose>38.033606630414511 1.9025191689438492 10 0 0 0.03443332558921524</pose>
+          <geometry>
+            <box>
+              <size>0.050029655998331105 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_163">
+          <pose>38.083388741036885 1.9042122787190165 10 0 0 0.033561264128296478</pose>
+          <geometry>
+            <box>
+              <size>0.050028172182759276 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_164">
+          <pose>38.133170851659258 1.9058619271237631 10 0 0 0.032689228199288538</pose>
+          <geometry>
+            <box>
+              <size>0.050026726540708964 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_165">
+          <pose>38.182952962281632 1.9074681179256383 10 0 0 0.031817217136860525</pose>
+          <geometry>
+            <box>
+              <size>0.050025319062296451 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_166">
+          <pose>38.232735072904021 1.9090308547925232 10 0 0 0.03094523027587898</pose>
+          <geometry>
+            <box>
+              <size>0.050023949737844339 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_167">
+          <pose>38.282517183526394 1.9105501412926709 10 0 0 0.030073266951330696</pose>
+          <geometry>
+            <box>
+              <size>0.050022618557987876 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_168">
+          <pose>38.33229929414879 1.9120259808947493 10 0 0 0.029201326498413571</pose>
+          <geometry>
+            <box>
+              <size>0.050021325513603825 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_169">
+          <pose>38.382081404771178 1.9134583769678788 10 0 0 0.028329408252455536</pose>
+          <geometry>
+            <box>
+              <size>0.050020070595810186 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_170">
+          <pose>38.431863515393566 1.914847332781672 10 0 0 0.027457511548927574</pose>
+          <geometry>
+            <box>
+              <size>0.050018853796037148 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_171">
+          <pose>38.481645626015968 1.9161928515062701 10 0 0 0.026585635723478693</pose>
+          <geometry>
+            <box>
+              <size>0.050017675105920339 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_172">
+          <pose>38.531427736638364 1.9174949362123801 10 0 0 0.025713780111876805</pose>
+          <geometry>
+            <box>
+              <size>0.050016534517407216 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_173">
+          <pose>38.581209847260773 1.9187535898713097 10 0 0 0.024841944050031158</pose>
+          <geometry>
+            <box>
+              <size>0.050015432022685873 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_174">
+          <pose>38.630991957883175 1.9199688153550019 10 0 0 0.023970126873999933</pose>
+          <geometry>
+            <box>
+              <size>0.050014367614184922 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_175">
+          <pose>38.680774068505578 1.9211406154360642 10 0 0 0.023098327919947259</pose>
+          <geometry>
+            <box>
+              <size>0.050013341284644339 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_176">
+          <pose>38.730556179127994 1.9222689927878052 10 0 0 0.022226546524186576</pose>
+          <geometry>
+            <box>
+              <size>0.050012353027008821 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_177">
+          <pose>38.780338289750404 1.923353949984262 10 0 0 0.021354782023121809</pose>
+          <geometry>
+            <box>
+              <size>0.050011402834534147 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_178">
+          <pose>38.83012040037282 1.9243954895002311 10 0 0 0.020483033753316844</pose>
+          <geometry>
+            <box>
+              <size>0.050010490700716094 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_179">
+          <pose>38.879902510995237 1.925393613711295 10 0 0 0.019611301051387624</pose>
+          <geometry>
+            <box>
+              <size>0.050009616619290216 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_180">
+          <pose>38.929684621617653 1.9263483248938515 10 0 0 0.018739583254125086</pose>
+          <geometry>
+            <box>
+              <size>0.050008780584302866 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_181">
+          <pose>38.979466732240077 1.9272596252251377 10 0 0 0.017867879698360491</pose>
+          <geometry>
+            <box>
+              <size>0.05000798259000442 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_182">
+          <pose>39.029248842862501 1.9281275167832552 10 0 0 0.016996189721049</pose>
+          <geometry>
+            <box>
+              <size>0.050007222630955812 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_183">
+          <pose>39.079030953484924 1.928952001547195 10 0 0 0.016124512659244101</pose>
+          <geometry>
+            <box>
+              <size>0.050006500701957349 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_184">
+          <pose>39.128813064107355 1.9297330813968596 10 0 0 0.015252847850096207</pose>
+          <geometry>
+            <box>
+              <size>0.050005816798048629 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_185">
+          <pose>39.178595174729772 1.9304707581130824 10 0 0 0.014381194630786385</pose>
+          <geometry>
+            <box>
+              <size>0.050005170914579448 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_186">
+          <pose>39.228377285352209 1.9311650333776522 10 0 0 0.013509552338657591</pose>
+          <geometry>
+            <box>
+              <size>0.050004563047103226 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_187">
+          <pose>39.27815939597464 1.9318159087733278 10 0 0 0.012637920311058874</pose>
+          <geometry>
+            <box>
+              <size>0.050003993191483402 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_188">
+          <pose>39.327941506597078 1.9324233857838595 10 0 0 0.011766297885428999</pose>
+          <geometry>
+            <box>
+              <size>0.050003461343822365 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_189">
+          <pose>39.377723617219509 1.9329874657940036 10 0 0 0.010894684399294984</pose>
+          <geometry>
+            <box>
+              <size>0.050002967500461383 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_190">
+          <pose>39.42750572784194 1.9335081500895399 10 0 0 0.010023079190220869</pose>
+          <geometry>
+            <box>
+              <size>0.050002511658051529 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_191">
+          <pose>39.477287838464378 1.9339854398572864 10 0 0 0.0091514815958230623</pose>
+          <geometry>
+            <box>
+              <size>0.050002093813447092 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_192">
+          <pose>39.527069949086815 1.9344193361851099 10 0 0 0.0082798909537836387</pose>
+          <geometry>
+            <box>
+              <size>0.050001713963812089 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_193">
+          <pose>39.57685205970926 1.9348098400619436 10 0 0 0.0074083066018566894</pose>
+          <geometry>
+            <box>
+              <size>0.050001372106549147 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_194">
+          <pose>39.626634170331691 1.9351569523777927 10 0 0 0.0065367278777691403</pose>
+          <geometry>
+            <box>
+              <size>0.05000106823929943 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_195">
+          <pose>39.676416280954129 1.9354606739237494 10 0 0 0.0056651541193621863</pose>
+          <geometry>
+            <box>
+              <size>0.05000080236001371 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_196">
+          <pose>39.726198391576574 1.9357210053919984 10 0 0 0.0047935846644641018</pose>
+          <geometry>
+            <box>
+              <size>0.050000574466845693 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_197">
+          <pose>39.775980502199012 1.9359379473758269 10 0 0 0.0039220188509394432</pose>
+          <geometry>
+            <box>
+              <size>0.050000384558258573 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_198">
+          <pose>39.825762612821457 1.9361115003696296 10 0 0 0.003050456016706957</pose>
+          <geometry>
+            <box>
+              <size>0.050000232632953973 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_199">
+          <pose>39.875544723443895 1.9362416647689167 10 0 0 0.0021788954996670149</pose>
+          <geometry>
+            <box>
+              <size>0.050000118689871906 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_200">
+          <pose>39.925326834066333 1.9363284408703165 10 0 0 0.0013073366377426483</pose>
+          <geometry>
+            <box>
+              <size>0.0500000427282618 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_201">
+          <pose>39.975108944688785 1.9363718288715792 10 0 0 0.00043577876891180391</pose>
+          <geometry>
+            <box>
+              <size>0.050000004747575919 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+        <collision name="road_box_202">
+          <pose>70 1.9363826996036 10 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>60 0.5 20</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+                <slip1>0.0</slip1>
+                <slip2>0.0</slip2>
+              </ode>
+            </friction>
+            <bounce>
+              <restitution_coefficient>0.0</restitution_coefficient>
+            </bounce>
+          </surface>
+        </collision>
+      </link>
+    </model>
+    <include>
+      <uri>four_wheel</uri>
+      <pose>2 0 0.002 0 0 0</pose>
+      <name>four_wheel</name>
+    </include>
+  </world>
+</sdf>

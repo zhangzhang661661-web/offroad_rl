@@ -58,7 +58,7 @@ def prepare_cases(settings):
     return base, [{"controller": n, "training_seed": "", "path": None} for n in ("pi", "pid")]+cases
 
 
-def run_gazebo(case, config, settings, policy, folder):
+def run_gazebo(case, config, settings, policy, folder, record_contacts=False):
     from .gazebo import GazeboFlat, WHEELS
 
     p, name = config["vehicle"], case["controller"]
@@ -67,7 +67,7 @@ def run_gazebo(case, config, settings, policy, folder):
         cls = TorquePI if name == "pi" else TorquePID
         controller = cls(settings[name], p["control_dt_s"], p["max_drive_nm"], p["max_brake_nm"])
     bridge = GazeboFlat(settings, p, folder / "gazebo.log")
-    rows, previous = [], 0.0
+    rows, previous, contact_rows = [], 0.0, []
     try:
         speed = bridge.reset()
         for i in range(round(settings["duration_s"]/settings["control_dt_s"])):
@@ -98,6 +98,16 @@ def run_gazebo(case, config, settings, policy, folder):
         bridge.close()
         if rows:
             write_csv(folder / "timeseries.csv", rows)
+        if record_contacts:
+            # 直接保存已有的1 ms回调记录；缺失值留空，不用20 ms数据补值。
+            with bridge.condition:
+                for ns in range(bridge.physics_ns, bridge.time_ns+1, bridge.physics_ns):
+                    values = bridge.data["contact"].get(ns, (None,)*4)
+                    pose = bridge.data["pose"].get(ns, (None,)*6)
+                    contact_rows.append({"time_s": ns/1e9, "x_m": pose[0],
+                                         **dict(zip((f"contact_{w}" for w in WHEELS), values))})
+            if contact_rows:
+                write_csv(folder / "wheel_contact.csv", contact_rows)
     checks = {"reset": "每次新建Gazebo服务器，重新加载原场景；不设置车速或位姿",
               "initial_speed_m_s": rows[0]["speed_before_m_s"],
               "control_dt_s": settings["control_dt_s"], "physics_steps_per_action": bridge.steps,
@@ -106,6 +116,11 @@ def run_gazebo(case, config, settings, policy, folder):
               "max_abs_pitch_rad": max(abs(r["pitch_rad"]) for r in rows),
               "contact_zero_samples": {w: sum(r[f"contact_{w}"] == 0 for r in rows) for w in WHEELS},
               "contact_unknown_samples": {w: sum(r[f"contact_{w}"] < 0 for r in rows) for w in WHEELS}}
+    if record_contacts:
+        checks["contact_detail_dt_s"] = bridge.physics_ns/1e9
+        checks["contact_detail_rows"] = len(contact_rows)
+        checks["contact_detail_missing_rows"] = sum(any(r[f"contact_{w}"] is None for w in WHEELS)
+                                                     for r in contact_rows)
     (folder / "interface_checks.json").write_text(json.dumps(checks, ensure_ascii=False, indent=2)+"\n")
     return rows
 

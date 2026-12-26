@@ -18,12 +18,14 @@
 
 - 恒定5°开环：`bash scripts/longitudinal_control/slope/open_loop.sh`。
 - 恒定5°PID：`bash scripts/longitudinal_control/slope/pid_loop.sh`。
-- 平地—5°坡道—平地开环：`bash scripts/longitudinal_control/slope5_flat/open_loop.sh`。
-- 平地—5°坡道—平地PID：`bash scripts/longitudinal_control/slope5_flat/pid_loop.sh`。
+- 平地—5°坡道—平地6段开环：`bash scripts/longitudinal_control/slope5_flat/open_loop.sh`。
+- 平地—5°坡道—平地6段PID：`bash scripts/longitudinal_control/slope5_flat/pid_loop.sh`。
 - 恒定10°开环：`bash scripts/longitudinal_control/slope10/open_loop.sh`。
 - 恒定10°PID：`bash scripts/longitudinal_control/slope10/pid_loop.sh`。
-- 平地—10°坡道—平地开环：`bash scripts/longitudinal_control/slope10_flat/open_loop.sh`。
-- 平地—10°坡道—平地PID：`bash scripts/longitudinal_control/slope10_flat/pid_loop.sh`。
+- 平地—10°坡道—平地6段开环：`bash scripts/longitudinal_control/slope10_flat/open_loop.sh`。
+- 平地—10°坡道—平地6段PID：`bash scripts/longitudinal_control/slope10_flat/pid_loop.sh`。
+
+组合坡道默认双端6段；测试100段时，将对应JSON的`scene`改为`scenes/slope/flat_slope5_flat_100.sdf`或`scenes/slope/flat_slope10_flat_100.sdf`，沿用相同命令。
 
 ## 4. S3：Gazebo分段摩擦路面
 
@@ -170,3 +172,11 @@
 - 3 m/s恒定5°坡道迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_slope5.sh`。
 - 3 m/s恒定10°坡道迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_slope10.sh --gui`。
 - 3 m/s恒定10°坡道迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_slope10.sh`。
+- 3 m/s双端6段5°路线迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_box6.sh --gui`。
+- 3 m/s双端6段5°路线迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_box6.sh`。
+- 3 m/s双端100段5°路线迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_box100.sh --gui`。
+- 3 m/s双端100段5°路线迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_box100.sh`。
+- 3 m/s双端6段10°路线迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_box6_slope10.sh --gui`。
+- 3 m/s双端6段10°路线迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_box6_slope10.sh`。
+- 3 m/s双端100段10°路线迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_box100_slope10.sh --gui`。
+- 3 m/s双端100段10°路线迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_box100_slope10.sh`。

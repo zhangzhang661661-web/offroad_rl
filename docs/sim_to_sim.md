@@ -48,3 +48,13 @@
 
 - 5°测试／绘图：`bash scripts/sim_to_sim/test_slope5.sh --gui`、`bash scripts/sim_to_sim/plot_slope5.sh`。
 - 10°测试／绘图：`bash scripts/sim_to_sim/test_slope10.sh --gui`、`bash scripts/sim_to_sim/plot_slope10.sh`。
+
+## 双端6段与100段box路线（程序已准备）
+
+两套独立入口分别使用正式5°双端6段`scenes/slope/flat_slope5_flat.sdf`、双端100段`scenes/slope/flat_slope5_flat_100.sdf`；与此前对照目录中的相应几何完全一致。两端过渡各5米，总道路100×20米。第七阶段条件为目标3 m/s、初速0、20秒、控制周期0.02秒，seed 12、13、14，每组比较PI/PID、Original SAC与Full-Random SAC。PI为1.3/0.1，PID为1.3/0.1/0.1，满幅每轮5 N·m。与坡面筛选的30秒、Ki=0.3实验分开，不混用结果。
+
+Python从相同碰撞几何读取坡形，自SDF的x=2 m起步，每1 ms更新坡角并复用原VehicleModel积分；动作仍每20 ms更新，网络冻结。它不模拟车身俯仰、独立轮速或接触细节。Gazebo独立读取物理速度、姿态及四轮状态。
+
+结果分别保存到`results/sim_to_sim/slope5_flat_box6/`、`slope5_flat_box100/`，按seed分开，当前已有本地测试结果。常规`timeseries.csv`为20 ms控制采样；`wheel_contact.csv`保存已有回调中的1 ms接触及位置，缺失值留空，接触图使用该文件。控制、车辆与插件不变，本次只更新场景路径，没有重新运行实验。命令见COMMANDS.md。10°也保留相同两类SDF，尚未完成双端路线迁移对照。
+
+10°已补齐独立入口`test_box6_slope10.sh`、`test_box100_slope10.sh`及对应绘图入口，复用相同测试逻辑，只替换场景、标签和结果目录；目标仍为3 m/s，不是10 m/s。结果分别保存到`results/sim_to_sim/slope10_flat_box6/`、`slope10_flat_box100/`，每条命令依次运行三个seed。新增入口尚未运行仿真。

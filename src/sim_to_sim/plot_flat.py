@@ -48,8 +48,11 @@ def plot_case(folder, label):
     axes[1].set_ylabel("Action (+ drive, - brake)")
     axes[2].plot(values(physical, "time_s"), np.degrees(values(physical, "pitch_rad")), label="Gazebo pitch")
     axes[2].set_ylabel("Pitch (deg)")
+    contact_path = folder / "wheel_contact.csv"
+    contact_rows = read_csv(contact_path) if contact_path.is_file() else physical
     for wheel, style in zip(("fl", "fr", "rl", "rr"), ("-", "--", "-.", ":")):
-        axes[3].step(values(physical, "time_s"), values(physical, "contact_"+wheel),
+        contact = [float(r["contact_"+wheel]) if r["contact_"+wheel] else np.nan for r in contact_rows]
+        axes[3].step(values(contact_rows, "time_s"), contact,
                      where="post", ls=style, label=wheel.upper())
     axes[3].set_yticks([-1, 0, 1], ["Unknown", "No report", "Contact"])
     axes[3].set_ylim(-1.15, 1.15)

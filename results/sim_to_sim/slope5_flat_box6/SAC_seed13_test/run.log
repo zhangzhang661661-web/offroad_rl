@@ -1,0 +1,304 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "git_commit": "80ac07fda3999618c5d3fcb71ba0595dfef375c8",
+  "sha256": {
+    "configs/sim_to_sim/box6.yaml": "f696205f551a1dac83fd362a3a5c81c0afbcc526bacaa750c4e0811c103eb49b",
+    "src/sim_to_sim/test_box6.py": "86aced2aed96f87b41198b9dda84ce4f9050bf2075e85ad05b89dce59fb8c14f",
+    "src/sim_to_sim/test_road_common.py": "7123ac9dcb84dd35ab382f5525ac22709275f3c95af040ef5a1991155b8ba5b5",
+    "src/sim_to_sim/road_tools.py": "810fca6aff3e2cf6e7b8725f06756e5a7415cad7998f56f4c1663e2c85c1c2e0",
+    "src/sim_to_sim/test_flat.py": "edc5dd36ba506ff7d768d66f45920e9f2d16507ab1f0fe47cee9d28c6c10fd8f",
+    "src/sim_to_sim/gazebo.py": "2307fd30400f431c471edcd2deb256d1d81abd47f3a4ea7f88c5a833f2319075",
+    "src/sim_to_sim/control_service.py": "deb8f6ecd427d414eb55d865d5c6e12f94437025bb8ee62989df5c1a72f560dc",
+    "results/longitudinal_control/slope_comparison/scenes/flat_slope5_flat_box_segments_06.sdf": "f3094673e192261006aeb20076d451559bd256e2570e777dda67ac7bb7d48714",
+    "src/longitudinal_control/slope5_flat/pid_loop.py": "5211f8336327ff432db827ed64bd205023198a62ca53643b5459a1c1cd3fd922",
+    "models/four_wheel/model.sdf": "4826f6756ff7e592dcda839591774ee3d17bb58f4b404c026b51fe1a5e7c865f",
+    "models/four_wheel/FourWheelSystem.cc": "ec5289c5c3154038a664a324c6d786da269238a5bdd9c56bc9b1914734d891d2",
+    "build/libFourWheelSystem.so": "a9596e5f7586ba4e9602c16df348c8eacf139c3b4ce8cf92f0e0afc94b3d7984",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/env.py": "f254a4c94b9ccf39d6c41d69b0a544b201c88a196c3677a38e208b7b2af4e8af",
+    "src/simple_vehicle/common_tools.py": "f51a1af501605e52f67d41b4f43153be9f229be986501fcb1ea2d7d1c1e137e0",
+    "src/simple_vehicle/comparison_tools.py": "4fca6a21bfcf28c6819b9f1641a7e03f5dd36d7ad4ddd88ef47cd5ee516e3a3b",
+    "src/randomization/test_common.py": "3459bf1b83356f775517b64e7df114997b3e35c3eb5287cc79600c883d7cddf2",
+    "src/mismatch/metrics.py": "d84e81e1a554c5cb963015d01ddbaab49afbbcf681058be14d44641f2c1ad26d"
+  },
+  "settings": {
+    "case_name": "box6",
+    "label": "Flat-Slope5-Flat | Box 6",
+    "segments_per_transition": 6,
+    "result_dir": "results/sim_to_sim/slope5_flat_box6",
+    "scene": "results/longitudinal_control/slope_comparison/scenes/flat_slope5_flat_box_segments_06.sdf",
+    "original_model_dir": "models/sac/mismatch/original",
+    "randomized_model_dir": "models/sac/randomization/full",
+    "training_seeds": [
+      13
+    ],
+    "training_steps": 50000,
+    "simulator_seed": 42,
+    "test_seed": 100,
+    "target_speed_m_s": 3.0,
+    "initial_speed_m_s": 0.0,
+    "duration_s": 20.0,
+    "control_dt_s": 0.02,
+    "settling_tolerance_percent": 5.0,
+    "cpu_threads": 1,
+    "pi": {
+      "kp": 1.3,
+      "ki": 0.1
+    },
+    "pid": {
+      "kp": 1.3,
+      "ki": 0.1,
+      "kd": 0.1
+    },
+    "config_file": "configs/sim_to_sim/box6.yaml",
+    "gui": false
+  },
+  "experiment_config": {
+    "vehicle": {
+      "chassis_mass_kg": 20.0,
+      "wheel_mass_kg": 1.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.01125,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 0.0,
+      "traction_coefficient": 0.8,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02
+    },
+    "seed": 100,
+    "environment": {
+      "target_speed_m_s": 3.0,
+      "initial_speed_m_s": 0.0,
+      "duration_s": 20.0,
+      "reward_weights": {
+        "speed_error": 0.5,
+        "action": 0.01,
+        "action_change": 0.5
+      },
+      "target_mode": "fixed"
+    },
+    "baselines": {
+      "pi": {
+        "kp": 1.3,
+        "ki": 0.1
+      },
+      "pid": {
+        "kp": 1.3,
+        "ki": 0.1,
+        "kd": 0.1
+      },
+      "steady_window_s": 4.0,
+      "success_window_s": 2.0,
+      "relative_error_bands_percent": [
+        2.0,
+        5.0
+      ]
+    },
+    "interface_check": {
+      "segment_s": 1.0,
+      "actions": [
+        0.2,
+        0.0,
+        -0.2,
+        0.0
+      ]
+    },
+    "validation_cases": [
+      {
+        "name": "rest",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0
+      },
+      {
+        "name": "coast",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0
+      },
+      {
+        "name": "drive",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2
+      },
+      {
+        "name": "brake",
+        "duration_s": 4.0,
+        "initial_speed_m_s": 3.0,
+        "action": -0.2
+      },
+      {
+        "name": "heavy",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2,
+        "changes": {
+          "chassis_mass_kg": 26.0
+        }
+      },
+      {
+        "name": "uphill",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0,
+        "changes": {
+          "slope_deg": 5.0
+        }
+      },
+      {
+        "name": "high_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6
+      },
+      {
+        "name": "low_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6,
+        "changes": {
+          "traction_coefficient": 0.2
+        }
+      },
+      {
+        "name": "rolling_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "rolling_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "air_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      },
+      {
+        "name": "air_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      }
+    ]
+  },
+  "gazebo": "8.15.0",
+  "initial_sdf_pose": [
+    2.0,
+    0.0,
+    0.002,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "collision_profile_x_z_m": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      10.0,
+      0.0
+    ],
+    [
+      10.833333333333325,
+      0.00605280144255993
+    ],
+    [
+      11.666666666666671,
+      0.024215039075899947
+    ],
+    [
+      12.499999999999996,
+      0.05449822496552997
+    ],
+    [
+      13.333333333333336,
+      0.09692158647273999
+    ],
+    [
+      14.166666666666675,
+      0.15151212744867998
+    ],
+    [
+      15.000000000000002,
+      0.21830471454256
+    ],
+    [
+      35.0,
+      1.96807798506104
+    ],
+    [
+      35.83333333333334,
+      2.0348705721549205
+    ],
+    [
+      36.666666666666664,
+      2.08946111313086
+    ],
+    [
+      37.5,
+      2.1318844746380705
+    ],
+    [
+      38.33333333333334,
+      2.1621676605277
+    ],
+    [
+      39.16666666666665,
+      2.1803298981610295
+    ],
+    [
+      40.0,
+      2.186382699603601
+    ],
+    [
+      100.0,
+      2.1863826996036
+    ]
+  ],
+  "route": "坡角来自实际box碰撞顶面；两端各5米，段数由配置指定。Python每1 ms按自身x更新坡角",
+  "python_assumption": "一维质点沿道路运动；无车身俯仰、独立轮速或接触状态；不模拟接缝冲击和离地",
+  "policy": "冻结、确定性预测；Python与Gazebo分别闭环运行，不共享各自的速度或位置",
+  "mapping": "观测[v,v_ref,v_ref-v,previous_action]；动作正驱动、负制动；每轮最大5 N·m",
+  "contact": "Gazebo原始1=报告接触，0=未报告，-1=未知；不滤波物理步的0",
+  "models": {
+    "models/sac/mismatch/original/SAC_50000_13.zip": "592c74175eda79da464f52f553d8c7c0162bc324d34230d4afd9de622aa448de",
+    "models/sac/randomization/full/SAC_50000_13.zip": "45cc6270778cf996bf255df35578ddd4e6cc39da8ac25884a3b93884fd78040c"
+  }
+}
+完成Flat-Slope5-Flat | Box 6，seed 13，pi，Gazebo RMSE=0.4736 m/s
+完成Flat-Slope5-Flat | Box 6，seed 13，pid，Gazebo RMSE=0.4865 m/s
+完成Flat-Slope5-Flat | Box 6，seed 13，original_sac，Gazebo RMSE=0.2918 m/s
+完成Flat-Slope5-Flat | Box 6，seed 13，full_random_sac，Gazebo RMSE=0.2915 m/s
