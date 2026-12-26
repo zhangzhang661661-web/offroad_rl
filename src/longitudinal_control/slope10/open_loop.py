@@ -7,10 +7,8 @@ import os
 import signal
 import sys
 import subprocess
-import tempfile
 import time
 import xml.etree.ElementTree as ET
-from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -75,43 +73,6 @@ def save_csv(rows, output):
         writer.writerows(rows)  # None 写为空字段，不伪造缺失的物理量。
 
 
-def save_plot(rows, output):
-    with tempfile.TemporaryDirectory(prefix="offroad-plot-") as cache:
-        os.environ["MPLCONFIGDIR"] = cache
-        os.environ["PATH"] = "/usr/bin:/bin:" + os.environ.get("PATH", "")
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-
-        def values(index):
-            return [row[index] if row[index] is not None else math.nan for row in rows]
-
-        times = values(0)
-        fig, axes = plt.subplots(4, 1, figsize=(10, 10), sharex=True)
-        axes[0].plot(times, values(2), "--", label="Reference speed (open loop)")
-        axes[0].plot(times, values(3), label="Actual speed")
-        axes[0].set_ylabel("Speed (m/s)")
-        axes[1].step(times, values(4), where="post", label="Each wheel")
-        axes[1].set_ylabel("Drive command (N m)")
-        axes[2].plot(times, values(1), "--", label="Road grade (+ uphill)")
-        axes[2].plot(times, [math.degrees(v) for v in values(12)],
-                     label="Body pitch (+ nose down)")
-        axes[2].set_ylabel("Angle (deg)")
-        for i, wheel in enumerate(WHEELS):
-            axes[3].step(times, values(14 + i), where="post", label=wheel.upper(),
-                         linestyle=("-", "--", "-.", ":")[i])
-        axes[3].set_yticks([-1, 0, 1], ["Unknown", "No report", "Contact"])
-        axes[3].set_ylim(-1.2, 1.2)
-        axes[3].set_ylabel("Wheel contact")
-        axes[3].set_xlabel("Simulation time (s)")
-        for ax in axes:
-            ax.grid(True, alpha=0.3)
-            ax.legend(loc="best")
-        fig.tight_layout()
-        fig.savefig(output / "curves.png", dpi=150)
-        plt.close(fig)
-
-
 def main():
     # 1. 读取实验参数、场景与结果目录。
     config = json.loads((ROOT / "configs/longitudinal_control/slope10/open_loop.json").read_text())
@@ -143,8 +104,10 @@ def main():
     drive_until_ns = round(drive_until * 1_000_000_000)
     refresh_ns = round(refresh_interval * 1_000_000_000)
 
-    output = ROOT / "results/longitudinal_control/slope10/open_loop" / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    output.mkdir(parents=True)
+    output = ROOT / "results/longitudinal_control/slope10/open_loop"
+    if output.exists():
+        raise FileExistsError(f"已有结果，不会覆盖：{output}。请先备份并移走该目录后重跑。")
+    output.mkdir(parents=True, exist_ok=False)
     snapshot = {"experiment": config, "vehicle": vehicle,
                 "scene": str(world_path.relative_to(ROOT)),
                 "physics_step_s": step, "slope_deg": slope}
@@ -270,10 +233,10 @@ def main():
             reset_reply = subprocess.check_output([
                 "gz", "service", "--service", f"/world/{world.get('name')}/control",
                 "--reqtype", "gz.msgs.WorldControl", "--reptype", "gz.msgs.Boolean",
-                "--timeout", "5000", "--req", "reset: {all: true}"], text=True, timeout=10)
+                "--timeout", "5000", "--req", "pause: true reset: {all: true}"], text=True, timeout=10)
             if "data: true" not in reset_reply:
                 raise RuntimeError("重置仿真失败")
-            log.write("启动时执行 reset all，随后检查零初速并重新发送指令。\n")
+            log.write("启动时保持暂停并执行 reset all，随后检查零初速并重新发送指令。\n")
             accepted_commands.clear()
             deadline = time.monotonic() + 15
             expected = [drive_torque] * 4 + [0.0] * 4
@@ -295,6 +258,9 @@ def main():
                 if gui.poll() is not None:
                     raise RuntimeError("Gazebo GUI 已提前退出，请查看 run.log")
 
+            if any(ns > 0 for data in (samples, poses, contacts) for ns in data):
+                raise RuntimeError("初始化期间仿真已提前运行，不能用于对照")
+            log.write("初始化期间仿真时间保持0，零初速及初始指令确认通过。\n")
             reply = subprocess.check_output([
                 "gz", "service", "--service", f"/world/{world.get('name')}/control",
                 "--reqtype", "gz.msgs.WorldControl", "--reptype", "gz.msgs.Boolean",
@@ -338,8 +304,6 @@ def main():
         log.write(f"不完整行数：{len(rows) - len(complete_ns)}（CSV 中缺失字段留空）。\n")
         unknown_count = sum(v == -1 for ns, values in contacts.items() if ns > 0 for v in values)
         log.write(f"正仿真时间的未知接触值数量：{unknown_count}。\n")
-        if rows:
-            save_plot(rows, output)
         if failure is not None:
             raise failure
         if len(complete_ns) < 3 or len(send_times) < 2:

@@ -1,5 +1,0 @@
-Gazebo Sim: 8.15.0
-seed: 42
-Command: gz sim -s --iterations 20000 --seed 42 -v 2 /home/allin/Projects/offroad_rl/scenes/flat/flat2.sdf
-记录的是控制指令，实际生效可能有通信延迟。
-完成：20001 条数据；最大指令刷新间隔 0.02 s

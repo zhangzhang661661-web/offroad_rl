@@ -1,0 +1,14 @@
+Gazebo Sim: 8.15.0
+engine: DART
+seed: 42
+Command: gz sim -s --iterations 4001 --seed 42 -v 2 /tmp/offroad-s3-5efvsick/scene.sdf
+Source scene: scenes/mixed_friction/mixed_friction.sdf；初始位姿：52.0 0 0.002 0 0 0。
+实际加载的路面区间与mu：[(0.0, 50.0, 0.8), (50.0, 100.0, 0.2)]；互换摩擦顺序：False。
+场景加载副本放在临时目录，初始位姿及摩擦顺序按上述配置设置，源SDF不变，结束后自动清理。
+实际速度来自body_twist.linear.x；actuator_nm是插件上次SetForce的数值，不是求解器测量值。
+r*omega-v仅为水平直行时的滑动诊断量，不是另算的车速；mu是仿真设置，不代表真实轮胎附着。
+接触1=存在轮地记录，0=未报告，-1=未知；不滤波、不补值。
+reset all成功，零初速检查通过，8个控制指令已确认。
+样本数 4001，预期 4001；四话题完全同步：True；正时间未知接触 0。
+最大指令刷新间隔 0.02 s。
+时间覆盖、同步和通信检查通过；不等于接触或摩擦物理验证已经通过。

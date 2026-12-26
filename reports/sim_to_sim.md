@@ -61,7 +61,7 @@ Python从相同碰撞几何读取坡形，自SDF的x=2 m起步，每1 ms更新�
 
 ## 分段摩擦迁移：低摩擦起步
 
-基于原`scenes/mixed_friction/mixed_friction.sdf`生成临时运行副本，只交换两区mu、mu2与对应显示颜色：前50米为0.2，后50米为0.8，车轮仍为0.8；源SDF不变。采用低摩擦起步，让加速阶段更容易出现牵引限制。沿用原车、3 m/s、零初速、20秒、20 ms控制周期和训练seed 12/13/14，每组独立比较PI、PID、Original SAC与Full-Random SAC，网络冻结。现有S3固定驱动/制动结果已确认两档路面参数影响牵引响应，见[mixed_friction_report.md](mixed_friction_report.md)。
+基于原`scenes/mixed_friction/mixed_friction.sdf`生成临时运行副本，只交换两区mu、mu2与对应显示颜色：前50米为0.2，后50米为0.8，车轮仍为0.8；源SDF不变。采用低摩擦起步，让加速阶段更容易出现牵引限制。沿用原车、3 m/s、零初速、20秒、20 ms控制周期和训练seed 12/13/14，每组独立比较PI、PID、Original SAC与Full-Random SAC，网络冻结。现有S3固定驱动/制动结果已确认两档路面参数影响牵引响应，见[道路场景报告](scenarios.md#4-s3分段摩擦验证)。
 
 Python从SDF的x=2米起步，每1 ms按自身车身位置切换牵引上限；两档牵引系数在新YAML中按运行路面顺序显式配置为0.2、0.8。这是与SDF同数值的名义近似，未经等效标定；不模拟前后轴跨界期间的分区接触、独立轮速或空转能量。Gazebo速度与轮速均从插件物理状态读取，不用Python计算值代替。
 

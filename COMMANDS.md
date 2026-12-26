@@ -16,30 +16,49 @@
 
 ## 2. S1：Gazebo平地速度控制
 
-- 平地开环 (test+plot)：`bash scripts/longitudinal_control/flat/open_loop.sh`。
-- 平地PI (test+plot)：`bash scripts/longitudinal_control/flat/pi_loop.sh`。
-- 平地PID (test+plot)：`bash scripts/longitudinal_control/flat/pid_loop.sh`。
+本节测试及下节恒定5°测试，可在测试命令末尾加 `--headless`，不显示GUI、无需按Enter。
+
+- 平地开环测试：`bash scripts/longitudinal_control/flat/open_loop.sh`。
+- 平地开环绘图：`bash scripts/longitudinal_control/flat/plot_open_loop.sh`。
+- 平地PI测试：`bash scripts/longitudinal_control/flat/pi_loop.sh`。
+- 平地PI绘图：`bash scripts/longitudinal_control/flat/plot_pi_loop.sh`。
+- 平地PID测试：`bash scripts/longitudinal_control/flat/pid_loop.sh`。
+- 平地PID绘图：`bash scripts/longitudinal_control/flat/plot_pid_loop.sh`。
 
 ## 3. S2：Gazebo坡道速度控制
 
-- 恒定5°开环 (test+plot)：`bash scripts/longitudinal_control/slope/open_loop.sh`。
-- 恒定5°PID (test+plot)：`bash scripts/longitudinal_control/slope/pid_loop.sh`。
-- 平地—5°坡道—平地6段开环 (test+plot)：`bash scripts/longitudinal_control/slope5_flat/open_loop.sh`。
-- 平地—5°坡道—平地6段PID (test+plot)：`bash scripts/longitudinal_control/slope5_flat/pid_loop.sh`。
-- 恒定10°开环 (test+plot)：`bash scripts/longitudinal_control/slope10/open_loop.sh`。
-- 恒定10°PID (test+plot)：`bash scripts/longitudinal_control/slope10/pid_loop.sh`。
-- 平地—10°坡道—平地6段开环 (test+plot)：`bash scripts/longitudinal_control/slope10_flat/open_loop.sh`。
-- 平地—10°坡道—平地6段PID (test+plot)：`bash scripts/longitudinal_control/slope10_flat/pid_loop.sh`。
+- 恒定5°开环测试：`bash scripts/longitudinal_control/slope/open_loop.sh`。
+- 恒定5°开环绘图：`bash scripts/longitudinal_control/slope/plot_open_loop.sh`。
+- 恒定5°PID测试：`bash scripts/longitudinal_control/slope/pid_loop.sh`。
+- 恒定5°PID绘图：`bash scripts/longitudinal_control/slope/plot_pid_loop.sh`。
+- 平地—5°坡道—平地开环测试：`bash scripts/longitudinal_control/slope5_flat/open_loop.sh`。
+- 平地—5°坡道—平地开环绘图：`bash scripts/longitudinal_control/slope5_flat/plot_open_loop.sh`。
+- 平地—5°坡道—平地PID测试：`bash scripts/longitudinal_control/slope5_flat/pid_loop.sh`。
+- 平地—5°坡道—平地PID绘图：`bash scripts/longitudinal_control/slope5_flat/plot_pid_loop.sh`。
+- 恒定10°开环测试：`bash scripts/longitudinal_control/slope10/open_loop.sh`。
+- 恒定10°开环绘图：`bash scripts/longitudinal_control/slope10/plot_open_loop.sh`。
+- 恒定10°PID测试：`bash scripts/longitudinal_control/slope10/pid_loop.sh`。
+- 恒定10°PID绘图：`bash scripts/longitudinal_control/slope10/plot_pid_loop.sh`。
+- 平地—10°坡道—平地开环测试：`bash scripts/longitudinal_control/slope10_flat/open_loop.sh`。
+- 平地—10°坡道—平地开环绘图：`bash scripts/longitudinal_control/slope10_flat/plot_open_loop.sh`。
+- 平地—10°坡道—平地PID测试：`bash scripts/longitudinal_control/slope10_flat/pid_loop.sh`。
+- 平地—10°坡道—平地PID绘图：`bash scripts/longitudinal_control/slope10_flat/plot_pid_loop.sh`。
 
-组合坡道默认双端6段；测试100段时，将对应JSON的`scene`改为`scenes/slope/flat_slope5_flat_100.sdf`或`scenes/slope/flat_slope10_flat_100.sdf`，沿用相同命令。
+组合坡道默认双端6段；测试100段时，将对应JSON的`scene`改为`scenes/slope/flat_slope5_flat_100.sdf`或`scenes/slope/flat_slope10_flat_100.sdf`。两种结果分别保存至`box6/`、`box100/`，绘图读取当前JSON所选版本。
+
 
 ## 4. S3：Gazebo分段摩擦路面
 
-- 固定驱动测试 (test+plot)：`bash scripts/longitudinal_control/mixed_friction/traction_test.sh`。
-- 固定制动测试 (test+plot)：`bash scripts/longitudinal_control/mixed_friction/brake_test.sh`。
-- 分段摩擦开环 (test+plot)：`bash scripts/longitudinal_control/mixed_friction/open_loop.sh`。
-- 分段摩擦PID (test+plot)：`bash scripts/longitudinal_control/mixed_friction/pid_loop.sh`。
-- 低摩擦到高摩擦PID（目标3 m/s） (test+plot)：`bash scripts/longitudinal_control/mixed_friction/pid_step.sh`。
+- 固定驱动测试：`bash scripts/longitudinal_control/mixed_friction/traction_test.sh`。
+- 固定驱动绘图：`bash scripts/longitudinal_control/mixed_friction/plot_traction_test.sh`。
+- 固定制动测试：`bash scripts/longitudinal_control/mixed_friction/brake_test.sh`。
+- 固定制动绘图：`bash scripts/longitudinal_control/mixed_friction/plot_brake_test.sh`。
+- 分段摩擦开环测试：`bash scripts/longitudinal_control/mixed_friction/open_loop.sh`。
+- 分段摩擦开环绘图：`bash scripts/longitudinal_control/mixed_friction/plot_open_loop.sh`。
+- 分段摩擦PID测试：`bash scripts/longitudinal_control/mixed_friction/pid_loop.sh`。
+- 分段摩擦PID绘图：`bash scripts/longitudinal_control/mixed_friction/plot_pid_loop.sh`。
+- 低到高摩擦PID（目标3 m/s）测试：`bash scripts/longitudinal_control/mixed_friction/pid_step.sh`。
+- 低到高摩擦PID（目标3 m/s）绘图：`bash scripts/longitudinal_control/mixed_friction/plot_pid_step.sh`。
 
 ## 5. 一维模型与PI/PID基线
 

@@ -91,9 +91,10 @@ bash scripts/vehicle_validation/build.sh
 
 ```bash
 bash scripts/longitudinal_control/flat/pid_loop.sh
+bash scripts/longitudinal_control/flat/plot_pid_loop.sh
 ```
 
-结果保存到 `results/longitudinal_control/flat/pid_loop/时间戳/`。车辆由关节扭矩驱动，Gazebo实际纵向速度读取 `/four_wheel/body_twist` 的 `linear.x`。
+测试保存CSV、配置和日志，绘图命令单独生成PNG，结果位于 `results/longitudinal_control/flat/pid_loop/`。车辆由关节扭矩驱动，Gazebo实际纵向速度读取 `/four_wheel/body_twist` 的 `linear.x`。
 
 ### Python环境检查与基线
 

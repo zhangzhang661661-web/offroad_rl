@@ -1,3 +1,0 @@
-case,segments_per_transition,samples,end_time_s,zero_fraction,longest_zero_ms,max_delta_speed_20ms_m_s,max_delta_command_nm,peak_speed_m_s,final_speed_m_s,end_x_m,unknown_contact_values_after_0_1s
-original_box_segments_06_pid_repeat,6,30001,30.0,0.0016889632107023411,11.0,0.009515405341322225,0.06767217620780819,3.4126027773261467,3.005493150853369,91.86506652832031,0
-original_box_segments_100_pid,100,30001,30.0,0.009966555183946488,12.0,0.007843391788977971,0.04028219826699697,3.413555024850491,3.005506933225439,91.86475372314453,0

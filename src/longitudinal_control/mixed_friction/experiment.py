@@ -1,7 +1,6 @@
 #!/usr/bin/python3
-"""固定驱动与固定制动测试共用的启动、数据记录和绘图。"""
+"""分段摩擦实验共用的启动、控制与数据记录。"""
 import csv
-from datetime import datetime
 import hashlib
 import json
 import math
@@ -119,46 +118,6 @@ def friction_entries(rows, vehicle, road):
     return entries
 
 
-def plot(rows, output, radius, entries=()):
-    with tempfile.TemporaryDirectory(prefix="offroad-plot-") as cache:
-        os.environ["MPLCONFIGDIR"] = cache
-        os.environ["PATH"] = "/usr/bin:/bin:" + os.environ.get("PATH", "")
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-
-        def values(key):
-            return [row[key] if row[key] is not None else math.nan for row in rows]
-
-        t = values("time_s")
-        fig, axes = plt.subplots(4, 1, figsize=(10, 10), sharex=True)
-        axes[0].plot(t, values("target_speed_m_s"), "--", label="Reference speed")
-        axes[0].plot(t, values("actual_speed_m_s"), label="Actual speed")
-        axes[0].set_ylabel("Speed (m/s)")
-        axes[1].step(t, values("fl_drive_command_nm"), where="post", label="Drive / wheel")
-        axes[1].step(t, values("fl_brake_command_nm"), where="post", label="Brake / wheel")
-        axes[1].set_ylabel("Command (N m)")
-        for i, wheel in enumerate(WHEELS):
-            slip = [radius*w-v for w, v in zip(values(wheel+"_omega_rad_s"), values("actual_speed_m_s"))]
-            axes[2].plot(t, slip, label=wheel.upper(), linestyle=("-", "--", "-.", ":")[i])
-            axes[3].step(t, values(wheel+"_contact"), where="post", label=wheel.upper(),
-                         linestyle=("-", "--", "-.", ":")[i])
-        axes[2].set_ylabel("r*omega - v (m/s)")
-        axes[3].set_ylabel("Wheel contact")
-        axes[3].set_yticks([-1, 0, 1], ["Unknown", "No report", "Contact"])
-        axes[3].set_ylim(-1.2, 1.2)
-        axes[3].set_xlabel("Simulation time (s)")
-        for ax in axes:
-            for (label, entry_time), color in zip(entries, ("purple", "brown")):
-                ax.axvline(entry_time, color=color, linestyle=":", linewidth=1.2,
-                           label=f"{label} ({entry_time:.3f} s)" if ax is axes[0] else "_nolegend_")
-            ax.grid(True, alpha=.3)
-            ax.legend(loc="best")
-        fig.tight_layout()
-        fig.savefig(output / "curves.png", dpi=150)
-        plt.close(fig)
-
-
 def scene_signature(tree):
     """忽略出生位置，保存场景校验值用于两组对照，不保存SDF副本。"""
     pose = tree.getroot().find("world/include/pose")
@@ -226,9 +185,8 @@ def run_case(experiment, case_name, temporary):
             raise ValueError("驱动或制动指令超过原车限幅")
     if not (ROOT/"build/libFourWheelSystem.so").is_file():
         raise RuntimeError("请先运行 bash scripts/vehicle_validation/build.sh")
-    run_stamp = os.environ.get("OFFROAD_S3_RUN_STAMP") or datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    output = ROOT/f"results/longitudinal_control/mixed_friction/{experiment}"/run_stamp/case_name
-    output.mkdir(parents=True)
+    output = ROOT/f"results/longitudinal_control/mixed_friction/{experiment}"/case_name
+    output.mkdir(parents=True, exist_ok=False)
     snapshot = {"experiment": config, "case": case, "vehicle": vehicle,
                 "physics_step_s": step, "road_x0_x1_mu": road,
                 "initial_pose": list(map(float, world.findtext("include/pose").split())),
@@ -419,9 +377,6 @@ def run_case(experiment, case_name, temporary):
             writer = csv.DictWriter(file, COLUMNS)
             writer.writeheader()
             writer.writerows(rows)
-        if rows:
-            entries = friction_entries(rows, vehicle, road) if experiment in ("open_loop", "pid_loop", "pid_step") else ()
-            plot(rows, output, vehicle["wheel_radius"], entries)
         if failure is not None:
             raise failure
         expected_count = round(config["duration_s"]/step)+1
@@ -440,13 +395,15 @@ def run_case(experiment, case_name, temporary):
 def main(experiment):
     # 每个工况使用独立进程和通信分区，避免沿用上一工况的数据。
     config = json.loads((ROOT/f"configs/longitudinal_control/mixed_friction/{experiment}.json").read_text())
-    run_stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    output = ROOT/f"results/longitudinal_control/mixed_friction/{experiment}"
+    if output.exists():
+        raise FileExistsError(f"已有结果，不会覆盖：{output}。请先备份并移走该目录后重跑。")
     for case in config["cases"]:
         command = ["/usr/bin/python3", str(Path(__file__).resolve()), experiment, case["name"]]
         if "--headless" in sys.argv:
             command.append("--headless")
-        subprocess.run(command, check=True, env={**os.environ, "OFFROAD_S3_RUN_STAMP": run_stamp})
-    return ROOT/f"results/longitudinal_control/mixed_friction/{experiment}"/run_stamp
+        subprocess.run(command, check=True)
+    return output
 
 
 if __name__ == "__main__":

@@ -1,0 +1,67 @@
+{
+  "settings": {
+    "base_config": "configs/longitudinal_control/slope5_flat/pid_loop.json",
+    "result_dir": "results/longitudinal_control/slope_comparison/segment_count",
+    "segments": [
+      4,
+      5,
+      6,
+      7,
+      20,
+      50,
+      100,
+      200
+    ],
+    "repeats": 3,
+    "geometry": {
+      "slope_deg": 5.0,
+      "transition_length_m": 5.0,
+      "initial_flat_length_m": 10.0,
+      "slope_horizontal_length_m": 20.0,
+      "road_length_m": 100.0,
+      "road_width_m": 20.0,
+      "board_thickness_m": 0.5
+    },
+    "windows_x_m": {
+      "entry": [
+        8.0,
+        17.0
+      ],
+      "exit": [
+        33.0,
+        42.0
+      ]
+    }
+  },
+  "pid": {
+    "scene": "scenes/slope/flat_slope5_flat.sdf",
+    "duration_s": 30,
+    "target_speed_m_s": 3.0,
+    "kp": 1.3,
+    "ki": 0.3,
+    "kd": 0.1,
+    "refresh_s": 0.02
+  },
+  "version": "8.15.0",
+  "git_commit": "35e937230f7329eb1953496b5f1072d3492a1e64",
+  "sha256": {
+    "configs/longitudinal_control/slope_comparison.json": "ec2b1c230572efb3621fdaef58ccee34755c9cb783c2be7a9849fed37084a804",
+    "configs/longitudinal_control/slope5_flat/pid_loop.json": "1100db8038956eb3fc552d39337792632f0d35f589bb3e90b9b69e5b5b6f7794",
+    "scenes/slope/flat_slope5_flat.sdf": "f3094673e192261006aeb20076d451559bd256e2570e777dda67ac7bb7d48714",
+    "src/longitudinal_control/test_slope_comparison.py": "9092dbfb4beb661d7586bd94b57f71c30c7a134922273c7875ea033dc0473f7a",
+    "src/longitudinal_control/slope5_flat/pid_loop.py": "cd1d5f3b75a63ba38d7000e539b2ba3bd44886bb8b63cbbecb9d897cad3013ae",
+    "configs/vehicle.json": "1eaf554e84a364679e6f8d2a890d9ee48099169efd7248cb330b4209e78fee27",
+    "models/four_wheel/model.sdf": "4826f6756ff7e592dcda839591774ee3d17bb58f4b404c026b51fe1a5e7c865f",
+    "models/four_wheel/FourWheelSystem.cc": "ec5289c5c3154038a664a324c6d786da269238a5bdd9c56bc9b1914734d891d2",
+    "build/libFourWheelSystem.so": "a9596e5f7586ba4e9602c16df348c8eacf139c3b4ce8cf92f0e0afc94b3d7984",
+    "results/longitudinal_control/slope_comparison/segment_count/scenes/box_segments_004.sdf": "3a76a9ffe97daf5652faa8083baf32b03eda3b12713b6c5fc63fb791df7f605d",
+    "results/longitudinal_control/slope_comparison/segment_count/scenes/box_segments_005.sdf": "7cff252b85197671d31eb16f32ffb2cf2e26ae7e77293caa222c32e35f755803",
+    "results/longitudinal_control/slope_comparison/segment_count/scenes/box_segments_006.sdf": "67a8939e775225694b90b66994e54d10d376124c3bdab926757c22cdcc0e39a0",
+    "results/longitudinal_control/slope_comparison/segment_count/scenes/box_segments_007.sdf": "e087dcde31bc8783af18204ad79a3c5339574a7057faaeca4d1edb9598f5937c",
+    "results/longitudinal_control/slope_comparison/segment_count/scenes/box_segments_020.sdf": "7bd23c0a989183c072212bc1caac95ba8051def421a7f812c3cff7405b753397",
+    "results/longitudinal_control/slope_comparison/segment_count/scenes/box_segments_050.sdf": "6a826505d8f2ad382762004494b80e0157466a5d065f806ff185e517d23db9bd",
+    "results/longitudinal_control/slope_comparison/segment_count/scenes/box_segments_100.sdf": "4428128fc68bfc01e4ae5652fd92d036361c81b6dbd6327834764e1485b79792",
+    "results/longitudinal_control/slope_comparison/segment_count/scenes/box_segments_200.sdf": "2804c8972dd263af2954393ffd5b2c7a0387a2269f12f400345fd07d5319c4b6"
+  },
+  "measurement": "接触0占比为区域内四轮0数/四轮观测数，最长0按1ms累计；速度和指令取相邻20ms网格最大绝对差；未知值不作0，不补值"
+}

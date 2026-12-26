@@ -1,0 +1,55 @@
+{
+  "experiment": "brake_test",
+  "same_road_and_vehicle": true,
+  "same_command_sequence": true,
+  "cases": {
+    "high": {
+      "source_scene": "scenes/mixed_friction/mixed_friction.sdf",
+      "initial_x_m": 2.0,
+      "region_x_m": [
+        0.0,
+        50.0
+      ],
+      "samples": 24001,
+      "whole_vehicle_stays_in_region": true,
+      "zero_contact_count_after_0p1_s": 0,
+      "unknown_contact_count_after_0p1_s": 0,
+      "preparation_window_s": [
+        1,
+        16
+      ],
+      "preparation_max_abs_r_omega_minus_v_m_s": 0.00041026897961274583,
+      "preparation_slip_tolerance_m_s": 0.001,
+      "brake_initial_speed_m_s": 3.076717947733418,
+      "brake_initial_wheel_speed_difference_m_s": 9.654758770238914e-08,
+      "stop_threshold_m_s": 0.05,
+      "stop_time_s": 0.9909999999999997,
+      "stop_distance_m": 1.5369529724121094
+    },
+    "low": {
+      "source_scene": "scenes/mixed_friction/mixed_friction.sdf",
+      "initial_x_m": 52.0,
+      "region_x_m": [
+        50.0,
+        100.0
+      ],
+      "samples": 24001,
+      "whole_vehicle_stays_in_region": true,
+      "zero_contact_count_after_0p1_s": 0,
+      "unknown_contact_count_after_0p1_s": 0,
+      "preparation_window_s": [
+        1,
+        16
+      ],
+      "preparation_max_abs_r_omega_minus_v_m_s": 0.00046155099989849703,
+      "preparation_slip_tolerance_m_s": 0.001,
+      "brake_initial_speed_m_s": 3.076769229784737,
+      "brake_initial_wheel_speed_difference_m_s": 2.680705968316488e-08,
+      "stop_threshold_m_s": 0.05,
+      "stop_time_s": 1.5429999999999993,
+      "stop_distance_m": 2.4103240966796875
+    }
+  },
+  "comparison_valid": true,
+  "issues": []
+}

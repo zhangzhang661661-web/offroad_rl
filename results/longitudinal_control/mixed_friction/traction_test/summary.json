@@ -1,0 +1,45 @@
+{
+  "experiment": "traction_test",
+  "same_road_and_vehicle": true,
+  "same_command_sequence": true,
+  "cases": {
+    "high": {
+      "source_scene": "scenes/mixed_friction/mixed_friction.sdf",
+      "initial_x_m": 2.0,
+      "region_x_m": [
+        0.0,
+        50.0
+      ],
+      "samples": 4001,
+      "whole_vehicle_stays_in_region": true,
+      "zero_contact_count_after_0p1_s": 0,
+      "unknown_contact_count_after_0p1_s": 0,
+      "acceleration_window_s": [
+        1.2,
+        2.8
+      ],
+      "mean_acceleration_m_s2": 3.076923077045362,
+      "mean_abs_r_omega_minus_v_m_s": 1.9461302502202646e-07
+    },
+    "low": {
+      "source_scene": "scenes/mixed_friction/mixed_friction.sdf",
+      "initial_x_m": 52.0,
+      "region_x_m": [
+        50.0,
+        100.0
+      ],
+      "samples": 4001,
+      "whole_vehicle_stays_in_region": true,
+      "zero_contact_count_after_0p1_s": 0,
+      "unknown_contact_count_after_0p1_s": 0,
+      "acceleration_window_s": [
+        1.2,
+        2.8
+      ],
+      "mean_acceleration_m_s2": 1.9619999995378277,
+      "mean_abs_r_omega_minus_v_m_s": 14.494000087191269
+    }
+  },
+  "comparison_valid": true,
+  "issues": []
+}

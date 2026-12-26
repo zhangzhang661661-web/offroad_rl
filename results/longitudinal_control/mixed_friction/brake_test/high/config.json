@@ -1,0 +1,118 @@
+{
+  "experiment": {
+    "duration_s": 24,
+    "phases": [
+      {
+        "start_s": 0,
+        "drive_nm": 0.0,
+        "brake_nm": 0.0
+      },
+      {
+        "start_s": 1,
+        "drive_nm": 0.2,
+        "brake_nm": 0.0
+      },
+      {
+        "start_s": 16,
+        "drive_nm": 0.0,
+        "brake_nm": 3.0
+      }
+    ],
+    "cases": [
+      {
+        "name": "high",
+        "scene": "scenes/mixed_friction/mixed_friction.sdf",
+        "start_x_m": 2.0,
+        "region_x_m": [
+          0.0,
+          50.0
+        ]
+      },
+      {
+        "name": "low",
+        "scene": "scenes/mixed_friction/mixed_friction.sdf",
+        "start_x_m": 52.0,
+        "region_x_m": [
+          50.0,
+          100.0
+        ]
+      }
+    ],
+    "controller": "open_loop",
+    "refresh_s": 0.02,
+    "target_speed_steps": [
+      {
+        "start_s": 0,
+        "speed_m_s": 3.0
+      }
+    ],
+    "preparation_slip_tolerance_m_s": 0.001
+  },
+  "case": {
+    "name": "high",
+    "scene": "scenes/mixed_friction/mixed_friction.sdf",
+    "start_x_m": 2.0,
+    "region_x_m": [
+      0.0,
+      50.0
+    ]
+  },
+  "vehicle": {
+    "chassis_mass": 20.0,
+    "chassis_size": [
+      1.0,
+      0.5,
+      0.2
+    ],
+    "chassis_z": 0.3,
+    "wheel_mass": 1.0,
+    "wheel_radius": 0.15,
+    "wheel_width": 0.08,
+    "wheelbase": 0.7,
+    "track": 0.62,
+    "spawn_clearance": 0.002,
+    "ground_mu": 0.8,
+    "ground_mu2": 0.8,
+    "wheel_mu": 0.8,
+    "wheel_mu2": 0.8,
+    "slip1": 0.0,
+    "slip2": 0.0,
+    "restitution": 0.0,
+    "max_drive_nm": 5.0,
+    "max_brake_nm": 5.0,
+    "brake_regularization_rad_s": 0.5,
+    "command_timeout_sim_s": 0.5,
+    "step_size_s": 0.001,
+    "seed": 42
+  },
+  "physics_step_s": 0.001,
+  "road_x0_x1_mu": [
+    [
+      0.0,
+      50.0,
+      0.8
+    ],
+    [
+      50.0,
+      100.0,
+      0.2
+    ]
+  ],
+  "initial_pose": [
+    2.0,
+    0.0,
+    0.002,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scene_geometry_sha256": "7a0f88699921aebb59634e0f27001ad630a415ed2293bc84c5ad5dfe20866f84",
+  "git_commit": "35e937230f7329eb1953496b5f1072d3492a1e64",
+  "sha256": {
+    "scenes/mixed_friction/mixed_friction.sdf": "eaa0ea123c6eb39ef11a5abe6163aab08942dde59decea49179f68653d16a56b",
+    "src/longitudinal_control/mixed_friction/experiment.py": "decf1048ebefd8e6bef09247827f41cac6c34f53104f84772e1e0fa872937625",
+    "models/four_wheel/model.sdf": "4826f6756ff7e592dcda839591774ee3d17bb58f4b404c026b51fe1a5e7c865f",
+    "models/four_wheel/FourWheelSystem.cc": "ec5289c5c3154038a664a324c6d786da269238a5bdd9c56bc9b1914734d891d2",
+    "build/libFourWheelSystem.so": "a9596e5f7586ba4e9602c16df348c8eacf139c3b4ce8cf92f0e0afc94b3d7984"
+  }
+}

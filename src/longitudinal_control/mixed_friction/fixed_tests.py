@@ -1,10 +1,8 @@
-"""固定驱动、固定制动的两组结果检查和对比图。"""
+"""固定驱动、固定制动的两组结果检查与指标汇总。"""
 import csv
 import json
 import math
-import os
 import statistics
-import tempfile
 
 
 def summarize(output, experiment):
@@ -100,35 +98,6 @@ def summarize(output, experiment):
                "comparison_valid": not failures, "issues": failures}
     (output/"summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False)+"\n")
 
-    with tempfile.TemporaryDirectory(prefix="offroad-plot-") as cache:
-        os.environ["MPLCONFIGDIR"] = cache
-        os.environ["PATH"] = "/usr/bin:/bin:"+os.environ.get("PATH", "")
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        fig, axes = plt.subplots(4, 1, figsize=(10, 10), sharex=True)
-        for name in ("high", "low"):
-            rows = data[name]
-            t = [row["time_s"] for row in rows]
-            label = name.capitalize()+" friction"
-            axes[0].plot(t, [row["actual_speed_m_s"] for row in rows], label=label)
-            axes[2].plot(t, [statistics.mean(configs[name]["vehicle"]["wheel_radius"]*row[wheel+"_omega_rad_s"]
-                                            -row["actual_speed_m_s"] for wheel in ("fl", "fr", "rl", "rr"))
-                             for row in rows], label=label)
-            axes[3].plot(t, [row["surface_mu_body"] for row in rows], label=label)
-        rows = data["high"]
-        t = [row["time_s"] for row in rows]
-        axes[1].step(t, [row["fl_drive_command_nm"] for row in rows], where="post", label="Drive / wheel")
-        axes[1].step(t, [row["fl_brake_command_nm"] for row in rows], where="post", label="Brake / wheel")
-        for ax, label in zip(axes, ("Speed (m/s)", "Command (N m)", "Mean r*omega - v (m/s)", "Surface setting")):
-            ax.set_ylabel(label)
-            ax.grid(True, alpha=.3)
-            ax.legend(loc="best")
-        axes[3].set_xlabel("Simulation time (s)")
-        fig.tight_layout()
-        fig.savefig(output/"comparison.png", dpi=150)
-        plt.close(fig)
-
     print("两组比较检查："+("通过" if not failures else "未通过"))
     for name, result in results.items():
         if experiment == "traction_test":
@@ -136,6 +105,6 @@ def summarize(output, experiment):
         else:
             print(f"{name}：制动初速 {result['brake_initial_speed_m_s']:.4f} m/s，"
                   f"降至0.05 m/s的距离 {result['stop_distance_m']} m。")
-    print(f"对比图：{output/'comparison.png'}")
+    print(f"汇总：{output/'summary.json'}")
     if failures:
         raise RuntimeError("；".join(failures))
