@@ -1,0 +1,77 @@
+{
+  "video": "demonstration.webm",
+  "fps": 30,
+  "resolution": [
+    1280,
+    720
+  ],
+  "duration_s": 68.0,
+  "audio": false,
+  "scenarios": [
+    {
+      "scene": "flat",
+      "controller": "Full-Random SAC",
+      "training_seed": 13,
+      "duration_sim_s": 20.0,
+      "speed_rmse_m_s": 0.2920414965694315,
+      "peak_speed_m_s": 3.0556963472383716,
+      "final_speed_m_s": 3.029707082806398,
+      "csv": "flat/timeseries.csv",
+      "decoded_frame_count": 543,
+      "measured_capture_fps": 22.775980165567088,
+      "max_capture_frame_interval_s": 0.08199999999999896
+    },
+    {
+      "scene": "slope5",
+      "controller": "Full-Random SAC",
+      "training_seed": 13,
+      "duration_sim_s": 20.0,
+      "speed_rmse_m_s": 0.2914602031018349,
+      "peak_speed_m_s": 3.055696347238312,
+      "final_speed_m_s": 3.029707076372078,
+      "csv": "slope5/timeseries.csv",
+      "decoded_frame_count": 560,
+      "measured_capture_fps": 22.649001256026903,
+      "max_capture_frame_interval_s": 0.088
+    },
+    {
+      "scene": "mass_0_5",
+      "controller": "Full-Random SAC",
+      "mass_ratio": 0.5,
+      "total_mass_kg": 12.0,
+      "training_seed": 13,
+      "speed_rmse_m_s": 0.24940286598857273,
+      "final_speed_m_s": 3.02970708125088,
+      "csv": "mass_0_5/timeseries.csv",
+      "decoded_frame_count": 552,
+      "measured_capture_fps": 23.141537169256615,
+      "max_capture_frame_interval_s": 0.088
+    },
+    {
+      "scene": "mass_1_0",
+      "controller": "Full-Random SAC",
+      "mass_ratio": 1.0,
+      "total_mass_kg": 24.0,
+      "training_seed": 13,
+      "speed_rmse_m_s": 0.2920414965694315,
+      "final_speed_m_s": 3.029707082806398,
+      "csv": "mass_1_0/timeseries.csv",
+      "decoded_frame_count": 504,
+      "measured_capture_fps": 21.041623091403473,
+      "max_capture_frame_interval_s": 0.10200000000000031
+    },
+    {
+      "scene": "mass_1_5",
+      "controller": "Full-Random SAC",
+      "mass_ratio": 1.5,
+      "total_mass_kg": 36.0,
+      "training_seed": 13,
+      "speed_rmse_m_s": 0.35986480950006133,
+      "final_speed_m_s": 3.029707076648235,
+      "csv": "mass_1_5/timeseries.csv",
+      "decoded_frame_count": 514,
+      "measured_capture_fps": 21.466231483806176,
+      "max_capture_frame_interval_s": 0.1280000000000001
+    }
+  ]
+}

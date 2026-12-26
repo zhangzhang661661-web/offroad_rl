@@ -1,0 +1,49 @@
+# 复用已完成的3 m/s实验及冻结Full-Random SAC，仅用于演示录制。
+experiment_config: configs/sim_to_sim/flat.yaml
+controller: full_random_sac
+training_seed: 13
+result_dir: results/demonstration
+# 120帧目标在本机原始录制中仅达到约36帧/秒，改用较低的采集负担。
+fps: 30
+camera_offset_m: [-5.0, -6.0, 3.5]
+camera_follow_gain: 1.0
+road_visual_colors:
+  flat: [0.74, 0.78, 0.82, 1.0]
+  slope: [0.43, 0.49, 0.55, 1.0]
+road_grid:
+  spacing_m: 1.0
+  line_width_m: 0.02
+  surface_offset_m: 0.002
+  color: [0.95, 0.95, 0.95, 1.0]
+mass_comparison:
+  title: "03  质量变化对比"
+  subtitle: "0.5 / 1.0 / 1.5倍质量 · 同一冻结网络 · 目标速度3 m/s"
+  slow_start_s: 2.0
+  slow_playback_rate: 0.5
+scenes:
+  - name: flat
+    scene: scenes/flat/flat2.sdf
+    slope_deg: 0.0
+    title: "01  平地速度跟踪"
+    subtitle: "标准质量 · 高摩擦路面 · 目标速度 3 m/s"
+  - name: slope5
+    scene: scenes/slope/flat_slope5_flat_100.sdf
+    slope_deg: 5.0
+    camera_offset_m: [0.0, -8.0, 2.5]
+    title: "02  平地 → 5°坡道 → 坡顶平地"
+    subtitle: "两端各5米、100段过渡 · 冻结同一个 SAC 网络"
+  - name: mass_0_5
+    scene: scenes/flat/flat2.sdf
+    slope_deg: 0.0
+    mass_ratio: 0.5
+    comparison_group: mass
+  - name: mass_1_0
+    scene: scenes/flat/flat2.sdf
+    slope_deg: 0.0
+    mass_ratio: 1.0
+    comparison_group: mass
+  - name: mass_1_5
+    scene: scenes/flat/flat2.sdf
+    slope_deg: 0.0
+    mass_ratio: 1.5
+    comparison_group: mass

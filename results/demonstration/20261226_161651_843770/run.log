@@ -1,0 +1,264 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "git_commit": "e13cddde5e16f5b75dce3a7b897c8a472c6777f1",
+  "sha256": {
+    "configs/demonstration/video.yaml": "a11e0d7165edb605a3716bcccd34ad292071230bfa6c4676c00d816029cbb53e",
+    "configs/sim_to_sim/flat.yaml": "30708785c58dd0315063174b6a080ffabb11b4069bc29bd88f42b9f4eb7ee2a9",
+    "src/demonstration/record_video.py": "beb729ec30bdc5720a641add502cb1841d093d9a3f3f2262d1b49548a6c53c16",
+    "src/sim_to_sim/gazebo.py": "2307fd30400f431c471edcd2deb256d1d81abd47f3a4ea7f88c5a833f2319075",
+    "configs/vehicle.json": "1eaf554e84a364679e6f8d2a890d9ee48099169efd7248cb330b4209e78fee27",
+    "models/four_wheel/model.sdf": "4826f6756ff7e592dcda839591774ee3d17bb58f4b404c026b51fe1a5e7c865f",
+    "models/four_wheel/FourWheelSystem.cc": "ec5289c5c3154038a664a324c6d786da269238a5bdd9c56bc9b1914734d891d2",
+    "build/libFourWheelSystem.so": "a9596e5f7586ba4e9602c16df348c8eacf139c3b4ce8cf92f0e0afc94b3d7984"
+  },
+  "video_config": {
+    "experiment_config": "configs/sim_to_sim/flat.yaml",
+    "controller": "full_random_sac",
+    "training_seed": 13,
+    "result_dir": "results/demonstration",
+    "fps": 30,
+    "camera_offset_m": [
+      -5.0,
+      -6.0,
+      3.5
+    ],
+    "camera_follow_gain": 1.0,
+    "road_visual_colors": {
+      "flat": [
+        0.74,
+        0.78,
+        0.82,
+        1.0
+      ],
+      "slope": [
+        0.43,
+        0.49,
+        0.55,
+        1.0
+      ]
+    },
+    "road_grid": {
+      "spacing_m": 1.0,
+      "line_width_m": 0.02,
+      "surface_offset_m": 0.002,
+      "color": [
+        0.95,
+        0.95,
+        0.95,
+        1.0
+      ]
+    },
+    "mass_comparison": {
+      "title": "03  质量变化对比",
+      "subtitle": "0.5 / 1.0 / 1.5倍质量 · 同一冻结网络 · 目标速度3 m/s",
+      "slow_start_s": 2.0,
+      "slow_playback_rate": 0.5
+    },
+    "scenes": [
+      {
+        "name": "flat",
+        "scene": "scenes/flat/flat2.sdf",
+        "slope_deg": 0.0,
+        "title": "01  平地速度跟踪",
+        "subtitle": "标准质量 · 高摩擦路面 · 目标速度 3 m/s"
+      },
+      {
+        "name": "slope5",
+        "scene": "scenes/slope/flat_slope5_flat_100.sdf",
+        "slope_deg": 5.0,
+        "camera_offset_m": [
+          0.0,
+          -8.0,
+          2.5
+        ],
+        "title": "02  平地 → 5°坡道 → 坡顶平地",
+        "subtitle": "两端各5米、100段过渡 · 冻结同一个 SAC 网络"
+      },
+      {
+        "name": "mass_0_5",
+        "scene": "scenes/flat/flat2.sdf",
+        "slope_deg": 0.0,
+        "mass_ratio": 0.5,
+        "comparison_group": "mass"
+      },
+      {
+        "name": "mass_1_0",
+        "scene": "scenes/flat/flat2.sdf",
+        "slope_deg": 0.0,
+        "mass_ratio": 1.0,
+        "comparison_group": "mass"
+      },
+      {
+        "name": "mass_1_5",
+        "scene": "scenes/flat/flat2.sdf",
+        "slope_deg": 0.0,
+        "mass_ratio": 1.5,
+        "comparison_group": "mass"
+      }
+    ]
+  },
+  "experiment_config": {
+    "vehicle": {
+      "chassis_mass_kg": 20.0,
+      "wheel_mass_kg": 1.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.01125,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 0.0,
+      "traction_coefficient": 0.8,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02
+    },
+    "seed": 100,
+    "environment": {
+      "target_speed_m_s": 3.0,
+      "initial_speed_m_s": 0.0,
+      "duration_s": 20.0,
+      "reward_weights": {
+        "speed_error": 0.5,
+        "action": 0.01,
+        "action_change": 0.5
+      },
+      "target_mode": "fixed"
+    },
+    "baselines": {
+      "pi": {
+        "kp": 1.3,
+        "ki": 0.1
+      },
+      "pid": {
+        "kp": 1.3,
+        "ki": 0.1,
+        "kd": 0.1
+      },
+      "steady_window_s": 4.0,
+      "success_window_s": 2.0,
+      "relative_error_bands_percent": [
+        2.0,
+        5.0
+      ]
+    },
+    "interface_check": {
+      "segment_s": 1.0,
+      "actions": [
+        0.2,
+        0.0,
+        -0.2,
+        0.0
+      ]
+    },
+    "validation_cases": [
+      {
+        "name": "rest",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0
+      },
+      {
+        "name": "coast",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0
+      },
+      {
+        "name": "drive",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2
+      },
+      {
+        "name": "brake",
+        "duration_s": 4.0,
+        "initial_speed_m_s": 3.0,
+        "action": -0.2
+      },
+      {
+        "name": "heavy",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2,
+        "changes": {
+          "chassis_mass_kg": 26.0
+        }
+      },
+      {
+        "name": "uphill",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0,
+        "changes": {
+          "slope_deg": 5.0
+        }
+      },
+      {
+        "name": "high_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6
+      },
+      {
+        "name": "low_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6,
+        "changes": {
+          "traction_coefficient": 0.2
+        }
+      },
+      {
+        "name": "rolling_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "rolling_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "air_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      },
+      {
+        "name": "air_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      }
+    ]
+  },
+  "gazebo": "8.15.0",
+  "model_sha256": "45cc6270778cf996bf255df35578ddd4e6cc39da8ac25884a3b93884fd78040c",
+  "policy": "冻结full_random_sac，确定性预测，不调用learn",
+  "capture": "异步捕获本程序新建的Gazebo窗口，非逐物理步渲染"
+}

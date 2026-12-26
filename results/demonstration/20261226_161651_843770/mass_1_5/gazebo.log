@@ -1,0 +1,16 @@
+Command: /usr/bin/gz sim -s --seed 42 -v 2 /home/allin/Projects/offroad_rl/results/demonstration/20261226_161651_843770/mass_1_5/display_scene.sdf
+libEGL warning: pci id for fd 67: 10de:27e0, driver (null)
+
+pci id for fd 68: 10de:27e0, driver (null)
+pci id for fd 69: 10de:27e0, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 67: 10de:27e0, driver (null)
+
+pci id for fd 68: 10de:27e0, driver (null)
+pci id for fd 69: 10de:27e0, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 67: 10de:27e0, driver (null)
+
+[1;33m[Wrn] [Component.hh:144] [0m[1;33mTrying to serialize component with data type [[0m[1;33mSt6vectorIdSaIdEE[0m[1;33m], which doesn't have [0m[1;33m`operator<<`. Component will not be serialized.[0m[1;33m[0m
+GUI return code: 0
+Server return code: 0

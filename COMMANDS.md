@@ -189,3 +189,8 @@
 - 四项载荷验证绘图（读取最新结果）：`bash scripts/wheel_vehicle/plot_loads.sh`。
 - 新轮速模型低→高摩擦测试（三个seed、GUI）：`bash scripts/wheel_vehicle/test_mixed_friction.sh --gui`。
 - 新轮速模型低→高摩擦绘图：`bash scripts/wheel_vehicle/plot_mixed_friction.sh`。
+
+## 12. 演示视频
+
+- 录制平地、5°双端100段路线及三组质量：`bash scripts/demonstration/record_video.sh`。
+- 合成最新一次完整录制：`bash scripts/demonstration/compose_video.sh`。

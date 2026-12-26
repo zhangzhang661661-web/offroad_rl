@@ -1,0 +1,67 @@
+{
+  "mass_ratio": 1.5,
+  "total_mass_kg": 36.0,
+  "assumption": "各link质量与惯量同比缩放，几何和各局部质心不变",
+  "links": [
+    {
+      "link": "chassis",
+      "mass_kg": 30.0,
+      "inertia_kg_m2": {
+        "ixx": 0.7250000000000001,
+        "iyy": 2.6,
+        "izz": 3.125,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "link": "fl",
+      "mass_kg": 1.5,
+      "inertia_kg_m2": {
+        "ixx": 0.0092375,
+        "iyy": 0.0092375,
+        "izz": 0.016875,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "link": "fr",
+      "mass_kg": 1.5,
+      "inertia_kg_m2": {
+        "ixx": 0.0092375,
+        "iyy": 0.0092375,
+        "izz": 0.016875,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "link": "rl",
+      "mass_kg": 1.5,
+      "inertia_kg_m2": {
+        "ixx": 0.0092375,
+        "iyy": 0.0092375,
+        "izz": 0.016875,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    },
+    {
+      "link": "rr",
+      "mass_kg": 1.5,
+      "inertia_kg_m2": {
+        "ixx": 0.0092375,
+        "iyy": 0.0092375,
+        "izz": 0.016875,
+        "ixy": 0.0,
+        "ixz": 0.0,
+        "iyz": 0.0
+      }
+    }
+  ]
+}
