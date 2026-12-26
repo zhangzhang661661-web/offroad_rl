@@ -105,9 +105,9 @@ def main(config_path=CONFIG):
         required.append(output / "model_metrics.csv")
         missing = [path for path in required if not path.is_file()]
         if missing:
-            script_folder = "wheel_vehicle" if settings.get("python_model") == "independent_wheels" else "sim_to_sim"
+            script_name = "test_wheel_mixed_friction.sh" if settings.get("python_model") == "independent_wheels" else "test_mixed_friction.sh"
             parser.error(f"测试数据不完整，缺少：{missing[0]}\n"
-                         f"请先运行：bash scripts/{script_folder}/test_mixed_friction.sh --gui")
+                         f"请先运行：bash scripts/sim_to_sim/{script_name} --gui")
     plt.rcParams.update({"font.size": 12, "lines.linewidth": 1.8})
     for seed in settings["training_seeds"]:
         plot_seed(seed, settings)

@@ -59,7 +59,7 @@ def run_seed(settings, seed, road, profile, pose):
     python_assumption = "每1 ms按自身车身x切换整车牵引上限；无独立轮速，不模拟跨界时前后轴分区及空转能量"
     python_sources = []
     if settings.get("python_model") == "independent_wheels":
-        from src.wheel_vehicle.friction_env import WheelFrictionEnv
+        from src.sim_to_sim.wheel_friction_env import WheelFrictionEnv
 
         parameters = yaml.safe_load((ROOT / settings["python_vehicle_config"]).read_text())
         # 原有车辆参数保持一致，只补充轴距、质心和新求解器所需参数。
@@ -70,8 +70,8 @@ def run_seed(settings, seed, road, profile, pose):
         env_class = WheelFrictionEnv
         python_assumption = ("四轮独立自转，每1 ms按各轮轴心X查询路面系数；联立准静态前后轴载荷与切向冲量；"
                              "不模拟车身俯仰/竖向运动、悬架或轮胎变形，四维观测与冻结网络不变")
-        python_sources = [ROOT / settings["python_vehicle_config"], ROOT / "src/wheel_vehicle/model.py",
-                          ROOT / "src/wheel_vehicle/friction_env.py", ROOT / "src/wheel_vehicle/test_mixed_friction.py"]
+        python_sources = [ROOT / settings["python_vehicle_config"], ROOT / "src/sim_to_sim/wheel_model.py",
+                          ROOT / "src/sim_to_sim/wheel_friction_env.py", ROOT / "src/sim_to_sim/test_wheel_mixed_friction.py"]
     if base["vehicle"]["physics_dt_s"] != .001:
         raise ValueError("当前分段摩擦场景的物理步长为1 ms")
     vehicle = json.loads((ROOT / "configs/vehicle.json").read_text())

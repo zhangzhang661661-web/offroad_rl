@@ -1,46 +1,52 @@
 # 常用命令
 
-在项目根目录执行。以下按实验推进顺序分组，调参实验按编号1～5排列。
+在项目根目录执行。以下按实验推进顺序分组，调参实验按编号1～5排列。`(test+plot)`表示测试程序会自动绘图，无需另运行绘图命令。
 
 ## 1. 车辆与插件验证
 
 - 编译车辆插件：`bash scripts/vehicle_validation/build.sh`。
-- 车辆静置验证：`/usr/bin/python3 src/vehicle_validation/test_vehicle.py rest --gui`。
-- 3米落下测试：`bash scripts/vehicle_validation/contact_drop.sh`。
+- 打开平地场景（仅启动Gazebo）：`bash scripts/vehicle_validation/run.sh`。
+- 打开5°坡道场景（仅启动Gazebo）：`bash scripts/vehicle_validation/run_slope.sh`。
+- 车辆静置验证 (test+plot)：`/usr/bin/python3 src/vehicle_validation/test_vehicle.py rest --gui`。
+- 车辆固定驱动验证 (test+plot)：`/usr/bin/python3 src/vehicle_validation/test_vehicle.py drive --gui`。
+- 车辆固定制动验证 (test+plot)：`/usr/bin/python3 src/vehicle_validation/test_vehicle.py brake --gui`。
+- 车辆变质量验证 (test+plot)：`/usr/bin/python3 src/vehicle_validation/test_vehicle.py mass --gui`。
+- 车辆坡道验证 (test+plot)：`/usr/bin/python3 src/vehicle_validation/test_vehicle.py slope --gui`。
+- 3米落下测试 (test+plot)：`bash scripts/vehicle_validation/contact_drop.sh`。
 
 ## 2. S1：Gazebo平地速度控制
 
-- 平地开环：`bash scripts/longitudinal_control/flat/open_loop.sh`。
-- 平地PI：`bash scripts/longitudinal_control/flat/pi_loop.sh`。
-- 平地PID：`bash scripts/longitudinal_control/flat/pid_loop.sh`。
+- 平地开环 (test+plot)：`bash scripts/longitudinal_control/flat/open_loop.sh`。
+- 平地PI (test+plot)：`bash scripts/longitudinal_control/flat/pi_loop.sh`。
+- 平地PID (test+plot)：`bash scripts/longitudinal_control/flat/pid_loop.sh`。
 
 ## 3. S2：Gazebo坡道速度控制
 
-- 恒定5°开环：`bash scripts/longitudinal_control/slope/open_loop.sh`。
-- 恒定5°PID：`bash scripts/longitudinal_control/slope/pid_loop.sh`。
-- 平地—5°坡道—平地6段开环：`bash scripts/longitudinal_control/slope5_flat/open_loop.sh`。
-- 平地—5°坡道—平地6段PID：`bash scripts/longitudinal_control/slope5_flat/pid_loop.sh`。
-- 恒定10°开环：`bash scripts/longitudinal_control/slope10/open_loop.sh`。
-- 恒定10°PID：`bash scripts/longitudinal_control/slope10/pid_loop.sh`。
-- 平地—10°坡道—平地6段开环：`bash scripts/longitudinal_control/slope10_flat/open_loop.sh`。
-- 平地—10°坡道—平地6段PID：`bash scripts/longitudinal_control/slope10_flat/pid_loop.sh`。
+- 恒定5°开环 (test+plot)：`bash scripts/longitudinal_control/slope/open_loop.sh`。
+- 恒定5°PID (test+plot)：`bash scripts/longitudinal_control/slope/pid_loop.sh`。
+- 平地—5°坡道—平地6段开环 (test+plot)：`bash scripts/longitudinal_control/slope5_flat/open_loop.sh`。
+- 平地—5°坡道—平地6段PID (test+plot)：`bash scripts/longitudinal_control/slope5_flat/pid_loop.sh`。
+- 恒定10°开环 (test+plot)：`bash scripts/longitudinal_control/slope10/open_loop.sh`。
+- 恒定10°PID (test+plot)：`bash scripts/longitudinal_control/slope10/pid_loop.sh`。
+- 平地—10°坡道—平地6段开环 (test+plot)：`bash scripts/longitudinal_control/slope10_flat/open_loop.sh`。
+- 平地—10°坡道—平地6段PID (test+plot)：`bash scripts/longitudinal_control/slope10_flat/pid_loop.sh`。
 
 组合坡道默认双端6段；测试100段时，将对应JSON的`scene`改为`scenes/slope/flat_slope5_flat_100.sdf`或`scenes/slope/flat_slope10_flat_100.sdf`，沿用相同命令。
 
 ## 4. S3：Gazebo分段摩擦路面
 
-- 固定驱动测试：`bash scripts/longitudinal_control/mixed_friction/traction_test.sh`。
-- 固定制动测试：`bash scripts/longitudinal_control/mixed_friction/brake_test.sh`。
-- 分段摩擦开环：`bash scripts/longitudinal_control/mixed_friction/open_loop.sh`。
-- 分段摩擦PID：`bash scripts/longitudinal_control/mixed_friction/pid_loop.sh`。
-- 低摩擦到高摩擦PID（目标3 m/s）：`bash scripts/longitudinal_control/mixed_friction/pid_step.sh`。
+- 固定驱动测试 (test+plot)：`bash scripts/longitudinal_control/mixed_friction/traction_test.sh`。
+- 固定制动测试 (test+plot)：`bash scripts/longitudinal_control/mixed_friction/brake_test.sh`。
+- 分段摩擦开环 (test+plot)：`bash scripts/longitudinal_control/mixed_friction/open_loop.sh`。
+- 分段摩擦PID (test+plot)：`bash scripts/longitudinal_control/mixed_friction/pid_loop.sh`。
+- 低摩擦到高摩擦PID（目标3 m/s） (test+plot)：`bash scripts/longitudinal_control/mixed_friction/pid_step.sh`。
 
 ## 5. 一维模型与PI/PID基线
 
 - 一维车辆模型基础检查：`bash scripts/simple_vehicle/check_physics.sh`。
 - 统一速度环境接口检查：`bash scripts/simple_vehicle/check_interface.sh`。
-- 一维PI基线：`bash scripts/simple_vehicle/pi_loop.sh`。
-- 一维PID基线：`bash scripts/simple_vehicle/pid_loop.sh`。
+- 一维PI基线 (test+plot)：`bash scripts/simple_vehicle/pi_loop.sh`。
+- 一维PID基线 (test+plot)：`bash scripts/simple_vehicle/pid_loop.sh`。
 
 ## 6. SAC训练与调参
 
@@ -183,14 +189,12 @@
 - 3 m/s低摩擦起步→高摩擦迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_mixed_friction.sh --gui`。
 - 3 m/s低摩擦起步→高摩擦迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_mixed_friction.sh`。
 
-## 11. 独立轮速模型：载荷验证
+- 四项载荷验证：`bash scripts/sim_to_sim/check_wheel_loads.sh`。
+- 四项载荷验证绘图（读取最新结果）：`bash scripts/sim_to_sim/plot_wheel_loads.sh`。
+- 新轮速模型低→高摩擦测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_wheel_mixed_friction.sh --gui`。
+- 新轮速模型低→高摩擦绘图：`bash scripts/sim_to_sim/plot_wheel_mixed_friction.sh`。
 
-- 四项载荷验证：`bash scripts/wheel_vehicle/check_loads.sh`。
-- 四项载荷验证绘图（读取最新结果）：`bash scripts/wheel_vehicle/plot_loads.sh`。
-- 新轮速模型低→高摩擦测试（三个seed、GUI）：`bash scripts/wheel_vehicle/test_mixed_friction.sh --gui`。
-- 新轮速模型低→高摩擦绘图：`bash scripts/wheel_vehicle/plot_mixed_friction.sh`。
-
-## 12. 演示视频
+## 11. 演示视频
 
 - 录制平地、5°双端100段路线及三组质量：`bash scripts/demonstration/record_video.sh`。
 - 合成最新一次完整录制：`bash scripts/demonstration/compose_video.sh`。
