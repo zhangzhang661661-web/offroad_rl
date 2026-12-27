@@ -23,3 +23,30 @@
 | 静置、驱动、制动、质量变化、坡道结果 | [rest](../results/vehicle_validation/rest/)、[drive](../results/vehicle_validation/drive/)、[brake](../results/vehicle_validation/brake/)、[mass](../results/vehicle_validation/mass/)、[slope](../results/vehicle_validation/slope/) |
 
 五项历史测试报告均为PASS，各组保留原始CSV、曲线、报告和录像。已核对数据与主要物理响应。
+
+## 3. 道路场景与纵向控制
+
+| 内容 | 文件 |
+| --- | --- |
+| 实验设计、坡面选择、结果与局限 | [场景实验报告](scenarios.md) |
+| 平地、5°/10°坡道及6段/100段过渡路面 | [flat](../scenes/flat/)、[slope](../scenes/slope/) |
+| 分段摩擦路面 | [mixed_friction.sdf](../scenes/mixed_friction/mixed_friction.sdf) |
+| 测试、绘图程序与实验参数 | [源码](../src/longitudinal_control/)、[启动脚本](../scripts/longitudinal_control/)、[配置](../configs/longitudinal_control/) |
+| CSV、配置快照、日志、曲线及坡面分段对照 | [实验结果](../results/longitudinal_control/) |
+
+已完成平地开环/PI/PID、坡道开环/PID及高低摩擦固定驱动/制动验证。坡面保留6段和100段两种取舍，仍有短时接触0及速度超调；接触设置未经真实轮胎—土壤标定。
+
+## 4. 一维模型与强化学习控制
+
+| 内容 | 文件 |
+| --- | --- |
+| 奖励调整、训练预算选择及控制器对照 | [一维车辆实验报告](simple_vehicle.md) |
+| 车辆动力学与Gymnasium环境 | [model.py](../src/simple_vehicle/model.py)、[env.py](../src/simple_vehicle/env.py) |
+| PI/PID、SAC训练、测试与绘图程序 | [源码](../src/simple_vehicle/)、[启动脚本](../scripts/simple_vehicle/) |
+| 车辆、环境、奖励和实验参数 | [配置](../configs/simple_vehicle/) |
+| 本阶段选定的固定3 m/s策略 | [SAC_50000_11.zip](../models/sac/fixed_3m/SAC_50000_11.zip) |
+| 调参、固定/阶跃目标及随机目标结果 | [实验结果](../results/simple_vehicle/) |
+
+已完成物理与接口检查、PI/PID基线、奖励及训练步数对照，以及十个测试seed的随机目标验证。SAC在所测目标上全程RMSE较低，但仍有残余偏差；本阶段简化模型不用于解释真实车轮打滑或接触细节。训练参数、seed、原始CSV与指标均在对应模型及结果目录记录。
+
+运行命令统一见[COMMANDS.md](../COMMANDS.md)。
