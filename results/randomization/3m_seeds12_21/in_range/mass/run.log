@@ -1,0 +1,817 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "git_commit": "004b3b82cb2d583e5e96cf742fd298237af455a9",
+  "sha256": {
+    "results/randomization/3m_seeds12_21/in_range/mass/config.yaml": "10c667e95f01545b89e784272168021f8c779feac3b6c82d40f117868f32890e",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/env.py": "f254a4c94b9ccf39d6c41d69b0a544b201c88a196c3677a38e208b7b2af4e8af",
+    "src/simple_vehicle/common_tools.py": "f51a1af501605e52f67d41b4f43153be9f229be986501fcb1ea2d7d1c1e137e0",
+    "src/simple_vehicle/comparison_tools.py": "4fca6a21bfcf28c6819b9f1641a7e03f5dd36d7ad4ddd88ef47cd5ee516e3a3b",
+    "src/mismatch/metrics.py": "d84e81e1a554c5cb963015d01ddbaab49afbbcf681058be14d44641f2c1ad26d",
+    "results/randomization/3m_10seeds/in_range/mass/run.log": "92d18c68c13b2b26b69a48293c15e7905e2e7672aab37957c38906a98665ac1f",
+    "results/randomization/in_range/mass/run.log": "13d9674d8615ee4139adf0c3a4c0617a5325878bf2229b66ffffdf412180b1c0",
+    "results/randomization/in_range/mass/SAC_seed12_test/mass_0.85/original_sac/timeseries.csv": "501e3bc70cb664a050a50b7d57c30d169653c8ed1630d79e4488de8fa7a29786",
+    "results/randomization/in_range/mass/SAC_seed12_test/mass_0.85/randomized_sac/timeseries.csv": "ba12888873f3510a32c678e72ca753ea4bb683b1d8edc2dbe4b16a37d5cf823a",
+    "results/randomization/in_range/mass/SAC_seed12_test/mass_0.85/pid/timeseries.csv": "ba924045d76d8a920b553c4a37f14a4bd5554a1f65a1ecbfaea21b75b48f9022",
+    "results/randomization/in_range/mass/SAC_seed12_test/mass_1.00/original_sac/timeseries.csv": "c79648cdaa3681931720146d41d9e243aa73b7a17407ae1e3404d82256fa2726",
+    "results/randomization/in_range/mass/SAC_seed12_test/mass_1.00/randomized_sac/timeseries.csv": "dc868774823182e67974084173ed43d5747a366294ab3e36f5e9034ff774b63a",
+    "results/randomization/in_range/mass/SAC_seed12_test/mass_1.00/pid/timeseries.csv": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5",
+    "results/randomization/in_range/mass/SAC_seed12_test/mass_1.15/original_sac/timeseries.csv": "e7aa10d26fad71baea1019b925942adfecab9f1b31118a901957d8753b81d396",
+    "results/randomization/in_range/mass/SAC_seed12_test/mass_1.15/randomized_sac/timeseries.csv": "b82374f6fbc1cc777a23a3a50a8f800aa64d19d205e8c6c00a1b5ac07984a44a",
+    "results/randomization/in_range/mass/SAC_seed12_test/mass_1.15/pid/timeseries.csv": "c9e4bd71ef573a9e7cb9841c481a43a703ee6027660b542825f332848a83173f",
+    "results/randomization/in_range/mass/SAC_seed13_test/mass_0.85/original_sac/timeseries.csv": "ad4be4addb7f0ac9f1cbb67d982d2072f3cd3b221eb31b321c4c592fd1c278bb",
+    "results/randomization/in_range/mass/SAC_seed13_test/mass_0.85/randomized_sac/timeseries.csv": "58eedf4ce955860b6bac39895f4651397bda37acf82f8a4a6ac4df03ddd983a7",
+    "results/randomization/in_range/mass/SAC_seed13_test/mass_0.85/pid/timeseries.csv": "ba924045d76d8a920b553c4a37f14a4bd5554a1f65a1ecbfaea21b75b48f9022",
+    "results/randomization/in_range/mass/SAC_seed13_test/mass_1.00/original_sac/timeseries.csv": "b12cbfb29cb65932d4be682a69708438dda2e1eb18fec68bb27251ee224f2949",
+    "results/randomization/in_range/mass/SAC_seed13_test/mass_1.00/randomized_sac/timeseries.csv": "00b9b9dfa39e81df914726dac7f268add8ed5f24908f0d0c846660295f4a26a5",
+    "results/randomization/in_range/mass/SAC_seed13_test/mass_1.00/pid/timeseries.csv": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5",
+    "results/randomization/in_range/mass/SAC_seed13_test/mass_1.15/original_sac/timeseries.csv": "9ff31f5a3d105db882564f14aefce816ed33c444d4986690e218573ee277c45a",
+    "results/randomization/in_range/mass/SAC_seed13_test/mass_1.15/randomized_sac/timeseries.csv": "9a635287eb5a8be1351e4e6edf0687da6388c8f03adac2e4db12471f5f057bfd",
+    "results/randomization/in_range/mass/SAC_seed13_test/mass_1.15/pid/timeseries.csv": "c9e4bd71ef573a9e7cb9841c481a43a703ee6027660b542825f332848a83173f",
+    "results/randomization/in_range/mass/SAC_seed14_test/mass_0.85/original_sac/timeseries.csv": "498c7a74bdf9367b2811c90e0fe0e3ba770288afc888e8b789fbe3f8856aa612",
+    "results/randomization/in_range/mass/SAC_seed14_test/mass_0.85/randomized_sac/timeseries.csv": "e6b52671000387f9765da3bd27201718c1d77923e2d30d94901e2199c8caf5d6",
+    "results/randomization/in_range/mass/SAC_seed14_test/mass_0.85/pid/timeseries.csv": "ba924045d76d8a920b553c4a37f14a4bd5554a1f65a1ecbfaea21b75b48f9022",
+    "results/randomization/in_range/mass/SAC_seed14_test/mass_1.00/original_sac/timeseries.csv": "590b6efc2d4edb252737a90a4e220f1ea0b273b33fe7564307e946e0895c22cb",
+    "results/randomization/in_range/mass/SAC_seed14_test/mass_1.00/randomized_sac/timeseries.csv": "1003a8bb220e3d9a9f24328162afb66f0519e33b521625ac50f30dc32e00a31e",
+    "results/randomization/in_range/mass/SAC_seed14_test/mass_1.00/pid/timeseries.csv": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5",
+    "results/randomization/in_range/mass/SAC_seed14_test/mass_1.15/original_sac/timeseries.csv": "4197752183c2fc0955ee458dfa57b79624ad5643dc123e8b5115739bf80b0244",
+    "results/randomization/in_range/mass/SAC_seed14_test/mass_1.15/randomized_sac/timeseries.csv": "125376e22a295ffeafe80a2b2f468cd888113b7fd2647c60ebf19ae34ac43a94",
+    "results/randomization/in_range/mass/SAC_seed14_test/mass_1.15/pid/timeseries.csv": "c9e4bd71ef573a9e7cb9841c481a43a703ee6027660b542825f332848a83173f",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_0.85/original_sac/timeseries.csv": "1dc960331f16186799c1de9523a5577fad730c63ec5b2e58e9667de7cd98fe22",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_0.85/randomized_sac/timeseries.csv": "0f15e238906cfb68d18a0dc8e8774dbce006ccf6a5dc1e4eadd7eec16669262b",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_0.85/pid/timeseries.csv": "ba924045d76d8a920b553c4a37f14a4bd5554a1f65a1ecbfaea21b75b48f9022",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.00/original_sac/timeseries.csv": "c60d85cb7148cf37eb502ad1a928d0ac5525915e06a8508c42e48e63062645f9",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.00/randomized_sac/timeseries.csv": "3b6c0de0454e100a1cb2ac7b94e75a8e392cfc146f1edfc9dd7841759e1ce5a7",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.00/pid/timeseries.csv": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.15/original_sac/timeseries.csv": "3d82c80ee6182bcf2d653e6c2c4fe197f1ea09c6926620bb917ae5781b543b98",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.15/randomized_sac/timeseries.csv": "4595eaaff313dcae9bc5340812ad76275ff0f089c265375d33b1bef3915f65de",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.15/pid/timeseries.csv": "c9e4bd71ef573a9e7cb9841c481a43a703ee6027660b542825f332848a83173f",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_0.85/original_sac/timeseries.csv": "56ccc8416ff907172856744bd77d6d538efe7c00135e2a5c12bba0f6cac681c7",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_0.85/randomized_sac/timeseries.csv": "e8f6621a3e27eea29345db4bb205ec3ad97022954c21bc01702ecc3901cfb725",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_0.85/pid/timeseries.csv": "ba924045d76d8a920b553c4a37f14a4bd5554a1f65a1ecbfaea21b75b48f9022",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.00/original_sac/timeseries.csv": "07b63df91c5b1f5680affeae4edf578b24c876a658271c02cf86ed5b7df39e97",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.00/randomized_sac/timeseries.csv": "3383c1fbe9e7b8414db6a55cbf8b02120eeffef2b24e2a3d316d7ec859f608a3",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.00/pid/timeseries.csv": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.15/original_sac/timeseries.csv": "03f679c8fedd13baa87a51277f6a93e820e076e9abf32462e96c7861537a3c51",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.15/randomized_sac/timeseries.csv": "e1109dc71fa7157a7a4e5458dca2f29c899fa617f99583d753e86828496a70da",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.15/pid/timeseries.csv": "c9e4bd71ef573a9e7cb9841c481a43a703ee6027660b542825f332848a83173f",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_0.85/original_sac/timeseries.csv": "05bc565b1206637371a96b0e128830f95b7bdfd9019f07cdd85fc555a8383416",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_0.85/randomized_sac/timeseries.csv": "c5e0866893f7209740e7026dce7f4cb25e18de553b0198f2d39d1dcb95b7ad3b",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_0.85/pid/timeseries.csv": "ba924045d76d8a920b553c4a37f14a4bd5554a1f65a1ecbfaea21b75b48f9022",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.00/original_sac/timeseries.csv": "5f219dc2ad0622fd6ad29c224c0324fed9f2ed2c6d1167ccb666724b533291ee",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.00/randomized_sac/timeseries.csv": "f8f29d4ff430d5e4f0323bc7293cc852166df61ce49d521d86c1e159a32c3914",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.00/pid/timeseries.csv": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.15/original_sac/timeseries.csv": "c4882689860c6123a132113e93795a69b93824f1c6529cf2ddcb4f8383d97825",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.15/randomized_sac/timeseries.csv": "99688069e8fa39c6f453f165e83edf2e938c16c297496ef2d54e2ca4b7e3fcac",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.15/pid/timeseries.csv": "c9e4bd71ef573a9e7cb9841c481a43a703ee6027660b542825f332848a83173f",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_0.85/original_sac/timeseries.csv": "5c5cf01f7b13151b2e7a31183671976170e93b8fece8d180f67b4dff4077cb75",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_0.85/randomized_sac/timeseries.csv": "1387af1cba88e72aa727decf7ccab9b861464e5bedef2eef770ea559f6f0b329",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_0.85/pid/timeseries.csv": "ba924045d76d8a920b553c4a37f14a4bd5554a1f65a1ecbfaea21b75b48f9022",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.00/original_sac/timeseries.csv": "f37ea1f59bdef2cf137d707a0afd61d8c8fb24e7dd4c3ec41f1e8f9aa2df523f",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.00/randomized_sac/timeseries.csv": "51afaeefe3b90475066c5911799204dd8118bbf8169b9b4c091c6ccf2a156be9",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.00/pid/timeseries.csv": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.15/original_sac/timeseries.csv": "397f8407899e4aa64c0021a28c26f14ea95538f665159a8ba58f38170da11d09",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.15/randomized_sac/timeseries.csv": "1db89c828f5b87059fbf0a343e97e79abd263d6c9bca2e5ba830c32abf8e53e9",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.15/pid/timeseries.csv": "c9e4bd71ef573a9e7cb9841c481a43a703ee6027660b542825f332848a83173f",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_0.85/original_sac/timeseries.csv": "924e4cf0f7096d85f07d51bef39277e801cd70da1e65e428d901021e4cdc06e5",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_0.85/randomized_sac/timeseries.csv": "fbf5bc9263a8342a8a2721ed793c81dde80c0fc8ab9aceb364a2d9e884858075",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_0.85/pid/timeseries.csv": "ba924045d76d8a920b553c4a37f14a4bd5554a1f65a1ecbfaea21b75b48f9022",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.00/original_sac/timeseries.csv": "b76deec0204126f65af15e863725452a727e90e791a052dce129581cb239d404",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.00/randomized_sac/timeseries.csv": "0344aaea0f0eda327b143a67b546d0e8c9e03c52bc5634a44779f93bd60a398a",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.00/pid/timeseries.csv": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.15/original_sac/timeseries.csv": "58e1664033f47cfd0152c1ce273d76ad1df457cacc02f7515398b814506b0ca7",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.15/randomized_sac/timeseries.csv": "3049d8dbc102a86ded93771c0c3dda17ea8b686b956535716c0ec2dd555e8fe3",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.15/pid/timeseries.csv": "c9e4bd71ef573a9e7cb9841c481a43a703ee6027660b542825f332848a83173f",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_0.85/original_sac/timeseries.csv": "07f33a3c9d1ed3bbd4b7279972e6c8ce5c4fb4d56e5a0cde1a935f17aefbd25c",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_0.85/randomized_sac/timeseries.csv": "1247bae4378f946edaeea9361d954e5f1b43562ba1708ff82156f899e6118681",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_0.85/pid/timeseries.csv": "ba924045d76d8a920b553c4a37f14a4bd5554a1f65a1ecbfaea21b75b48f9022",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.00/original_sac/timeseries.csv": "726b9d840c69c90b5e50ff08e7866ba946acc0d5e92166dba87b19afe78776c0",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.00/randomized_sac/timeseries.csv": "6e8dd65596f8ce6c8165ce929e38f88b224a2c8a92b54cfb29d463e8be80d565",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.00/pid/timeseries.csv": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.15/original_sac/timeseries.csv": "fcb62389ee1acba3c9a4d1a1d18add087e35752b34ab3676bc7a9ce9920d0ef3",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.15/randomized_sac/timeseries.csv": "71cb90446425a316b1d65c074163a347a4bafd656cd97e299d7b4826210d937a",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.15/pid/timeseries.csv": "c9e4bd71ef573a9e7cb9841c481a43a703ee6027660b542825f332848a83173f",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_0.85/original_sac/timeseries.csv": "ae28b62cd926223f05cc4a75605bf8cb7f5fd03fdc76ff49b210ea82d3d7f806",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_0.85/randomized_sac/timeseries.csv": "60cff0c9ea851727c5350bc9e8feb7fc9fcf432252d922662f8da5feb324d48b",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_0.85/pid/timeseries.csv": "ba924045d76d8a920b553c4a37f14a4bd5554a1f65a1ecbfaea21b75b48f9022",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.00/original_sac/timeseries.csv": "75f9cdd81d2a480b8b332e5c65c99d08fc9f6fe38bcdcf53fd29cc934c45ae4b",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.00/randomized_sac/timeseries.csv": "c44d690ad2ba58666c5fe56526e367a063aba3778f7d9a46e0b0133b8137de39",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.00/pid/timeseries.csv": "36616823939cc9634e1ec8d26dc380b3dfc9d9b0b1cf04e6ac4221c2207933d5",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.15/original_sac/timeseries.csv": "96b4160b6ba9b311c3696d26a31e2ceddb445194fd2458e8a185ae77ee7b5f5f",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.15/randomized_sac/timeseries.csv": "7b59a513f1a7df978fb84287eb762cfe26652d71585ee6c5be11d081e9327613",
+    "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.15/pid/timeseries.csv": "c9e4bd71ef573a9e7cb9841c481a43a703ee6027660b542825f332848a83173f"
+  },
+  "settings": {
+    "training_seeds": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "training_steps": 50000,
+    "test_seed": 100,
+    "initial_speed_m_s": 0.0,
+    "target_speed_m_s": 3.0,
+    "duration_s": 20.0,
+    "settling_tolerance_percent": 5.0,
+    "cpu_threads": 1,
+    "pid": {
+      "kp": 1.3,
+      "ki": 0.1,
+      "kd": 0.1
+    },
+    "conditions": {
+      "mass": [
+        {
+          "case": "mass_0.85",
+          "mass_ratio": 0.85,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8
+        },
+        {
+          "case": "mass_1.00",
+          "mass_ratio": 1.0,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8
+        },
+        {
+          "case": "mass_1.15",
+          "mass_ratio": 1.15,
+          "slope_deg": 0.0,
+          "traction_coefficient": 0.8
+        }
+      ]
+    },
+    "models": [
+      {
+        "training_seed": 12,
+        "paths": {
+          "original_sac": "models/sac/mismatch/original/SAC_50000_12.zip",
+          "randomized_sac": "models/sac/randomization/mass/SAC_50000_12.zip"
+        },
+        "sha256": {
+          "original_sac": "694980fcaea2388143f422b325c0fa50fa4c17ef7977b55f3cd50177f9efe03f",
+          "randomized_sac": "1f265586be05d62f491d1827db668fb433a8ab4ba7a440d0b5e62607949aed9d"
+        }
+      },
+      {
+        "training_seed": 13,
+        "paths": {
+          "original_sac": "models/sac/mismatch/original/SAC_50000_13.zip",
+          "randomized_sac": "models/sac/randomization/mass/SAC_50000_13.zip"
+        },
+        "sha256": {
+          "original_sac": "592c74175eda79da464f52f553d8c7c0162bc324d34230d4afd9de622aa448de",
+          "randomized_sac": "589b42d8009b2cfc3a7b721f990263dcd2c4fb091d0dfa0b8d386591c882e571"
+        }
+      },
+      {
+        "training_seed": 14,
+        "paths": {
+          "original_sac": "models/sac/mismatch/original/SAC_50000_14.zip",
+          "randomized_sac": "models/sac/randomization/mass/SAC_50000_14.zip"
+        },
+        "sha256": {
+          "original_sac": "007d45e662a901d580d4ea6d73bef1b9f593b9e4fcc232e375080bb4a4459d81",
+          "randomized_sac": "c902fbd01bf046947957d9f5298442dda3b6307a361671bded42e3daf488ec69"
+        }
+      },
+      {
+        "training_seed": 15,
+        "paths": {
+          "original_sac": "models/sac/randomization/3m_10seeds/original/SAC_50000_15.zip",
+          "randomized_sac": "models/sac/randomization/3m_10seeds/mass/SAC_50000_15.zip"
+        },
+        "sha256": {
+          "original_sac": "53e8f547058592b159ff3a0416c5a120c7d328209c484cbbcc8eea8f863b731d",
+          "randomized_sac": "c08728203d6f201badffcfcb238f8bf8e1f65ae016743035b19a5c6efc6d935f"
+        }
+      },
+      {
+        "training_seed": 16,
+        "paths": {
+          "original_sac": "models/sac/randomization/3m_10seeds/original/SAC_50000_16.zip",
+          "randomized_sac": "models/sac/randomization/3m_10seeds/mass/SAC_50000_16.zip"
+        },
+        "sha256": {
+          "original_sac": "6d3405b608225b31f75e97f99ddb5326d32481906d87bce8eda563771d4e22d6",
+          "randomized_sac": "daa7a4a90c237ba18743c9b9356f164a12a3a8a2eadf8fe82be189a9c1d22980"
+        }
+      },
+      {
+        "training_seed": 17,
+        "paths": {
+          "original_sac": "models/sac/randomization/3m_10seeds/original/SAC_50000_17.zip",
+          "randomized_sac": "models/sac/randomization/3m_10seeds/mass/SAC_50000_17.zip"
+        },
+        "sha256": {
+          "original_sac": "d1fce02417111ae0fe167fd356c3e5026d0b9fe1f8dd69ee2ed8065b70b9540f",
+          "randomized_sac": "441a3b8a87e4522b8e3bb55bea390b9ea246d9e1ffd94b84694f6ff532244fa5"
+        }
+      },
+      {
+        "training_seed": 18,
+        "paths": {
+          "original_sac": "models/sac/randomization/3m_10seeds/original/SAC_50000_18.zip",
+          "randomized_sac": "models/sac/randomization/3m_10seeds/mass/SAC_50000_18.zip"
+        },
+        "sha256": {
+          "original_sac": "daa68c138661bad0fba390cad1d0970e4581620fe135c1739c8b18c0ec10d410",
+          "randomized_sac": "7e58f2669a941a70637cdbd3addaebcfd440502bde3313698b7bb70333e49873"
+        }
+      },
+      {
+        "training_seed": 19,
+        "paths": {
+          "original_sac": "models/sac/randomization/3m_10seeds/original/SAC_50000_19.zip",
+          "randomized_sac": "models/sac/randomization/3m_10seeds/mass/SAC_50000_19.zip"
+        },
+        "sha256": {
+          "original_sac": "00ac426104315504abcdd58c0d469b1594f993286db3400b6ca4c3c10cb58645",
+          "randomized_sac": "35ff84d15645f14133c2d50e4559c8be0b6e9d63df687b9cfb200729e94bb302"
+        }
+      },
+      {
+        "training_seed": 20,
+        "paths": {
+          "original_sac": "models/sac/randomization/3m_10seeds/original/SAC_50000_20.zip",
+          "randomized_sac": "models/sac/randomization/3m_10seeds/mass/SAC_50000_20.zip"
+        },
+        "sha256": {
+          "original_sac": "3b92e510d8b3aa9a0cbb08c5eb3b6d946c3c35b9440d1a8e30b183909984fb4f",
+          "randomized_sac": "62078130dcc1fc9642010f9ef200089768e713e99d6769f380934ba03b910033"
+        }
+      },
+      {
+        "training_seed": 21,
+        "paths": {
+          "original_sac": "models/sac/randomization/3m_10seeds/original/SAC_50000_21.zip",
+          "randomized_sac": "models/sac/randomization/3m_10seeds/mass/SAC_50000_21.zip"
+        },
+        "sha256": {
+          "original_sac": "17e00340508755a2e2df9dc9b9a122c585b2736b55b3a1c7ddc12fd6231af625",
+          "randomized_sac": "f978ff10bef822fc2a1fcda6c97395dc8212d78f5890c855b4b670e060f2322e"
+        }
+      }
+    ]
+  },
+  "operation": "复用已有CSV重新计算与汇总，不重新运行仿真或训练",
+  "pid": "每个工况同一次确定性PID轨迹，各seed目录复制，汇总样本数为1",
+  "source_script_sha256": "ebe6dcd0f2d0a0ab61a88443902d2b42f3c4a0649c9ea2045f4f8e077fa31cf7",
+  "sources": [
+    {
+      "training_seed": 12,
+      "case": "mass_0.85",
+      "controller": "original_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed12_test/mass_0.85/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 12,
+      "case": "mass_0.85",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed12_test/mass_0.85/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 12,
+      "case": "mass_0.85",
+      "controller": "pid",
+      "csv": "results/randomization/in_range/mass/SAC_seed12_test/mass_0.85/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 12,
+      "case": "mass_1.00",
+      "controller": "original_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed12_test/mass_1.00/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 12,
+      "case": "mass_1.00",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed12_test/mass_1.00/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 12,
+      "case": "mass_1.00",
+      "controller": "pid",
+      "csv": "results/randomization/in_range/mass/SAC_seed12_test/mass_1.00/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 12,
+      "case": "mass_1.15",
+      "controller": "original_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed12_test/mass_1.15/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 12,
+      "case": "mass_1.15",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed12_test/mass_1.15/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 12,
+      "case": "mass_1.15",
+      "controller": "pid",
+      "csv": "results/randomization/in_range/mass/SAC_seed12_test/mass_1.15/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 13,
+      "case": "mass_0.85",
+      "controller": "original_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed13_test/mass_0.85/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 13,
+      "case": "mass_0.85",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed13_test/mass_0.85/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 13,
+      "case": "mass_0.85",
+      "controller": "pid",
+      "csv": "results/randomization/in_range/mass/SAC_seed13_test/mass_0.85/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 13,
+      "case": "mass_1.00",
+      "controller": "original_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed13_test/mass_1.00/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 13,
+      "case": "mass_1.00",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed13_test/mass_1.00/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 13,
+      "case": "mass_1.00",
+      "controller": "pid",
+      "csv": "results/randomization/in_range/mass/SAC_seed13_test/mass_1.00/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 13,
+      "case": "mass_1.15",
+      "controller": "original_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed13_test/mass_1.15/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 13,
+      "case": "mass_1.15",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed13_test/mass_1.15/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 13,
+      "case": "mass_1.15",
+      "controller": "pid",
+      "csv": "results/randomization/in_range/mass/SAC_seed13_test/mass_1.15/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 14,
+      "case": "mass_0.85",
+      "controller": "original_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed14_test/mass_0.85/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 14,
+      "case": "mass_0.85",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed14_test/mass_0.85/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 14,
+      "case": "mass_0.85",
+      "controller": "pid",
+      "csv": "results/randomization/in_range/mass/SAC_seed14_test/mass_0.85/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 14,
+      "case": "mass_1.00",
+      "controller": "original_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed14_test/mass_1.00/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 14,
+      "case": "mass_1.00",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed14_test/mass_1.00/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 14,
+      "case": "mass_1.00",
+      "controller": "pid",
+      "csv": "results/randomization/in_range/mass/SAC_seed14_test/mass_1.00/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 14,
+      "case": "mass_1.15",
+      "controller": "original_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed14_test/mass_1.15/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 14,
+      "case": "mass_1.15",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/in_range/mass/SAC_seed14_test/mass_1.15/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 14,
+      "case": "mass_1.15",
+      "controller": "pid",
+      "csv": "results/randomization/in_range/mass/SAC_seed14_test/mass_1.15/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 15,
+      "case": "mass_0.85",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_0.85/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 15,
+      "case": "mass_0.85",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_0.85/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 15,
+      "case": "mass_0.85",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_0.85/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 15,
+      "case": "mass_1.00",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.00/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 15,
+      "case": "mass_1.00",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.00/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 15,
+      "case": "mass_1.00",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.00/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 15,
+      "case": "mass_1.15",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.15/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 15,
+      "case": "mass_1.15",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.15/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 15,
+      "case": "mass_1.15",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed15_test/mass_1.15/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 16,
+      "case": "mass_0.85",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_0.85/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 16,
+      "case": "mass_0.85",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_0.85/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 16,
+      "case": "mass_0.85",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_0.85/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 16,
+      "case": "mass_1.00",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.00/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 16,
+      "case": "mass_1.00",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.00/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 16,
+      "case": "mass_1.00",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.00/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 16,
+      "case": "mass_1.15",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.15/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 16,
+      "case": "mass_1.15",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.15/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 16,
+      "case": "mass_1.15",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed16_test/mass_1.15/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 17,
+      "case": "mass_0.85",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_0.85/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 17,
+      "case": "mass_0.85",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_0.85/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 17,
+      "case": "mass_0.85",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_0.85/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 17,
+      "case": "mass_1.00",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.00/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 17,
+      "case": "mass_1.00",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.00/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 17,
+      "case": "mass_1.00",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.00/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 17,
+      "case": "mass_1.15",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.15/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 17,
+      "case": "mass_1.15",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.15/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 17,
+      "case": "mass_1.15",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed17_test/mass_1.15/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 18,
+      "case": "mass_0.85",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_0.85/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 18,
+      "case": "mass_0.85",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_0.85/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 18,
+      "case": "mass_0.85",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_0.85/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 18,
+      "case": "mass_1.00",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.00/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 18,
+      "case": "mass_1.00",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.00/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 18,
+      "case": "mass_1.00",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.00/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 18,
+      "case": "mass_1.15",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.15/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 18,
+      "case": "mass_1.15",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.15/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 18,
+      "case": "mass_1.15",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed18_test/mass_1.15/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 19,
+      "case": "mass_0.85",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_0.85/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 19,
+      "case": "mass_0.85",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_0.85/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 19,
+      "case": "mass_0.85",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_0.85/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 19,
+      "case": "mass_1.00",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.00/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 19,
+      "case": "mass_1.00",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.00/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 19,
+      "case": "mass_1.00",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.00/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 19,
+      "case": "mass_1.15",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.15/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 19,
+      "case": "mass_1.15",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.15/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 19,
+      "case": "mass_1.15",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed19_test/mass_1.15/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 20,
+      "case": "mass_0.85",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_0.85/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 20,
+      "case": "mass_0.85",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_0.85/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 20,
+      "case": "mass_0.85",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_0.85/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 20,
+      "case": "mass_1.00",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.00/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 20,
+      "case": "mass_1.00",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.00/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 20,
+      "case": "mass_1.00",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.00/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 20,
+      "case": "mass_1.15",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.15/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 20,
+      "case": "mass_1.15",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.15/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 20,
+      "case": "mass_1.15",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed20_test/mass_1.15/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 21,
+      "case": "mass_0.85",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_0.85/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 21,
+      "case": "mass_0.85",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_0.85/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 21,
+      "case": "mass_0.85",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_0.85/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 21,
+      "case": "mass_1.00",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.00/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 21,
+      "case": "mass_1.00",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.00/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 21,
+      "case": "mass_1.00",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.00/pid/timeseries.csv"
+    },
+    {
+      "training_seed": 21,
+      "case": "mass_1.15",
+      "controller": "original_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.15/original_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 21,
+      "case": "mass_1.15",
+      "controller": "randomized_sac",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.15/randomized_sac/timeseries.csv"
+    },
+    {
+      "training_seed": 21,
+      "case": "mass_1.15",
+      "controller": "pid",
+      "csv": "results/randomization/3m_10seeds/in_range/mass/SAC_seed21_test/mass_1.15/pid/timeseries.csv"
+    }
+  ]
+}
+完成：90份轨迹；seed 12–21。

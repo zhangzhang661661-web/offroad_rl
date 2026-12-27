@@ -1,0 +1,11 @@
+# Slope和Full各训练十个模型，与已有Original使用相同的seed。
+# 50000步、车辆、奖励及SAC超参数沿用 configs/mismatch/original_sac.yaml。
+groups: [slope, full]
+seeds: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+target_speed_m_s: 3.0
+
+# 沿用原随机化范围，每回合开始时均匀抽样，回合内固定。
+# Slope仅改变坡度；Full同时抽取质量比、坡度和牵引系数。
+mass_ratio_range: [0.8, 1.2]
+slope_deg_range: [0.0, 8.0]
+traction_coefficient_range: [0.2, 0.8]

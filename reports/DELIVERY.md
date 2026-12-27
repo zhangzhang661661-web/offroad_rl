@@ -62,4 +62,17 @@
 
 已完成三个训练seed的冻结策略测试及C4/C7专用SAC对照。C7专用训练减小了原策略偏差；C4存在可量化的起步牵引限制，降低PI/PID的Ki后可完成任务。已记录C4专用SAC的错误速度平衡与持续制动，并分析训练预算和奖励权重的可能影响，尚未进行对应单因素训练验证。原参数、调整后结果及失败模型均保留；该阶段仍采用无独立轮速、零滚阻和零风阻的简化模型。
 
+## 6. 动力学随机化
+
+| 内容 | 文件 |
+| --- | --- |
+| 实验设计、扩大seed验证及收益与代价 | [随机化实验报告](randomization.md) |
+| Original、Mass、Slope、Friction、Full训练及独立测试/绘图 | [源码](../src/randomization/)、[启动脚本](../scripts/randomization/)、[配置](../configs/randomization/) |
+| 固定3 m/s、seed 15–24的五十个模型 | [模型](../models/sac/randomization/3m_10seeds/) |
+| 十个seed的训练参数、原始CSV、指标与曲线 | [结果](../results/randomization/3m_10seeds/) |
+| 10 m/s三个seed的补充对照 | [模型](../models/sac/randomization/10m/)、[结果](../results/randomization/10m/) |
+| Mass的seed 12–21补充汇总及原数据来源 | [补充结果](../results/randomization/3m_seeds12_21/) |
+
+已完成标准、范围内及范围外对照。Mass和Friction未显示稳定的平均精度收益；Slope在较大坡度下改善精度，但平地精度略降；Full提高C4/C7的稳定达标数量，但全程RMSE未一致改善，部分模型起步略慢，失败seed仍保留。10 m/s结果受基础训练偏差及部分工况物理时限约束，不能全部解释为泛化收益。训练与测试分离，原始数据和逐回合随机参数保留；结论限于当前简化模型，尚不足以分离Full各因素及交互作用的贡献。
+
 运行命令统一见[COMMANDS.md](../COMMANDS.md)。

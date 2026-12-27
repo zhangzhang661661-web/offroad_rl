@@ -150,6 +150,17 @@
 ## 9. 动力学随机化训练
 
 - 3 m/s扩展训练（Original、Mass、Friction各10个，seed 15–24，从头训练）：`bash scripts/randomization/train_sac_3m_10seeds.sh`。
+- 3 m/s补充训练（Slope、Full各10个，seed 15–24，从头训练）：`bash scripts/randomization/train_slope_full_3m_10seeds.sh`。
+- 十个seed的Slope/Full标准测试（分别与Original及PID对比）：`bash scripts/randomization/test_standard_slope_full_3m_10seeds.sh`。
+- 十个seed的Slope/Full标准绘图：`bash scripts/randomization/plot_standard_slope_full_3m_10seeds.sh`。
+- 十个seed范围内坡度测试：`bash scripts/randomization/test_slope_3m_10seeds.sh`。
+- 十个seed范围内坡度绘图：`bash scripts/randomization/plot_slope_3m_10seeds.sh`。
+- 十个seed范围内组合测试：`bash scripts/randomization/test_full_3m_10seeds.sh`。
+- 十个seed范围内组合绘图：`bash scripts/randomization/plot_full_3m_10seeds.sh`。
+- 十个seed范围外坡度测试：`bash scripts/randomization/test_out_slope_3m_10seeds.sh`。
+- 十个seed范围外坡度绘图：`bash scripts/randomization/plot_out_slope_3m_10seeds.sh`。
+- 十个seed范围外C4/C7测试：`bash scripts/randomization/test_out_full_3m_10seeds.sh`。
+- 十个seed范围外C4/C7绘图：`bash scripts/randomization/plot_out_full_3m_10seeds.sh`。
 - 十个seed标准测试（Mass、Friction分别与Original及PID对比）：`bash scripts/randomization/test_standard_3m_10seeds.sh`。
 - 十个seed标准绘图：`bash scripts/randomization/plot_standard_3m_10seeds.sh`。
 - 十个seed范围内质量测试：`bash scripts/randomization/test_mass_3m_10seeds.sh`。

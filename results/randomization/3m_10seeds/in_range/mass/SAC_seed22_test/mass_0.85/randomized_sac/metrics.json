@@ -1,0 +1,6 @@
+{
+  "speed_rmse_m_s": 0.27178282477597865,
+  "settling_time_s": 0.5,
+  "mean_abs_action": 0.025880055606365204,
+  "saturation_fraction": 0
+}

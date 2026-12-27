@@ -1,0 +1,107 @@
+training_seeds:
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+training_steps: 50000
+test_seed: 100
+initial_speed_m_s: 0.0
+target_speed_m_s: 3.0
+duration_s: 20.0
+settling_tolerance_percent: 5.0
+cpu_threads: 1
+pid:
+  kp: 1.3
+  ki: 0.1
+  kd: 0.1
+conditions:
+  mass:
+  - case: mass_0.85
+    mass_ratio: 0.85
+    slope_deg: 0.0
+    traction_coefficient: 0.8
+  - case: mass_1.00
+    mass_ratio: 1.0
+    slope_deg: 0.0
+    traction_coefficient: 0.8
+  - case: mass_1.15
+    mass_ratio: 1.15
+    slope_deg: 0.0
+    traction_coefficient: 0.8
+models:
+- training_seed: 12
+  paths:
+    original_sac: models/sac/mismatch/original/SAC_50000_12.zip
+    randomized_sac: models/sac/randomization/mass/SAC_50000_12.zip
+  sha256:
+    original_sac: 694980fcaea2388143f422b325c0fa50fa4c17ef7977b55f3cd50177f9efe03f
+    randomized_sac: 1f265586be05d62f491d1827db668fb433a8ab4ba7a440d0b5e62607949aed9d
+- training_seed: 13
+  paths:
+    original_sac: models/sac/mismatch/original/SAC_50000_13.zip
+    randomized_sac: models/sac/randomization/mass/SAC_50000_13.zip
+  sha256:
+    original_sac: 592c74175eda79da464f52f553d8c7c0162bc324d34230d4afd9de622aa448de
+    randomized_sac: 589b42d8009b2cfc3a7b721f990263dcd2c4fb091d0dfa0b8d386591c882e571
+- training_seed: 14
+  paths:
+    original_sac: models/sac/mismatch/original/SAC_50000_14.zip
+    randomized_sac: models/sac/randomization/mass/SAC_50000_14.zip
+  sha256:
+    original_sac: 007d45e662a901d580d4ea6d73bef1b9f593b9e4fcc232e375080bb4a4459d81
+    randomized_sac: c902fbd01bf046947957d9f5298442dda3b6307a361671bded42e3daf488ec69
+- training_seed: 15
+  paths:
+    original_sac: models/sac/randomization/3m_10seeds/original/SAC_50000_15.zip
+    randomized_sac: models/sac/randomization/3m_10seeds/mass/SAC_50000_15.zip
+  sha256:
+    original_sac: 53e8f547058592b159ff3a0416c5a120c7d328209c484cbbcc8eea8f863b731d
+    randomized_sac: c08728203d6f201badffcfcb238f8bf8e1f65ae016743035b19a5c6efc6d935f
+- training_seed: 16
+  paths:
+    original_sac: models/sac/randomization/3m_10seeds/original/SAC_50000_16.zip
+    randomized_sac: models/sac/randomization/3m_10seeds/mass/SAC_50000_16.zip
+  sha256:
+    original_sac: 6d3405b608225b31f75e97f99ddb5326d32481906d87bce8eda563771d4e22d6
+    randomized_sac: daa7a4a90c237ba18743c9b9356f164a12a3a8a2eadf8fe82be189a9c1d22980
+- training_seed: 17
+  paths:
+    original_sac: models/sac/randomization/3m_10seeds/original/SAC_50000_17.zip
+    randomized_sac: models/sac/randomization/3m_10seeds/mass/SAC_50000_17.zip
+  sha256:
+    original_sac: d1fce02417111ae0fe167fd356c3e5026d0b9fe1f8dd69ee2ed8065b70b9540f
+    randomized_sac: 441a3b8a87e4522b8e3bb55bea390b9ea246d9e1ffd94b84694f6ff532244fa5
+- training_seed: 18
+  paths:
+    original_sac: models/sac/randomization/3m_10seeds/original/SAC_50000_18.zip
+    randomized_sac: models/sac/randomization/3m_10seeds/mass/SAC_50000_18.zip
+  sha256:
+    original_sac: daa68c138661bad0fba390cad1d0970e4581620fe135c1739c8b18c0ec10d410
+    randomized_sac: 7e58f2669a941a70637cdbd3addaebcfd440502bde3313698b7bb70333e49873
+- training_seed: 19
+  paths:
+    original_sac: models/sac/randomization/3m_10seeds/original/SAC_50000_19.zip
+    randomized_sac: models/sac/randomization/3m_10seeds/mass/SAC_50000_19.zip
+  sha256:
+    original_sac: 00ac426104315504abcdd58c0d469b1594f993286db3400b6ca4c3c10cb58645
+    randomized_sac: 35ff84d15645f14133c2d50e4559c8be0b6e9d63df687b9cfb200729e94bb302
+- training_seed: 20
+  paths:
+    original_sac: models/sac/randomization/3m_10seeds/original/SAC_50000_20.zip
+    randomized_sac: models/sac/randomization/3m_10seeds/mass/SAC_50000_20.zip
+  sha256:
+    original_sac: 3b92e510d8b3aa9a0cbb08c5eb3b6d946c3c35b9440d1a8e30b183909984fb4f
+    randomized_sac: 62078130dcc1fc9642010f9ef200089768e713e99d6769f380934ba03b910033
+- training_seed: 21
+  paths:
+    original_sac: models/sac/randomization/3m_10seeds/original/SAC_50000_21.zip
+    randomized_sac: models/sac/randomization/3m_10seeds/mass/SAC_50000_21.zip
+  sha256:
+    original_sac: 17e00340508755a2e2df9dc9b9a122c585b2736b55b3a1c7ddc12fd6231af625
+    randomized_sac: f978ff10bef822fc2a1fcda6c97395dc8212d78f5890c855b4b670e060f2322e
