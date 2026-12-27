@@ -49,4 +49,17 @@
 
 已完成物理与接口检查、PI/PID基线、奖励及训练步数对照，以及十个测试seed的随机目标验证。SAC在所测目标上全程RMSE较低，但仍有残余偏差；本阶段简化模型不用于解释真实车轮打滑或接触细节。训练参数、seed、原始CSV与指标均在对应模型及结果目录记录。
 
+## 5. 动力学失配
+
+| 内容 | 文件 |
+| --- | --- |
+| 单因素与组合结果、C4/C7问题分析及处理 | [失配实验报告](mismatch.md) |
+| 冻结Original SAC及C4/C7专用模型 | [模型](../models/sac/mismatch/) |
+| 训练、测试、评价与绘图程序 | [源码](../src/mismatch/)、[启动脚本](../scripts/mismatch/) |
+| 质量、坡度、牵引与组合工况参数 | [配置](../configs/mismatch/) |
+| 单因素原始数据、指标与曲线 | [质量](../results/mismatch/mass/)、[坡度](../results/mismatch/slope/)、[牵引](../results/mismatch/traction/) |
+| 组合表及失效诊断对照 | [组合工况](../results/mismatch/combined/summary.csv)、[C4](../results/mismatch/c4/)、[C7](../results/mismatch/c7/) |
+
+已完成三个训练seed的冻结策略测试及C4/C7专用SAC对照。C7专用训练减小了原策略偏差；C4存在可量化的起步牵引限制，降低PI/PID的Ki后可完成任务。已记录C4专用SAC的错误速度平衡与持续制动，并分析训练预算和奖励权重的可能影响，尚未进行对应单因素训练验证。原参数、调整后结果及失败模型均保留；该阶段仍采用无独立轮速、零滚阻和零风阻的简化模型。
+
 运行命令统一见[COMMANDS.md](../COMMANDS.md)。
