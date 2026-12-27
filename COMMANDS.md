@@ -149,6 +149,17 @@
 
 ## 9. 动力学随机化训练
 
+- 3 m/s扩展训练（Original、Mass、Friction各10个，seed 15–24，从头训练）：`bash scripts/randomization/train_sac_3m_10seeds.sh`。
+- 十个seed标准测试（Mass、Friction分别与Original及PID对比）：`bash scripts/randomization/test_standard_3m_10seeds.sh`。
+- 十个seed标准绘图：`bash scripts/randomization/plot_standard_3m_10seeds.sh`。
+- 十个seed范围内质量测试：`bash scripts/randomization/test_mass_3m_10seeds.sh`。
+- 十个seed范围内质量绘图：`bash scripts/randomization/plot_mass_3m_10seeds.sh`。
+- 十个seed范围内牵引条件测试：`bash scripts/randomization/test_friction_3m_10seeds.sh`。
+- 十个seed范围内牵引条件绘图：`bash scripts/randomization/plot_friction_3m_10seeds.sh`。
+- 十个seed范围外质量测试：`bash scripts/randomization/test_out_mass_3m_10seeds.sh`。
+- 十个seed范围外质量绘图：`bash scripts/randomization/plot_out_mass_3m_10seeds.sh`。
+- 十个seed范围外牵引条件测试：`bash scripts/randomization/test_out_friction_3m_10seeds.sh`。
+- 十个seed范围外牵引条件绘图：`bash scripts/randomization/plot_out_friction_3m_10seeds.sh`。
 - 四组随机化SAC训练（每组seed 12、13、14）：`bash scripts/randomization/train_sac.sh`。
 - 范围内质量测试：`bash scripts/randomization/test_mass.sh`。
 - 范围内质量绘图：`bash scripts/randomization/plot_mass.sh`。

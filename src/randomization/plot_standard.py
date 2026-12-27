@@ -20,7 +20,7 @@ def read_csv(path):
         return list(csv.DictReader(file))
 
 
-def main(output=OUTPUT):
+def main(output=OUTPUT, controllers=CONTROLLERS, case_name=None):
     records = read_csv(output / "seed_metrics.csv")
     summary = read_csv(output / "summary.csv")
     seeds = sorted({int(r["training_seed"]) for r in records})
@@ -52,8 +52,10 @@ def main(output=OUTPUT):
         for seed in seeds:
             destination = output / f"SAC_seed{seed}_test"
             fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
-            for name, label, color in CONTROLLERS:
-                rows = read_csv(destination / name / "timeseries.csv")
+            for name, label, color in controllers:
+                # 新批次复用单工况测试的目录；旧标准实验仍直接读取控制器目录。
+                source = destination / case_name if case_name else destination
+                rows = read_csv(source / name / "timeseries.csv")
                 final_errors[(seed, name)] = abs(
                     float(rows[-1]["speed_m_s"])-float(rows[-1]["target_speed_m_s"]))
                 times = [float(r["time_s"]) for r in rows]
@@ -80,7 +82,7 @@ def main(output=OUTPUT):
                 final_errors[(seed, name)] for seed in selected)/len(selected)
 
         labels = [label.replace("-Random SAC", "-Random\nSAC").replace("Original SAC", "Original\nSAC")
-                  for _, label, _ in CONTROLLERS]
+                  for _, label, _ in controllers]
         x = list(range(len(labels)))
 
         def plot_indicators(table, destination, title):
@@ -92,12 +94,12 @@ def main(output=OUTPUT):
             for filename, pair in (("summary.png", fields[:2]), ("commands.png", fields[2:])):
                 fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
                 for ax, (key, ylabel, label, scale) in zip(axes, pair):
-                    values = [indexed[name]["mean_"+key] for name, _, _ in CONTROLLERS]
+                    values = [indexed[name]["mean_"+key] for name, _, _ in controllers]
                     means = [float(v)*scale if v not in (None, "") else math.nan for v in values]
                     ax.plot(x, means, marker="o", color="tab:blue", label=label)
                     if key == "speed_rmse_m_s":
                         errors = [float(indexed[name]["mean_final_abs_speed_error_m_s"])
-                                  for name, _, _ in CONTROLLERS]
+                                  for name, _, _ in controllers]
                         ax.plot(x, errors, marker="o", linestyle="--", color="tab:orange",
                                 label="Final absolute speed error")
                     ax.set_ylabel(ylabel)

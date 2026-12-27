@@ -1,0 +1,10 @@
+# 三组使用相同的十个seed，全部从头训练，不复用已有权重。
+# 50000步、车辆、奖励和SAC参数沿用 configs/mismatch/original_sac.yaml。
+groups: [original, mass, friction]
+seeds: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+target_speed_m_s: 3.0
+
+# 每回合均匀抽样一次；只有对应组的参数改变，其余保持标准值。
+mass_ratio_range: [0.8, 1.2]
+traction_coefficient_range: [0.2, 0.8]
+slope_deg_range: [0.0, 8.0]  # 共用环境所需，本批不随机化坡度。
