@@ -75,4 +75,17 @@
 
 已完成标准、范围内及范围外对照。Mass和Friction未显示稳定的平均精度收益；Slope在较大坡度下改善精度，但平地精度略降；Full提高C4/C7的稳定达标数量，但全程RMSE未一致改善，部分模型起步略慢，失败seed仍保留。10 m/s结果受基础训练偏差及部分工况物理时限约束，不能全部解释为泛化收益。训练与测试分离，原始数据和逐回合随机参数保留；结论限于当前简化模型，尚不足以分离Full各因素及交互作用的贡献。
 
+## 7. 跨仿真部署与失配诊断
+
+| 内容 | 文件 |
+| --- | --- |
+| 接口核对、场景结果与失配诊断 | [跨仿真报告](sim_to_sim.md) |
+| 部署、测试及独立绘图程序 | [源码](../src/sim_to_sim/)、[启动脚本](../scripts/sim_to_sim/)、[配置](../configs/sim_to_sim/) |
+| 平地、恒定5°/10°对照 | [平地](../results/sim_to_sim/flat/)、[5°](../results/sim_to_sim/slope5/)、[10°](../results/sim_to_sim/slope10/) |
+| 双端6段/100段组合坡道 | [5°六段](../results/sim_to_sim/slope5_flat_box6/)、[5°百段](../results/sim_to_sim/slope5_flat_box100/)、[10°六段](../results/sim_to_sim/slope10_flat_box6/)、[10°百段](../results/sim_to_sim/slope10_flat_box100/) |
+| 低摩擦起步失配案例及模型补充对照 | [旧模型](../results/sim_to_sim/mixed_friction_low_high/)、[独立轮速模型](../results/sim_to_sim/wheel_vehicle/mixed_friction_low_high/) |
+| 独立轮速模型及四项载荷检查 | [模型源码](../src/sim_to_sim/wheel_model.py)、[检查结果](../results/sim_to_sim/wheel_vehicle/load_validation/) |
+
+已完成三个训练seed的冻结策略部署，保留两平台原始CSV、参数、日志及对照图。平地与恒定坡道的主要指标接近；10°及组合路线仍有未达标控制器。低摩擦起步出现可复现的瞬态失配，补充轮速、载荷转移及分轴路面查询后，Original/Full两平台速度曲线差异RMSE由0.2328/0.2351降至0.0067/0.0071 m/s；超调仍存在。四项载荷检查通过，结论限于已测工况，不将名义接触参数视为真实轮胎—土壤标定值。
+
 运行命令统一见[COMMANDS.md](../COMMANDS.md)。
