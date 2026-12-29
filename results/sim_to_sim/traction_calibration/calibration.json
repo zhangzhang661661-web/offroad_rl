@@ -1,0 +1,73 @@
+{
+  "note": "这些是当前工况的实测滑移力比；不保证一个常数覆盖各轮或所有载荷，不自动回填Python配置。",
+  "surfaces": {
+    "0.2": {
+      "fl": {
+        "sustained_spin_case_count": 4,
+        "sliding_force_ratio_mean": 0.21882009698969426,
+        "sliding_force_ratio_min": 0.2167537364295379,
+        "sliding_force_ratio_max": 0.22082867669676098,
+        "maximum_observed_force_ratio": 0.22082867669676098,
+        "status": "有持续滑移，需比较不同扭矩下的力比"
+      },
+      "fr": {
+        "sustained_spin_case_count": 4,
+        "sliding_force_ratio_mean": 0.218820097047557,
+        "sliding_force_ratio_min": 0.21675373643568077,
+        "sliding_force_ratio_max": 0.2208286775810413,
+        "maximum_observed_force_ratio": 0.2208286775810413,
+        "status": "有持续滑移，需比较不同扭矩下的力比"
+      },
+      "rl": {
+        "sustained_spin_case_count": 3,
+        "sliding_force_ratio_mean": 0.18870121131887632,
+        "sliding_force_ratio_min": 0.18826209476246314,
+        "sliding_force_ratio_max": 0.18912924142512835,
+        "maximum_observed_force_ratio": 0.18912924142512835,
+        "status": "有持续滑移，需比较不同扭矩下的力比"
+      },
+      "rr": {
+        "sustained_spin_case_count": 3,
+        "sliding_force_ratio_mean": 0.1887012113383893,
+        "sliding_force_ratio_min": 0.18826209470823949,
+        "sliding_force_ratio_max": 0.18912924168908823,
+        "maximum_observed_force_ratio": 0.18912924168908823,
+        "status": "有持续滑移，需比较不同扭矩下的力比"
+      }
+    },
+    "0.8": {
+      "fl": {
+        "sustained_spin_case_count": 0,
+        "sliding_force_ratio_mean": null,
+        "sliding_force_ratio_min": null,
+        "sliding_force_ratio_max": null,
+        "maximum_observed_force_ratio": 0.9161542925673962,
+        "status": "未测到牵引上限，系数待定"
+      },
+      "fr": {
+        "sustained_spin_case_count": 0,
+        "sliding_force_ratio_mean": null,
+        "sliding_force_ratio_min": null,
+        "sliding_force_ratio_max": null,
+        "maximum_observed_force_ratio": 0.9161542922105372,
+        "status": "未测到牵引上限，系数待定"
+      },
+      "rl": {
+        "sustained_spin_case_count": 0,
+        "sliding_force_ratio_mean": null,
+        "sliding_force_ratio_min": null,
+        "sliding_force_ratio_max": null,
+        "maximum_observed_force_ratio": 0.3657141048541702,
+        "status": "未测到牵引上限，系数待定"
+      },
+      "rr": {
+        "sustained_spin_case_count": 0,
+        "sliding_force_ratio_mean": null,
+        "sliding_force_ratio_min": null,
+        "sliding_force_ratio_max": null,
+        "maximum_observed_force_ratio": 0.36571410471863863,
+        "status": "未测到牵引上限，系数待定"
+      }
+    }
+  }
+}

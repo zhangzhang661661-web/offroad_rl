@@ -1,0 +1,5 @@
+# 物理参数复用 configs/simple_vehicle/vehicle.yaml，不改变原车参数。
+# 第一步假设四轮均分 m*g*cos(坡角)，暂不计算前后轴载荷转移。
+# 以下仅为接触方程的数值求解设置，不是附着标定参数。
+contact_velocity_tolerance_m_s: 1.0e-10
+contact_max_iterations: 60

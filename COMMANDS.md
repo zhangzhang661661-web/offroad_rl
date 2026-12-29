@@ -229,11 +229,16 @@
 - 3 m/s双端100段10°路线迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_box100_slope10.sh`。
 - 3 m/s低摩擦起步→高摩擦迁移测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_mixed_friction.sh --gui`。
 - 3 m/s低摩擦起步→高摩擦迁移绘图（三个seed）：`bash scripts/sim_to_sim/plot_mixed_friction.sh`。
-
-- 四项载荷验证：`bash scripts/sim_to_sim/check_wheel_loads.sh`。
-- 四项载荷验证绘图（读取最新结果）：`bash scripts/sim_to_sim/plot_wheel_loads.sh`。
-- 新轮速模型低→高摩擦测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_wheel_mixed_friction.sh --gui`。
-- 新轮速模型低→高摩擦绘图：`bash scripts/sim_to_sim/plot_wheel_mixed_friction.sh`。
+- 第一步独立轮速低→高摩擦测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_wheel_step1_mixed_friction.sh --gui`。
+- 第一步独立轮速低→高摩擦绘图：`bash scripts/sim_to_sim/plot_wheel_step1_mixed_friction.sh`。
+- 第二步加入载荷转移低→高摩擦测试（三个seed、GUI）：`bash scripts/sim_to_sim/test_wheel_step2_mixed_friction.sh --gui`。
+- 第二步加入载荷转移低→高摩擦绘图：`bash scripts/sim_to_sim/plot_wheel_step2_mixed_friction.sh`。
+- 第三步牵引标定（mu=0.2/0.8、每轮1～5 N·m）：`bash scripts/sim_to_sim/test_traction_calibration.sh --gui`。
+- 第三步牵引标定绘图：`bash scripts/sim_to_sim/plot_traction_calibration.sh`。
+- 第三步平均系数对照（低摩擦前轮0.21882、后轮0.18870；高摩擦1.0；Gazebo原参数重新运行、GUI）：`bash scripts/sim_to_sim/test_wheel_step3_mixed_friction.sh --gui`。
+- 第三步近似系数对照绘图：`bash scripts/sim_to_sim/plot_wheel_step3_mixed_friction.sh`。
+- 第三步模型平地测试（Python新模型、原Gazebo，另存结果）：`bash scripts/sim_to_sim/test_wheel_step3_flat.sh --gui`。
+- 第三步模型平地绘图：`bash scripts/sim_to_sim/plot_wheel_step3_flat.sh`。
 
 ## 11. 演示视频
 

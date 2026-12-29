@@ -1,0 +1,2 @@
+Command: /usr/bin/gz sim -s --seed 42 -v 2 /home/allin/Projects/offroad_rl/scenes/flat/flat2.sdf
+Server return code: 0

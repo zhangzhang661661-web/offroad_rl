@@ -57,21 +57,55 @@ def run_seed(settings, seed, road, profile, pose):
     python_config = deepcopy(base)
     env_class = FrictionSpeedEnv
     python_assumption = "每1 ms按自身车身x切换整车牵引上限；无独立轮速，不模拟跨界时前后轴分区及空转能量"
+    friction_assumption = "Python牵引系数与SDF mu采用同数值名义近似，未经等效标定，不代表真实轮胎土壤系数"
     python_sources = []
-    if settings.get("python_model") == "independent_wheels":
-        from src.sim_to_sim.wheel_friction_env import WheelFrictionEnv
+    if settings.get("python_model") == "independent_wheels_step1":
+        from src.sim_to_sim.wheel_step1_friction_env import WheelStep1FrictionEnv
 
-        parameters = yaml.safe_load((ROOT / settings["python_vehicle_config"]).read_text())
-        # 原有车辆参数保持一致，只补充轴距、质心和新求解器所需参数。
+        parameters = deepcopy(base["vehicle"])
+        parameters.update(yaml.safe_load((ROOT / settings["python_vehicle_config"]).read_text()))
         for key, value in base["vehicle"].items():
             if parameters[key] != value:
-                raise ValueError(f"新模型不得同时改变原有车辆参数：{key}")
+                raise ValueError(f"第一步不得同时改变原有车辆参数：{key}")
         python_config["vehicle"] = parameters
-        env_class = WheelFrictionEnv
-        python_assumption = ("四轮独立自转，每1 ms按各轮轴心X查询路面系数；联立准静态前后轴载荷与切向冲量；"
-                             "不模拟车身俯仰/竖向运动、悬架或轮胎变形，四维观测与冻结网络不变")
+        env_class = WheelStep1FrictionEnv
+        python_assumption = ("第一步仅增加四轮独立转速，四轮均分m*g*cos(alpha)，不计算载荷转移；"
+                             "沿用原环境每1 ms按车身X为整车查询同一牵引系数，不引入前后轴分区；"
+                             "四维观测、动作映射和冻结网络不变，尚未等效标定接触参数")
+        python_sources = [ROOT / settings["python_vehicle_config"], ROOT / "configs/simple_vehicle/vehicle.yaml",
+                          ROOT / "src/sim_to_sim/wheel_model_step1.py",
+                          ROOT / "src/sim_to_sim/wheel_step1_friction_env.py",
+                          ROOT / "src/sim_to_sim/test_wheel_step1_mixed_friction.py"]
+    elif settings.get("python_model") in ("independent_wheels_step2", "independent_wheels_step3"):
+        from src.sim_to_sim.wheel_step2_friction_env import WheelStep2FrictionEnv
+
+        parameters = yaml.safe_load((ROOT / settings["python_vehicle_config"]).read_text())
+        for key, value in base["vehicle"].items():
+            if parameters[key] != value:
+                raise ValueError(f"第二步不得同时改变原有车辆参数：{key}")
+        python_config["vehicle"] = parameters
+        env_class = WheelStep2FrictionEnv
+        python_assumption = ("第二步在独立轮速上加入准静态前后轴载荷转移，保留车轮自转角动量变化，"
+                             "由接触力和力矩平衡联立求解支持力；不模拟车身俯仰/竖向运动或悬架；"
+                             "仍每1 ms按车身X给整车查询同一系数，不引入前后轴分区，"
+                             "四维观测、动作映射和冻结网络不变，尚未等效标定接触参数")
         python_sources = [ROOT / settings["python_vehicle_config"], ROOT / "src/sim_to_sim/wheel_model.py",
-                          ROOT / "src/sim_to_sim/wheel_friction_env.py", ROOT / "src/sim_to_sim/test_wheel_mixed_friction.py"]
+                          ROOT / "src/sim_to_sim/wheel_step2_friction_env.py",
+                          ROOT / "src/sim_to_sim/test_wheel_step2_mixed_friction.py"]
+        if settings["python_model"] == "independent_wheels_step3":
+            from src.sim_to_sim.wheel_step3_friction_env import WheelStep3FrictionEnv
+
+            python_config["rear_traction_coefficients"] = settings["python_rear_traction_coefficients"]
+            env_class = WheelStep3FrictionEnv
+            python_assumption = ("第三步沿用第二步的四轮独立转速、准静态载荷转移和每1 ms车身X路面查询；"
+                                 "仅改变Python牵引系数；四维观测、动作映射和冻结网络不变；"
+                                 "Python与Gazebo每组均重新独立闭环运行，不读取旧测试数据")
+            friction_assumption = ("Python低摩擦区前轮0.21882010、后轮0.18870121，来自第一次1～5 N·m标定中"
+                                   "各轮持续打滑组Fx/N的算术平均；高摩擦区四轮1.0为指定近似值。"
+                                   "Gazebo路面仍为0.2/0.8，不声称完成制动或坡面标定，不代表真实轮胎土壤系数")
+            python_sources.append(ROOT / "src/sim_to_sim/test_wheel_step3_mixed_friction.py")
+            python_sources.append(ROOT / "src/sim_to_sim/wheel_step3_friction_env.py")
+            python_sources.append(ROOT / "results/sim_to_sim/traction_calibration/summary.csv")
     if base["vehicle"]["physics_dt_s"] != .001:
         raise ValueError("当前分段摩擦场景的物理步长为1 ms")
     vehicle = json.loads((ROOT / "configs/vehicle.json").read_text())
@@ -95,7 +129,7 @@ def run_seed(settings, seed, road, profile, pose):
             "runtime_scene_sha256": hashlib.sha256(Path(settings["scene"]).read_bytes()).hexdigest(),
             "policy": "冻结、确定性预测；Python与Gazebo分别独立闭环，均不调用learn",
             "python_assumption": python_assumption,
-            "friction_assumption": "Python牵引系数与SDF mu采用同数值名义近似，未经等效标定，不代表真实轮胎土壤系数",
+            "friction_assumption": friction_assumption,
             "events": "从Gazebo车身物理位姿和原车轴距估计轴心过界，按相邻20 ms样本插值；非接触斑精确过界时刻",
             "mapping": "观测[v,v_ref,v_ref-v,previous_action]；正驱动、负制动，满幅每轮5 N·m，控制周期20 ms",
             "contact": "1=报告接触，0=未报告，-1=未知；保存1 ms原始接触，不滤波或补值",

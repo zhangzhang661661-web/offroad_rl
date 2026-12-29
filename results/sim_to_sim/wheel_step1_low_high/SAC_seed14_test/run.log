@@ -1,0 +1,458 @@
+{
+  "python": "3.12.16",
+  "versions": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.5",
+    "torch": "2.16.0+cpu",
+    "stable-baselines3": "2.9.2"
+  },
+  "git_commit": "9ad656e7216d2a6f7e312ac66f9090d4ba580684",
+  "sha256": {
+    "configs/sim_to_sim/wheel_step1_mixed_friction.yaml": "14bcbd3438faac9492e702099d468b1b06a3ede004b714d282275761f89bbbff",
+    "src/sim_to_sim/test_mixed_friction.py": "3e1f72912b3f21e59b4f1e4dd679f04dab4c6aa7bd4f2729863583704b6000b3",
+    "src/sim_to_sim/friction_tools.py": "ec83c07da03c44d17d17ecb9ab49cc4ff6d8295b116c596ff5393aab4d0700a5",
+    "src/sim_to_sim/test_flat.py": "edc5dd36ba506ff7d768d66f45920e9f2d16507ab1f0fe47cee9d28c6c10fd8f",
+    "src/sim_to_sim/gazebo.py": "2307fd30400f431c471edcd2deb256d1d81abd47f3a4ea7f88c5a833f2319075",
+    "src/sim_to_sim/control_service.py": "deb8f6ecd427d414eb55d865d5c6e12f94437025bb8ee62989df5c1a72f560dc",
+    "scenes/mixed_friction/mixed_friction.sdf": "eaa0ea123c6eb39ef11a5abe6163aab08942dde59decea49179f68653d16a56b",
+    "configs/vehicle.json": "1eaf554e84a364679e6f8d2a890d9ee48099169efd7248cb330b4209e78fee27",
+    "models/four_wheel/model.sdf": "4826f6756ff7e592dcda839591774ee3d17bb58f4b404c026b51fe1a5e7c865f",
+    "models/four_wheel/FourWheelSystem.cc": "eeecca1e7b7170c37b0d4cf3ac8df259b1b8a86657ac3f69f8817e3121897bdb",
+    "build/libFourWheelSystem.so": "a9596e5f7586ba4e9602c16df348c8eacf139c3b4ce8cf92f0e0afc94b3d7984",
+    "src/simple_vehicle/model.py": "4bce9c0a89572ee8e6b14364e553e9911a7ee72ec3ce2583cc7488eea64d5c2c",
+    "src/simple_vehicle/env.py": "f254a4c94b9ccf39d6c41d69b0a544b201c88a196c3677a38e208b7b2af4e8af",
+    "src/simple_vehicle/common_tools.py": "f51a1af501605e52f67d41b4f43153be9f229be986501fcb1ea2d7d1c1e137e0",
+    "src/simple_vehicle/comparison_tools.py": "4fca6a21bfcf28c6819b9f1641a7e03f5dd36d7ad4ddd88ef47cd5ee516e3a3b",
+    "src/randomization/test_common.py": "3459bf1b83356f775517b64e7df114997b3e35c3eb5287cc79600c883d7cddf2",
+    "src/mismatch/metrics.py": "d84e81e1a554c5cb963015d01ddbaab49afbbcf681058be14d44641f2c1ad26d",
+    "src/longitudinal_control/mixed_friction/experiment.py": "decf1048ebefd8e6bef09247827f41cac6c34f53104f84772e1e0fa872937625",
+    "configs/sim_to_sim/wheel_step1.yaml": "e48cf98bbf216e2aeef2a402e7002ba60b494417a02012f0bfb79e3752e1100a",
+    "configs/simple_vehicle/vehicle.yaml": "9ab89324876cc059bba6e542254b5e735a690f6590e262575c44f6347b67d514",
+    "src/sim_to_sim/wheel_model_step1.py": "b2ac663f1fc26e99518c9a3d8bf51da16eecd60b2ac6860c735634e194d9b40d",
+    "src/sim_to_sim/wheel_step1_friction_env.py": "53677b30301bf8ed36dba4ffd9a8e167f5230e5af2d06be5d4701626a340caa4",
+    "src/sim_to_sim/test_wheel_step1_mixed_friction.py": "bf9e58c6aaf6880c8ba4915f586e9a0ed520ab01611b56b50cff0937775ef6ab"
+  },
+  "settings": {
+    "scene": "/tmp/offroad-transfer-friction-0ac41xzj/mixed_friction.sdf",
+    "reverse_friction": true,
+    "result_dir": "results/sim_to_sim/wheel_step1_low_high",
+    "python_model": "independent_wheels_step1",
+    "python_vehicle_config": "configs/sim_to_sim/wheel_step1.yaml",
+    "original_model_dir": "models/sac/mismatch/original",
+    "randomized_model_dir": "models/sac/randomization/full",
+    "training_seeds": [
+      14
+    ],
+    "training_steps": 50000,
+    "simulator_seed": 42,
+    "test_seed": 100,
+    "target_speed_m_s": 3.0,
+    "initial_speed_m_s": 0.0,
+    "duration_s": 20.0,
+    "control_dt_s": 0.02,
+    "settling_tolerance_percent": 5.0,
+    "cpu_threads": 1,
+    "python_traction_coefficients": [
+      0.2,
+      0.8
+    ],
+    "pi": {
+      "kp": 1.3,
+      "ki": 0.1
+    },
+    "pid": {
+      "kp": 1.3,
+      "ki": 0.1,
+      "kd": 0.1
+    },
+    "config_path": "configs/sim_to_sim/wheel_step1_mixed_friction.yaml",
+    "gui": false,
+    "source_scene": "scenes/mixed_friction/mixed_friction.sdf"
+  },
+  "experiment_config": {
+    "vehicle": {
+      "chassis_mass_kg": 20.0,
+      "wheel_mass_kg": 1.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.01125,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 0.0,
+      "traction_coefficient": 0.8,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02
+    },
+    "seed": 100,
+    "environment": {
+      "target_speed_m_s": 3.0,
+      "initial_speed_m_s": 0.0,
+      "duration_s": 20.0,
+      "reward_weights": {
+        "speed_error": 0.5,
+        "action": 0.01,
+        "action_change": 0.5
+      },
+      "target_mode": "fixed"
+    },
+    "baselines": {
+      "pi": {
+        "kp": 1.3,
+        "ki": 0.1
+      },
+      "pid": {
+        "kp": 1.3,
+        "ki": 0.1,
+        "kd": 0.1
+      },
+      "steady_window_s": 4.0,
+      "success_window_s": 2.0,
+      "relative_error_bands_percent": [
+        2.0,
+        5.0
+      ]
+    },
+    "interface_check": {
+      "segment_s": 1.0,
+      "actions": [
+        0.2,
+        0.0,
+        -0.2,
+        0.0
+      ]
+    },
+    "validation_cases": [
+      {
+        "name": "rest",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0
+      },
+      {
+        "name": "coast",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0
+      },
+      {
+        "name": "drive",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2
+      },
+      {
+        "name": "brake",
+        "duration_s": 4.0,
+        "initial_speed_m_s": 3.0,
+        "action": -0.2
+      },
+      {
+        "name": "heavy",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2,
+        "changes": {
+          "chassis_mass_kg": 26.0
+        }
+      },
+      {
+        "name": "uphill",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0,
+        "changes": {
+          "slope_deg": 5.0
+        }
+      },
+      {
+        "name": "high_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6
+      },
+      {
+        "name": "low_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6,
+        "changes": {
+          "traction_coefficient": 0.2
+        }
+      },
+      {
+        "name": "rolling_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "rolling_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "air_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      },
+      {
+        "name": "air_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      }
+    ]
+  },
+  "python_experiment_config": {
+    "vehicle": {
+      "chassis_mass_kg": 20.0,
+      "wheel_mass_kg": 1.0,
+      "wheel_count": 4,
+      "wheel_radius_m": 0.15,
+      "wheel_inertia_kg_m2": 0.01125,
+      "max_drive_nm": 5.0,
+      "max_brake_nm": 5.0,
+      "brake_regularization_rad_s": 0.5,
+      "gravity_m_s2": 9.81,
+      "slope_deg": 0.0,
+      "traction_coefficient": 0.8,
+      "rolling_resistance_coefficient": 0.0,
+      "rolling_speed_regularization_m_s": 0.01,
+      "air_drag_factor_kg_per_m": 0.0,
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02,
+      "contact_velocity_tolerance_m_s": 1e-10,
+      "contact_max_iterations": 60
+    },
+    "seed": 100,
+    "environment": {
+      "target_speed_m_s": 3.0,
+      "initial_speed_m_s": 0.0,
+      "duration_s": 20.0,
+      "reward_weights": {
+        "speed_error": 0.5,
+        "action": 0.01,
+        "action_change": 0.5
+      },
+      "target_mode": "fixed"
+    },
+    "baselines": {
+      "pi": {
+        "kp": 1.3,
+        "ki": 0.1
+      },
+      "pid": {
+        "kp": 1.3,
+        "ki": 0.1,
+        "kd": 0.1
+      },
+      "steady_window_s": 4.0,
+      "success_window_s": 2.0,
+      "relative_error_bands_percent": [
+        2.0,
+        5.0
+      ]
+    },
+    "interface_check": {
+      "segment_s": 1.0,
+      "actions": [
+        0.2,
+        0.0,
+        -0.2,
+        0.0
+      ]
+    },
+    "validation_cases": [
+      {
+        "name": "rest",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0
+      },
+      {
+        "name": "coast",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0
+      },
+      {
+        "name": "drive",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2
+      },
+      {
+        "name": "brake",
+        "duration_s": 4.0,
+        "initial_speed_m_s": 3.0,
+        "action": -0.2
+      },
+      {
+        "name": "heavy",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.2,
+        "changes": {
+          "chassis_mass_kg": 26.0
+        }
+      },
+      {
+        "name": "uphill",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.0,
+        "changes": {
+          "slope_deg": 5.0
+        }
+      },
+      {
+        "name": "high_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6
+      },
+      {
+        "name": "low_traction",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 0.0,
+        "action": 0.6,
+        "changes": {
+          "traction_coefficient": 0.2
+        }
+      },
+      {
+        "name": "rolling_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "rolling_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "rolling_resistance_coefficient": 0.01
+        }
+      },
+      {
+        "name": "air_forward",
+        "duration_s": 2.0,
+        "initial_speed_m_s": 3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      },
+      {
+        "name": "air_reverse",
+        "duration_s": 2.0,
+        "initial_speed_m_s": -3.0,
+        "action": 0.0,
+        "changes": {
+          "air_drag_factor_kg_per_m": 0.5
+        }
+      }
+    ]
+  },
+  "vehicle": {
+    "chassis_mass": 20.0,
+    "chassis_size": [
+      1.0,
+      0.5,
+      0.2
+    ],
+    "chassis_z": 0.3,
+    "wheel_mass": 1.0,
+    "wheel_radius": 0.15,
+    "wheel_width": 0.08,
+    "wheelbase": 0.7,
+    "track": 0.62,
+    "spawn_clearance": 0.002,
+    "ground_mu": 0.8,
+    "ground_mu2": 0.8,
+    "wheel_mu": 0.8,
+    "wheel_mu2": 0.8,
+    "slip1": 0.0,
+    "slip2": 0.0,
+    "restitution": 0.0,
+    "max_drive_nm": 5.0,
+    "max_brake_nm": 5.0,
+    "brake_regularization_rad_s": 0.5,
+    "command_timeout_sim_s": 0.5,
+    "step_size_s": 0.001,
+    "seed": 42
+  },
+  "gazebo": "8.15.0",
+  "road_x0_x1_sdf_mu": [
+    [
+      0.0,
+      50.0,
+      0.2
+    ],
+    [
+      50.0,
+      100.0,
+      0.8
+    ]
+  ],
+  "python_x0_x1_traction_coefficient": [
+    [
+      0.0,
+      50.0,
+      0.2
+    ],
+    [
+      50.0,
+      100.0,
+      0.8
+    ]
+  ],
+  "initial_sdf_pose": [
+    2.0,
+    0.0,
+    0.002,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "runtime_scene_sdf": "<?xml version='1.0' encoding='utf-8'?>\n<sdf version=\"1.10\">\n  <world name=\"stage2\">\n    <gravity>0 0 -9.81</gravity>\n    <physics name=\"dart\" type=\"ignored\">\n      <max_step_size>0.001</max_step_size>\n      <real_time_factor>1</real_time_factor>\n    </physics>\n    <plugin filename=\"gz-sim-physics-system\" name=\"gz::sim::systems::Physics\">\n      <engine>gz-physics-dartsim-plugin</engine>\n    </plugin>\n    <plugin filename=\"gz-sim-user-commands-system\" name=\"gz::sim::systems::UserCommands\" />\n    <plugin filename=\"gz-sim-scene-broadcaster-system\" name=\"gz::sim::systems::SceneBroadcaster\" />\n    <light name=\"sun\" type=\"directional\">\n      <pose>0 0 10 0 0 0</pose>\n      <diffuse>0.9 0.9 0.9 1</diffuse>\n      <direction>-0.5 0.2 -1</direction>\n    </light>\n    <model name=\"ground\">\n      <static>true</static>\n      <link name=\"ground_link\">\n        <collision name=\"road_0_collision\">\n          <pose>25 0 -0.25 0 0 0</pose>\n          <geometry>\n            <box>\n              <size>50 20 0.5</size>\n            </box>\n          </geometry>\n          <surface>\n            <friction>\n              <ode>\n                <mu>0.2</mu>\n                <mu2>0.2</mu2>\n                <slip1>0</slip1>\n                <slip2>0</slip2>\n              </ode>\n            </friction>\n            <bounce>\n              <restitution_coefficient>0</restitution_coefficient>\n            </bounce>\n          </surface>\n        </collision>\n        <visual name=\"road_0_visual\">\n          <pose>25 0 -0.25 0 0 0</pose>\n          <geometry>\n            <box>\n              <size>50 20 0.5</size>\n            </box>\n          </geometry>\n          <material>\n            <ambient>0.2 0.5 0.8 1</ambient>\n            <diffuse>0.2 0.5 0.8 1</diffuse>\n          </material>\n        </visual>\n        <collision name=\"road_1_collision\">\n          <pose>75 0 -0.25 0 0 0</pose>\n          <geometry>\n            <box>\n              <size>50 20 0.5</size>\n            </box>\n          </geometry>\n          <surface>\n            <friction>\n              <ode>\n                <mu>0.8</mu>\n                <mu2>0.8</mu2>\n                <slip1>0</slip1>\n                <slip2>0</slip2>\n              </ode>\n            </friction>\n            <bounce>\n              <restitution_coefficient>0</restitution_coefficient>\n            </bounce>\n          </surface>\n        </collision>\n        <visual name=\"road_1_visual\">\n          <pose>75 0 -0.25 0 0 0</pose>\n          <geometry>\n            <box>\n              <size>50 20 0.5</size>\n            </box>\n          </geometry>\n          <material>\n            <ambient>0.5 0.5 0.5 1</ambient>\n            <diffuse>0.5 0.5 0.5 1</diffuse>\n          </material>\n        </visual>\n      </link>\n    </model>\n    <include>\n      <uri>four_wheel</uri>\n      <pose>2 0 0.002 0 0 0</pose>\n    </include>\n  </world>\n</sdf>",
+  "runtime_scene_sha256": "c7b833c6ab99bbf3c3332b5dd4f1b55fbb05f9472c0f53a75e9323e5f28c04f4",
+  "policy": "冻结、确定性预测；Python与Gazebo分别独立闭环，均不调用learn",
+  "python_assumption": "第一步仅增加四轮独立转速，四轮均分m*g*cos(alpha)，不计算载荷转移；沿用原环境每1 ms按车身X为整车查询同一牵引系数，不引入前后轴分区；四维观测、动作映射和冻结网络不变，尚未等效标定接触参数",
+  "friction_assumption": "Python牵引系数与SDF mu采用同数值名义近似，未经等效标定，不代表真实轮胎土壤系数",
+  "events": "从Gazebo车身物理位姿和原车轴距估计轴心过界，按相邻20 ms样本插值；非接触斑精确过界时刻",
+  "mapping": "观测[v,v_ref,v_ref-v,previous_action]；正驱动、负制动，满幅每轮5 N·m，控制周期20 ms",
+  "contact": "1=报告接触，0=未报告，-1=未知；保存1 ms原始接触，不滤波或补值",
+  "models": {
+    "models/sac/mismatch/original/SAC_50000_14.zip": "007d45e662a901d580d4ea6d73bef1b9f593b9e4fcc232e375080bb4a4459d81",
+    "models/sac/randomization/full/SAC_50000_14.zip": "71256a103716b16249ba17cdd2bf3aa65595c1b3586b7af821fc3ecc6ce57751"
+  }
+}
+完成 seed 14 / pi，Gazebo RMSE=0.4873 m/s，轴过界记录2条
+完成 seed 14 / pid，Gazebo RMSE=0.4851 m/s，轴过界记录2条
+完成 seed 14 / original_sac，Gazebo RMSE=0.5325 m/s，轴过界记录2条
+完成 seed 14 / full_random_sac，Gazebo RMSE=0.5548 m/s，轴过界记录2条

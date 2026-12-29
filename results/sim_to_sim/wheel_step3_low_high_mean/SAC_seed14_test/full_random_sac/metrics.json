@@ -1,0 +1,18 @@
+{
+  "python": {
+    "speed_rmse_m_s": 0.5578228044123079,
+    "settling_time_s": 3.16,
+    "mean_abs_action": 0.13530098336935042,
+    "saturation_fraction": 0,
+    "final_speed_m_s": 3.0833710852447016,
+    "final_abs_speed_error_m_s": 0.0833710852447016
+  },
+  "gazebo": {
+    "speed_rmse_m_s": 0.5547685712765433,
+    "settling_time_s": 3.16,
+    "mean_abs_action": 0.13510668224096298,
+    "saturation_fraction": 0,
+    "final_speed_m_s": 3.08337108875977,
+    "final_abs_speed_error_m_s": 0.08337108875976984
+  }
+}

@@ -1,0 +1,16 @@
+# 第三步：只测Gazebo有效牵引响应，暂不改写Python接触参数。
+scene: scenes/mixed_friction/mixed_friction.sdf
+vehicle_config: configs/simple_vehicle/vehicle.yaml
+result_dir: results/sim_to_sim/traction_calibration
+surface_mu: [0.2, 0.8]
+drive_per_wheel_nm: [1.0, 2.0, 3.0, 4.0, 5.0]
+simulator_seed: 42
+initial_speed_m_s: 0.0
+control_dt_s: 0.02
+duration_s: 1.2
+drive_start_s: 0.2
+drive_end_s: 1.2
+measure_start_s: 0.5
+measure_end_s: 1.0
+# 仅用于识别测量窗口内明确持续的驱动空转，不改变物理接触或控制。
+slip_speed_threshold_m_s: 0.05

@@ -1,0 +1,2 @@
+Command: /usr/bin/gz sim -s --seed 42 -v 2 /tmp/offroad-calibration-7s45wxqm/scene.sdf
+Server return code: 0

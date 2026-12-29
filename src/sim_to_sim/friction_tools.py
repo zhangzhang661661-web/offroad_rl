@@ -52,16 +52,19 @@ def load_scene(settings):
 
 
 class FrictionModel:
-    """每1 ms按车身x切换牵引上限；没有独立轮速或前后轴载荷状态。"""
+    """每1 ms按车身x查询系数；默认使用原模型，允许对照时替换积分器。"""
 
-    def __init__(self, parameters, profile, initial_x):
+    mean_keys = ("mean_contact_force_n", "mean_acceleration_m_s2", "mean_rolling_resistance_n",
+                 "mean_air_resistance_n", "traction_limited_fraction")
+
+    def __init__(self, parameters, profile, initial_x, integrator_class=VehicleModel):
         self.parameters = dict(parameters)
         self.profile, self.initial_x = profile, initial_x
         self.dt = parameters["control_dt_s"]
         self.substeps = round(self.dt / parameters["physics_dt_s"])
         inner = dict(parameters)
         inner["control_dt_s"] = parameters["physics_dt_s"]
-        self.integrator = VehicleModel(inner)
+        self.integrator = integrator_class(inner)
         self.reset()
 
     @property
@@ -73,9 +76,7 @@ class FrictionModel:
         self.x_m, self.elapsed_steps = self.initial_x, 0
 
     def advance(self, action):
-        mean_keys = ("mean_contact_force_n", "mean_acceleration_m_s2", "mean_rolling_resistance_n",
-                     "mean_air_resistance_n", "traction_limited_fraction")
-        totals = dict.fromkeys(mean_keys, 0.0)
+        totals = dict.fromkeys(self.mean_keys, 0.0)
         for _ in range(self.substeps):
             coefficient = surface_at(self.profile, self.x_m)
             if coefficient is None:
@@ -84,7 +85,7 @@ class FrictionModel:
             previous = self.integrator.position_m
             info = self.integrator.advance(action)
             self.x_m += info["position_m"] - previous  # 本场景为水平直路。
-            for key in mean_keys:
+            for key in self.mean_keys:
                 totals[key] += info[key]
         self.elapsed_steps += 1
         info.update({key: value / self.substeps for key, value in totals.items()})
