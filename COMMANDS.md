@@ -24,6 +24,7 @@
 - 平地PI绘图：`bash scripts/longitudinal_control/flat/plot_pi_loop.sh`。
 - 平地PID测试：`bash scripts/longitudinal_control/flat/pid_loop.sh`。
 - 平地PID绘图：`bash scripts/longitudinal_control/flat/plot_pid_loop.sh`。
+- 平地开环、PI、PID汇总绘图：`bash scripts/longitudinal_control/flat/plot_comparison.sh`。
 
 ## 3. S2：Gazebo坡道速度控制
 
@@ -59,6 +60,7 @@
 - 分段摩擦PID绘图：`bash scripts/longitudinal_control/mixed_friction/plot_pid_loop.sh`。
 - 低到高摩擦PID（目标3 m/s）测试：`bash scripts/longitudinal_control/mixed_friction/pid_step.sh`。
 - 低到高摩擦PID（目标3 m/s）绘图：`bash scripts/longitudinal_control/mixed_friction/plot_pid_step.sh`。
+- 撤驱动与前后轮差异诊断绘图：`bash scripts/longitudinal_control/mixed_friction/plot_diagnostics.sh`。
 
 ## 5. 一维模型与PI/PID基线
 

@@ -1,5 +1,9 @@
 # 越野四轮车辆纵向控制
 
+**研究报告：[PDF](reports/study_report.pdf) · [Word](reports/study_report.docx)**
+
+**复现入口：[常用命令](COMMANDS.md) · [交付清单](reports/DELIVERY.md) · [MIT许可证](LICENSE)**
+
 基于 Gazebo Harmonic、Python 和 Stable-Baselines3，研究质量、坡度和接触条件变化对车辆速度控制的影响。包含车辆物理验证、PI/PID基线、SAC训练、动力学失配、随机化训练与跨仿真对照。
 
 ## 演示视频
@@ -12,15 +16,20 @@ https://github.com/user-attachments/assets/812b8648-02c4-4433-90a7-bb5e0dc84b52
 
 本机已验证的主要版本如下，其他操作系统及版本组合尚未验证。
 
-| 组件 | 版本 |
-| --- | --- |
-| Ubuntu | 24.04 LTS，x86_64 |
-| Gazebo Sim / 物理引擎 | 8.15.0（Harmonic）/ DART |
-| 编译器 / 语言标准 | G++ 13.3 / C++17 |
-| Conda环境中的Python | 3.12.16 |
-| PyTorch | 2.16.0+cpu |
-| Stable-Baselines3 / Gymnasium | 2.9.2 / 1.4.0 |
-| NumPy / Matplotlib / PyYAML | 2.5.4 / 3.11.2 / 6.0.5 |
+| 主要依赖 | 已验证版本 | 许可证 |
+| --- | --- | --- |
+| Python（Conda / 系统） | 3.12.16 / 3.12.3 | [PSF](https://docs.python.org/3/license.html) |
+| Gazebo Sim | 8.15.0（Harmonic） | [Apache-2.0](https://github.com/gazebosim/gz-sim/blob/gz-sim8/LICENSE) |
+| DART | 6.13.2 | [BSD-2-Clause，部分组件另有许可](https://github.com/dartsim/dart/blob/main/LICENSE) |
+| PyTorch（CPU） | 2.16.0+cpu | [BSD-3-Clause及所含第三方组件许可](https://github.com/pytorch/pytorch/blob/main/LICENSE) |
+| Stable-Baselines3 | 2.9.2 | [MIT](https://github.com/DLR-RM/stable-baselines3/blob/master/LICENSE) |
+| Gymnasium | 1.4.0 | [MIT](https://github.com/Farama-Foundation/Gymnasium/blob/main/LICENSE) |
+| NumPy | 2.5.4 | [BSD-3-Clause及所含第三方组件许可](https://github.com/numpy/numpy/blob/main/LICENSE.txt) |
+| Matplotlib | 3.11.2 | [Matplotlib许可协议](https://matplotlib.org/stable/project/license.html) |
+| PyYAML | 6.0.5 | [MIT](https://github.com/yaml/pyyaml/blob/main/LICENSE) |
+| Pillow | 13.0.0 | [MIT-CMU](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
+
+验证平台为Ubuntu 24.04 LTS、x86_64；G++ 13.3.0、C++17、CMake 3.28.3。Gazebo通信组件为gz-transport 13.6.0、gz-msgs 10.4.0、gz-physics 7.9.0。系统Python使用APT安装的NumPy 1.26.4、Matplotlib 3.6.3、PyYAML 6.0.1及Protobuf 4.21.12，与Conda环境分开。
 
 Gazebo纵向控制与车辆验证脚本使用 `/usr/bin/python3`；一维模型、训练及跨仿真脚本使用名为 `offroad_rl` 的Conda环境。跨仿真程序会加载系统Gazebo Python绑定。当前CMake要求 `gz-sim8 >= 8.15`。
 
@@ -68,8 +77,7 @@ gz sim --versions
 conda create -n offroad_rl python=3.12 pip -y
 conda activate offroad_rl
 python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install stable-baselines3==2.9.2 gymnasium==1.4.0 \
-  numpy==2.5.4 matplotlib==3.11.2 PyYAML==6.0.5 pillow==13.0.0
+python -m pip install -r requirements.txt
 python -m pip check
 python -c "import torch, gymnasium, stable_baselines3; print(torch.__version__, gymnasium.__version__, stable_baselines3.__version__)"
 ```
@@ -85,7 +93,9 @@ bash scripts/vehicle_validation/build.sh
 /usr/bin/python3 src/vehicle_validation/test_vehicle.py rest --gui
 ```
 
-编译生成 `build/libFourWheelSystem.so`。静置验证会自动启动Gazebo；按终端提示开始仿真、关闭窗口，随后保存CSV、检查报告和曲线。无需另外启动场景。
+编译生成 `build/libFourWheelSystem.so`。静置验证会自动启动Gazebo；按终端提示开始仿真、关闭窗口，随后保存CSV、检查报告和曲线。无需另外启动场景；省略 `--gui` 可无界面运行。
+
+已有固定目录结果时，程序会拒绝覆盖。请先备份并移走对应目录，再运行测试，例如静置为 `results/vehicle_validation/rest/`，平地PID为 `results/longitudinal_control/flat/pid_loop/`。只查看已有结果时，直接运行绘图命令即可。
 
 ### Gazebo平地速度跟踪
 
@@ -94,7 +104,7 @@ bash scripts/longitudinal_control/flat/pid_loop.sh
 bash scripts/longitudinal_control/flat/plot_pid_loop.sh
 ```
 
-测试保存CSV、配置和日志，绘图命令单独生成PNG，结果位于 `results/longitudinal_control/flat/pid_loop/`。车辆由关节扭矩驱动，Gazebo实际纵向速度读取 `/four_wheel/body_twist` 的 `linear.x`。
+测试保存CSV、配置和日志，绘图命令单独生成PNG，结果位于 `results/longitudinal_control/flat/pid_loop/`。测试命令加 `--headless` 可不显示窗口。车辆由关节扭矩驱动，Gazebo实际纵向速度读取 `/four_wheel/body_twist` 的 `linear.x`。
 
 ### Python环境检查与基线
 
@@ -134,11 +144,13 @@ offroad_rl/
 ├── src/             # Python模型、环境及各阶段训练/测试/绘图源码
 ├── scripts/         # 对应的Shell启动脚本
 ├── results/         # 原始CSV、指标、曲线、参数记录及日志
-├── docs/            # 实验说明和安装记录
+├── reports/         # 研究报告PDF/Word、阶段说明、安装记录及交付清单
 ├── environments/    # 环境位置说明，当前不作为代码入口
 ├── controllers/     # 控制器位置说明，当前不作为代码入口
 ├── CMakeLists.txt   # Gazebo插件编译配置
 ├── COMMANDS.md      # 全部常用命令
+├── requirements.txt # Python训练环境的主要依赖版本
+├── LICENSE          # 本项目原创代码的MIT许可证
 └── AGENTS.md        # 项目规则
 ```
 
@@ -152,7 +164,7 @@ Python动力学模型仍在 `src/simple_vehicle/model.py` 和 `src/sim_to_sim/wh
 - 统一环境与迁移实验的观测为 `[车速, 目标车速, 速度误差, 上一动作]`；动作在 `[-1,1]` 内，正值驱动、负值制动，满幅每轮5 N·m，控制周期20 ms、物理步长1 ms。
 - Python车速由相应动力学模型积分得到；Gazebo车速来自插件读取的物理状态。原始CSV、seed、参数及版本/源码校验记录随实验保存在 `results/`。
 - 基础Python模型仅用牵引力上限近似接触约束；独立轮速版本补充四轮转动和载荷转移，仍未模拟悬架、轮胎变形及土壤沉陷。
-- SDF摩擦设置与Python牵引系数是名义参数，未经真实轮胎—土壤等效标定。接触状态0表示未报告轮地接触，不能仅据此判定车辆离地。
+- 基础Python模型的牵引系数与SDF摩擦设置只采用名义对应。迁移诊断的第三步模型采用平地低摩擦测试中测得的前后轮力比；高摩擦取1.0仅为已测扭矩范围内的近似。它们均不是经真实轮胎—土壤试验标定的系数。接触状态0表示未报告轮地接触，不能仅据此判定车辆离地。
 
 ## 7. 演示录制（可选）
 
@@ -170,4 +182,4 @@ bash scripts/demonstration/compose_video.sh
 
 ## 许可证
 
-仓库尚未指定项目许可证；第三方软件遵循各自的许可证。
+本项目原创代码采用 [MIT许可证](LICENSE)。第三方依赖及外部材料遵循各自的许可证，不因本仓库的MIT许可而改变。上表列出主要依赖的版本与许可来源；依赖包内附带的第三方组件声明以其安装包中的LICENSE/NOTICE为准。

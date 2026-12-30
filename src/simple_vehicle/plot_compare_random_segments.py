@@ -19,6 +19,39 @@ def read_rows(path):
     return rows
 
 
+def plot_metrics_summary(plt, summary, data):
+    """比较十条目标序列的平均指标；相对误差仅使用各序列最终时刻。"""
+    labels = [name.upper() for name in CONTROLLERS]
+    final_errors = []
+    for name in CONTROLLERS:
+        errors = []
+        for case in data.values():
+            last = case[name][-1]
+            target = float(last["target_speed_m_s"])
+            errors.append(100*abs(float(last["speed_m_s"])-target)/abs(target))
+        final_errors.append(float(np.mean(errors)))
+    values = [
+        [float(row["mean_speed_rmse_m_s"]) for row in summary],
+        [100*float(row["mean_saturation_fraction"]) for row in summary],
+        final_errors,
+    ]
+    titles = ["(a) Speed tracking", "(b) 5 N·m per wheel limit", "(c) Final tracking accuracy"]
+    ylabels = ["Mean RMSE (m/s)", "Mean saturation (%)", "Mean final relative error (%)"]
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3.4))
+    for ax, heights, title, ylabel in zip(axes, values, titles, ylabels):
+        bars = ax.bar(labels, heights, width=.55,
+                      color=["tab:orange", "tab:green", "tab:purple"])
+        ax.bar_label(bars, labels=[f"{value:.3f}" for value in heights], padding=3)
+        ax.set_title(title, fontsize=11)
+        ax.set_ylabel(ylabel)
+        ax.set_ylim(0, max(heights)*1.22)
+        ax.grid(True, axis="y", alpha=.3)
+        ax.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(OUTPUT / "comparison_summary.png", dpi=300)
+    plt.close(fig)
+
+
 def main():
     summary = read_rows(OUTPUT / "summary.csv")
     cases = read_rows(OUTPUT / "seed_metrics.csv")
@@ -101,6 +134,7 @@ def main():
         fig.tight_layout()
         fig.savefig(OUTPUT / "summary.png", dpi=150)
         plt.close(fig)
+        plot_metrics_summary(plt, summary, data)
         # 平均曲线只作概览，原有RMSE仍按各seed分别计算后平均。
         fig, ax = plt.subplots(figsize=(10, 4.5))
         mean_target = np.mean(target_curves, axis=0)
@@ -120,6 +154,7 @@ def main():
         plt.close(fig)
     print(f"每个seed的组合图：{OUTPUT}/seed_编号/curves.png")
     print(f"已生成summary.png及平均速度图：{OUTPUT / 'mean_speed.png'}")
+    print(f"三个指标柱状图：{OUTPUT / 'comparison_summary.png'}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+# Python 3.12; install CPU PyTorch first as described in README.md.
+# Gazebo bindings are installed separately through Ubuntu APT.
+torch==2.16.0
+stable-baselines3==2.9.2
+gymnasium==1.4.0
+numpy==2.5.4
+matplotlib==3.11.2
+PyYAML==6.0.5
+pillow==13.0.0
