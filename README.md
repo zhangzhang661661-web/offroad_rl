@@ -59,8 +59,10 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-
 sudo apt-get update
 sudo apt-get install -y gz-harmonic libgz-sim8-dev libgz-plugin2-dev \
   libgz-transport13-dev python3-gz-transport13 python3-gz-msgs10 \
-  python3-numpy python3-matplotlib python3-yaml python3-protobuf
+  python3-gz-math7 python3-numpy python3-matplotlib python3-yaml python3-protobuf
 ```
+
+APT安装软件源当前的Harmonic 8.x版本，本项目历史实验使用8.15.0；新安装可能得到较新的8.x版本。先记录下面的版本输出，再进行物理测试。
 
 检查版本和系统Python绑定：
 
@@ -86,6 +88,8 @@ python -c "import torch, gymnasium, stable_baselines3; print(torch.__version__, 
 
 ## 3. 最小运行流程
 
+仓库附带历史结果，固定目录的测试会拒绝覆盖。建议在新克隆的副本中复跑，先执行 `mv results results_history` 完整保留原数据；之后的测试会生成新的 `results/`。不要在已有同名备份时重复执行该命令。只查看历史曲线时无需移动数据，直接运行绘图入口。
+
 ### 编译与车辆验证
 
 ```bash
@@ -95,7 +99,7 @@ bash scripts/vehicle_validation/build.sh
 
 编译生成 `build/libFourWheelSystem.so`。静置验证会自动启动Gazebo；按终端提示开始仿真、关闭窗口，随后保存CSV、检查报告和曲线。无需另外启动场景；省略 `--gui` 可无界面运行。
 
-已有固定目录结果时，程序会拒绝覆盖。请先备份并移走对应目录，再运行测试，例如静置为 `results/vehicle_validation/rest/`，平地PID为 `results/longitudinal_control/flat/pid_loop/`。只查看已有结果时，直接运行绘图命令即可。
+也可只备份并移走将要重跑的目录，例如静置为 `results/vehicle_validation/rest/`，平地PID为 `results/longitudinal_control/flat/pid_loop/`。
 
 ### Gazebo平地速度跟踪
 
@@ -104,7 +108,7 @@ bash scripts/longitudinal_control/flat/pid_loop.sh
 bash scripts/longitudinal_control/flat/plot_pid_loop.sh
 ```
 
-测试保存CSV、配置和日志，绘图命令单独生成PNG，结果位于 `results/longitudinal_control/flat/pid_loop/`。测试命令加 `--headless` 可不显示窗口。车辆由关节扭矩驱动，Gazebo实际纵向速度读取 `/four_wheel/body_twist` 的 `linear.x`。
+测试保存CSV、配置和日志，绘图命令单独生成PNG，结果位于 `results/longitudinal_control/flat/pid_loop/`。此PID入口始终无界面运行，无需加 `--headless`。车辆由关节扭矩驱动，Gazebo实际纵向速度读取 `/four_wheel/body_twist` 的 `linear.x`。
 
 ### Python环境检查与基线
 

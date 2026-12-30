@@ -16,7 +16,7 @@
 
 ## 2. S1：Gazebo平地速度控制
 
-本节测试及下节恒定5°测试，可在测试命令末尾加 `--headless`，不显示GUI、无需按Enter。
+平地PID始终无界面运行；平地开环、PI及下节恒定5°测试可加 `--headless`，不显示GUI、无需按Enter。
 
 - 平地开环测试：`bash scripts/longitudinal_control/flat/open_loop.sh`。
 - 平地开环绘图：`bash scripts/longitudinal_control/flat/plot_open_loop.sh`。

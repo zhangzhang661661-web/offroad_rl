@@ -22,7 +22,7 @@ bash scripts/demonstration/compose_video.sh
 默认合成最新的完整录制。只重新合成已有录像时可指定目录，无需再运行仿真：
 
 ```bash
-bash scripts/demonstration/compose_video.sh results/demonstration/20261226_144240
+bash scripts/demonstration/compose_video.sh results/demonstration/20261226_161651_843770
 ```
 
 合成会重建指定目录的`demonstration.webm`和`summary.json`，原始录像和CSV不变。
@@ -45,6 +45,6 @@ bash scripts/demonstration/compose_video.sh results/demonstration/20261226_14424
 
 ## 本次验证
 
-结果：`results/demonstration/20261226_155844_305657/`。五个工况均完成1000个控制采样、20秒仿真，共用冻结Full-Random SAC seed 13，末速度均约3.0297 m/s；源车辆及源SDF未修改。质量0.5、1.0、1.5倍的RMSE分别约0.2494、0.2920、0.3599 m/s。
+当前保留结果：`results/demonstration/20261226_161651_843770/`。五个工况均完成1000个控制采样、20秒仿真，共用冻结Full-Random SAC seed 13，末速度均约3.0297 m/s；源车辆及源SDF未修改。质量0.5、1.0、1.5倍的RMSE分别约0.2494、0.2920、0.3599 m/s。交付前已检查压缩版`demonstration_github.webm`可完整解码。
 
 修正坡道着色的局部坐标转换后补录了坡道；1.0倍质量录像曾出现2.117秒采集间隔，也单独补录。两次补录的物理CSV除墙钟字段外均与原录制完全一致，旧录像保留在本次结果目录，补录日志分别随场景保存。最终视频68秒；仍有短时采集掉帧，不作为严格逐帧同步视频。

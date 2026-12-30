@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-30",
+  "source_commit": "f90ac1dab92089aa90d4dc271ff9365fbdbf6fcf",
+  "scope": "干净临时副本；系统Gazebo已有8.15.0；全新临时Python环境实装依赖；无GUI、无重训练，不覆盖历史结果",
+  "static": {
+    "counts": {
+      "python": 202,
+      "shell": 181,
+      "sdf": 10,
+      "saved_models": 225,
+      "json": 19,
+      "yaml": 62
+    },
+    "syntax_issues": [],
+    "broken_delivery_links": [],
+    "missing_command_scripts": [],
+    "invalid_model_archives": [],
+    "missing_config_paths": []
+  },
+  "sdf": [
+    {
+      "scene": "scenes/flat/flat.sdf",
+      "exit_code": 0,
+      "output": "Valid."
+    },
+    {
+      "scene": "scenes/flat/flat2.sdf",
+      "exit_code": 0,
+      "output": "Valid."
+    },
+    {
+      "scene": "scenes/mixed_friction/mixed_friction.sdf",
+      "exit_code": 0,
+      "output": "Valid."
+    },
+    {
+      "scene": "scenes/slope/flat_slope10_flat.sdf",
+      "exit_code": 0,
+      "output": "Valid."
+    },
+    {
+      "scene": "scenes/slope/flat_slope10_flat_100.sdf",
+      "exit_code": 0,
+      "output": "Valid."
+    },
+    {
+      "scene": "scenes/slope/flat_slope5_flat.sdf",
+      "exit_code": 0,
+      "output": "Valid."
+    },
+    {
+      "scene": "scenes/slope/flat_slope5_flat_100.sdf",
+      "exit_code": 0,
+      "output": "Valid."
+    },
+    {
+      "scene": "scenes/slope/slope.sdf",
+      "exit_code": 0,
+      "output": "Valid."
+    },
+    {
+      "scene": "scenes/slope/slope10.sdf",
+      "exit_code": 0,
+      "output": "Valid."
+    },
+    {
+      "scene": "models/four_wheel/model.sdf",
+      "exit_code": 0,
+      "output": "Valid."
+    }
+  ],
+  "road_geometry": [
+    {
+      "scene": "slope.sdf",
+      "geometry_grade_deg": 5.0
+    },
+    {
+      "scene": "slope10.sdf",
+      "geometry_grade_deg": 10.0
+    },
+    {
+      "scene": "flat_slope5_flat.sdf",
+      "collision_count": 15,
+      "world_x_length_m": 100.0,
+      "min_grade_deg": -8.481479150569378e-16,
+      "max_grade_deg": 4.999999999999999,
+      "top_surface_seams": "continuous within 1e-8 m"
+    },
+    {
+      "scene": "flat_slope5_flat_100.sdf",
+      "collision_count": 203,
+      "world_x_length_m": 100.0,
+      "min_grade_deg": 0.0,
+      "max_grade_deg": 4.999999999999999,
+      "top_surface_seams": "continuous within 1e-8 m"
+    },
+    {
+      "scene": "flat_slope10_flat.sdf",
+      "collision_count": 15,
+      "world_x_length_m": 100.0,
+      "min_grade_deg": 0.0,
+      "max_grade_deg": 10.000000000000004,
+      "top_surface_seams": "continuous within 1e-8 m"
+    },
+    {
+      "scene": "flat_slope10_flat_100.sdf",
+      "collision_count": 203,
+      "world_x_length_m": 100.0,
+      "min_grade_deg": 0.0,
+      "max_grade_deg": 10.000000000000005,
+      "top_surface_seams": "continuous within 1e-8 m"
+    }
+  ],
+  "runtime_tests": [
+    {
+      "name": "physics",
+      "command": [
+        "bash",
+        "scripts/simple_vehicle/check_physics.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 4.43
+    },
+    {
+      "name": "interface",
+      "command": [
+        "bash",
+        "scripts/simple_vehicle/check_interface.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 4.13
+    },
+    {
+      "name": "pi",
+      "command": [
+        "bash",
+        "scripts/simple_vehicle/pi_loop.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 5.78
+    },
+    {
+      "name": "pid",
+      "command": [
+        "bash",
+        "scripts/simple_vehicle/pid_loop.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 5.93
+    },
+    {
+      "name": "vehicle_rest",
+      "command": [
+        "/usr/bin/python3",
+        "src/vehicle_validation/test_vehicle.py",
+        "rest"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 13.05
+    },
+    {
+      "name": "gazebo_pid",
+      "command": [
+        "bash",
+        "scripts/longitudinal_control/flat/pid_loop.sh",
+        "--headless"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 23.18
+    },
+    {
+      "name": "gazebo_pid_plot",
+      "command": [
+        "bash",
+        "scripts/longitudinal_control/flat/plot_pid_loop.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 1.42
+    },
+    {
+      "name": "transfer_flat",
+      "command": [
+        "bash",
+        "scripts/sim_to_sim/test_flat.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 314.78
+    },
+    {
+      "name": "transfer_flat_plot",
+      "command": [
+        "bash",
+        "scripts/sim_to_sim/plot_flat.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 13.1
+    },
+    {
+      "name": "vehicle_drive",
+      "exit_code": 0,
+      "elapsed_s": 10.55
+    },
+    {
+      "name": "vehicle_brake",
+      "exit_code": 0,
+      "elapsed_s": 16.11
+    },
+    {
+      "name": "vehicle_mass",
+      "exit_code": 0,
+      "elapsed_s": 18.12
+    },
+    {
+      "name": "vehicle_slope",
+      "exit_code": 0,
+      "elapsed_s": 10.4
+    }
+  ],
+  "fresh_install": {
+    "torch_exit_code": 0,
+    "requirements_exit_code": 0,
+    "pip_check_exit_code": 0,
+    "interface_exit_code": 0,
+    "model_count": 53
+  },
+  "training_records_checked": 50,
+  "tracking_csv_checked": 288,
+  "data_problems": [],
+  "flat_rmse_max_change": 0.0,
+  "flat_interface": {
+    "runs": 12,
+    "sample_counts": [
+      1000
+    ],
+    "max_mapping_error_nm": 2.384185791015625e-07
+  },
+  "official_shapes_exit_code": 0,
+  "apt_dependency_simulation_exit_code": 0,
+  "video_decode_exit_code": 0,
+  "not_rerun": [
+    "空白Ubuntu系统安装",
+    "GUI交互与录屏",
+    "全部坡道/摩擦/随机化实验及训练"
+  ],
+  "known_limits": [
+    "第五阶段达标按终点而非统一持续时长判定",
+    "滚阻和风阻取0",
+    "接触系数不代表真实轮胎土壤参数",
+    "新模型仅有限平地验证，未重新训练策略"
+  ],
+  "archive": "reproduction_results.tar.gz"
+}
