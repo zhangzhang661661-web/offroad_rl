@@ -1,5 +1,7 @@
 # 越野四轮车辆纵向控制
 
+**项目指导书：[Offroad RL 学生指导书](reports/Offroad_RL_Student_Guide.md)**
+
 **研究报告：[PDF](reports/study_report.pdf) · [Word](reports/study_report.docx)**
 
 **复现入口：[常用命令](COMMANDS.md) · [交付清单](reports/DELIVERY.md) · [MIT许可证](LICENSE)**
